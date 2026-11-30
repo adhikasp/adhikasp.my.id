@@ -1,0 +1,12 @@
+{{- /* Cache-busting URL for a file in static/: "/images/x.webp" -> "/images/x.webp?v=<md5 first 8>".
+       Caddy serves any URL carrying ?v= as max-age=1y, immutable (scripts/gatotkaca/Caddyfile in pi-life), so replacing an
+       image under the same name changes its URL instead of leaving browsers a week-stale copy. Same scheme as mine.css
+       in header.html. Input: a site path with or without a leading slash. Unchanged when it already has a query,
+       is not a local static file, or is a remote URL. */ -}}
+{{- $p := . -}}
+{{- $f := printf "static/%s" (strings.TrimPrefix "/" $p) -}}
+{{- if and (not (findRE `[?#:]` $p)) (fileExists $f) -}}
+  {{- return printf "%s?v=%s" $p (substr (crypto.MD5 (readFile $f)) 0 8) -}}
+{{- else -}}
+  {{- return $p -}}
+{{- end -}}

@@ -1,6 +1,7 @@
 ---
 title: "What Hacker News thinks about search engines"
 date: 2026-11-30T18:10:00+08:00
+lastmod: 2026-12-01T21:00:00+08:00
 draft: false
 description: "I ran an LLM judge over 146k HN comments about search engines since 2015. Kagi leads (+0.56), Google sits at −0.29, and Brave ($5/1k) is the best API value."
 tags:
@@ -111,17 +112,5 @@ Out of 36k candidate comments matching "google", 24k were actually about Google 
 Kagi is cleaner: 9.5k of its 13k mentions are about the search engine.
 
 The main judge failure I saw in manual checks is comparative sentences like "I switched from Google to Kagi", where the negative half of the sentence sometimes bleeds onto the second brand.
-
-## The scripts, and what's wrong with this
-
-The pipeline is four Python scripts (`build_cand.py`, `lex.py`, `extract.py`, `annotate2.py`) over the same 42.4M comment database (2007 to 2026) from the earlier posts.
-
-Take this with a grain of salt:
-
-- This is what HN commenters say, not a benchmark of which engine returns better links.
-- The judge is a small model. It matched a second model 91% of the time on direction and passed my spot checks, so I trust the big gaps and not the second decimal place.
-- Single sentences that compare two engines sometimes leak sentiment from one brand onto the other.
-- HN loves paid, ad-free, indie tools way more than normal people do.
-- Anything under 100 comments is noise; the small APIs are only in the table so their prices are in one place.
 
 An AI agent helped me draft this post and run the analysis.

@@ -4,6 +4,7 @@ description: "Is \"no west sun\" luck or design? In OpenStreetMap, 73% of Singap
 date: 2026-11-18T16:47:27+07:00
 images:
   - singapore-towers-hero.webp
+imageAlt: "Overhead view of parallel HDB slab blocks in cool shadow, their narrow end walls lit by a low orange sun"
 tags:
   - "openstreetmap"
   - "singapore"

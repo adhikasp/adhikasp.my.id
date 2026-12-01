@@ -2,7 +2,7 @@
 <header class="site-header">
 	<div class="inner">
 		<a class="brand p-author h-card" href="{{ .Site.BaseURL }}" rel="home">
-			<img src="{{ .Site.Params.Avatar }}" alt="" width="36" height="36" />
+			<img src="{{ partial "ver.html" .Site.Params.Avatar }}" alt="" width="36" height="36" />
 			<span class="brand-text">
 				<span class="brand-name">{{ .Site.Title }}</span>
 				<span class="brand-tag">{{ .Site.Params.subtitle }}</span>

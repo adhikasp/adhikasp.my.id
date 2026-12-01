@@ -8,6 +8,7 @@ tags:
 toc: true
 images:
   - "/images/nano-banana-pro-render.png"
+imageAlt: "Convenience store web page rendered by Nano Banana Pro in the browser-engine experiment"
 ---
 
 Randomly I am thinking can we use the Google new [**Nano Banana Pro**](https://blog.google/technology/ai/nano-banana-pro/) model as a "browser engine"? The goal was to see how it handles rendering a standard HTML page compared to a modern web browser.

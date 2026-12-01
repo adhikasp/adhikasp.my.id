@@ -5,6 +5,7 @@ date: 2026-11-08T12:00:00+08:00
 lastmod: 2026-11-18T17:00:00+08:00
 images:
   - personal-software-hero-seedream.jpg
+imageAlt: "Illustration of a desk with a tower, rack units, laptop and phone linked by tangled cables and tiny couriers"
 tags:
   - "agents"
   - "ai"

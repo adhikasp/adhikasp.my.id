@@ -10,6 +10,7 @@ tags:
 toc: true
 images:
   - "/images/top-hn-scatter.svg"
+imageAlt: "Scatter plot of the highest-scored Hacker News story on each day from 2007 to 2026"
 ---
 
 Two years ago I made a small page called *Top HN Stories*. It was a scatter plot: one dot per day, the day's highest-scored Hacker News story, click a dot to open the thread. I liked it, and then the data behind it stopped in November 2024 and it just sat there.

@@ -10,6 +10,7 @@ tags:
 toc: true
 images:
   - "/images/ai-shift-share.svg"
+imageAlt: "Line chart of the share of Hacker News story titles about AI from 2022 to 2025"
 ---
 
 This week I revived my [Hacker News dataset](/notebook/hn-data-exploration/). It is every story and comment from 2007 until this week, about 50 million rows, as monthly Parquet files that DuckDB can query directly. Having it fresh again, I wanted to ask one simple question.

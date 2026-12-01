@@ -1,7 +1,11 @@
 {{- /*
   Markdown image render hook.
 
-  Raster and remote images pass through unchanged. SVGs get their intrinsic
+  Local rasters under /images/ (png, jpg, webp) are resized by Hugo at build time: WebP q75 at 480/800/1200 px
+  plus full size, emitted as srcset with real width/height. The source stays wherever it is in static/images/
+  (mounted as assets/images in config.toml); no hand-run magick. Processed files carry Hugo's content hash in
+  their name, so they are safe to cache for a year. Remote images and anything else pass through unchanged.
+  SVGs get their intrinsic
   size read from the file (width/height, falling back to viewBox) so the
   browser reserves the right box before the vector loads, and a `.svg` class
   so the stylesheet can scale them to the full prose column instead of
@@ -13,6 +17,10 @@
 {{- $alt := .Text -}}
 {{- $caption := .Title -}}
 {{- $isSVG := findRE `(?i)\.svg(?:[?#].*)?$` $dest 1 -}}
+{{- $img := "" -}}
+{{- if and (not $isSVG) (findRE `(?i)^/?images/[^?#]+\.(?:png|jpe?g|webp)$` $dest 1) -}}
+  {{- $img = resources.Get (strings.TrimPrefix "/" $dest) -}}
+{{- end -}}
 
 {{- if $isSVG -}}
   {{- $path := $dest | replaceRE `^/` "" | replaceRE `[?#].*$` "" -}}
@@ -49,7 +57,7 @@
     {{- end -}}
   {{- end -}}
 
-  {{- $attrs := printf `src="%s" alt="%s" class="svg"` ($dest | safeURL) $alt -}}
+  {{- $attrs := printf `src="%s" alt="%s" class="svg"` (partial "ver.html" $dest | safeURL) $alt -}}
   {{- if and $w $h -}}
     {{- $attrs = printf `%s width="%d" height="%d"` $attrs $w $h -}}
   {{- end -}}
@@ -67,6 +75,28 @@
 </figure>
   {{- else -}}
 <img {{ $attrs | safeHTMLAttr }}>
+  {{- end -}}
+{{- else if $img -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := "" -}}
+  {{- range slice 480 800 1200 -}}
+    {{- if lt . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx webp q75" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+      {{- if eq . 800 }}{{ $fallback = $r.RelPermalink }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $full := $img.Process "webp q75" -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+  {{- if not $fallback }}{{ $fallback = $full.RelPermalink }}{{ end -}}
+  {{- $first := eq .Ordinal 0 -}}
+  {{- if $caption -}}
+<figure>
+	<img src="{{ $fallback }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 704px) 100vw, 672px" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $alt }}"{{ if $first }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+	<figcaption>{{ $caption }}</figcaption>
+</figure>
+  {{- else -}}
+<img src="{{ $fallback }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 704px) 100vw, 672px" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $alt }}"{{ if $first }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
   {{- end -}}
 {{- else if $caption -}}
 <figure>

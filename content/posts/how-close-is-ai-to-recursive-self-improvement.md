@@ -12,6 +12,7 @@ tags:
 toc: true
 images:
   - "/images/rsi-hero-blueprint.webp"
+imageAlt: "Blueprint-style drawing of robots at drafting tables, each drawing a slightly larger robot toward a vanishing point"
 ---
 
 ![A blueprint-style illustration of robots seated at drafting tables, each drawing a slightly larger robot that draws the next, repeating toward a vanishing point.](/images/rsi-hero-blueprint.webp)

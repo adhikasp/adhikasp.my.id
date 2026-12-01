@@ -15,6 +15,34 @@ limit = 20
 # (Git commit dates were stamping every page with the date of a metadata-only commit.)
 lastmod = ['lastmod', 'date', 'publishDate']
 
+# Mount static/images a second time as assets/images so Hugo's image pipeline can resize them
+# (layouts/_default/_markup/render-image.html) while the files stay in static/ for rasterize-svgs.sh and
+# card-image.html. Declaring any mount drops the defaults, so they are all listed.
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+[[module.mounts]]
+source = "data"
+target = "data"
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "i18n"
+target = "i18n"
+[[module.mounts]]
+source = "archetypes"
+target = "archetypes"
+[[module.mounts]]
+source = "static/images"
+target = "assets/images"
+
 [_build]
 list = 'always'
 publishResources = true
@@ -59,7 +87,7 @@ url = "/"
 weight = 1
 
 [[menu.main]]
-name = "Projects"
+name = "Public services"
 url = "/public-service"
 weight = 2
 

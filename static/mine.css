@@ -125,7 +125,9 @@ a {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-a:hover { color: var(--accent-hover); }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+/* Pills and icon controls already show hover with a background or border; a line would fight the shape. */
+.site-nav a:hover, .tags a:hover, .social a:hover, .post-thumb:hover { text-decoration: none; }
 
 :focus-visible {
   outline: 2px solid var(--accent);

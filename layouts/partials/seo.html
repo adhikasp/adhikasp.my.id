@@ -7,7 +7,7 @@
 {{- $img := "images/og-image.png" -}}
 {{- /* Social cards need a raster; SVGs use their rendered JPEG card (card-image.html). */ -}}
 {{- with partial "card-image.html" (dict "page" . "body" true) }}{{ $img = strings.TrimPrefix "/" . }}{{ end -}}
-{{- $imgURL := $img | absURL -}}
+{{- $imgURL := partial "ver.html" $img | absURL -}}
 {{- $imgAlt := cond (eq $img "images/og-image.png") "Adhika Setya Pramudita logo" $ogTitle -}}
 {{- $isLogo := eq $img "images/og-image.png" -}}
 {{- $imgCfg := dict -}}
@@ -29,10 +29,10 @@
 <meta name="keywords" content="{{ delimit . ", " }}" />
 {{- end }}
 
-<link rel="icon" href="/favicon.ico" />
-<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="{{ partial "ver.html" "/favicon.ico" }}" />
+<link rel="icon" href="{{ partial "ver.html" "/favicon-96x96.png" }}" type="image/png" sizes="96x96" />
+<link rel="icon" href="{{ partial "ver.html" "/favicon.svg" }}" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="{{ partial "ver.html" "/apple-touch-icon.png" }}" />
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $site.Title }}" />
 {{- end }}

@@ -11,8 +11,8 @@ tags:
   - "agent-generated"
 toc: true
 images:
-  - "/images/hn-search-net.svg"
-imageAlt: "Bar chart of net sentiment on Hacker News for eight search engines, Kagi highest among large engines and Google lowest"
+  - "/images/hn-search-hero.webp"
+imageAlt: "Illustration of a magnifying glass over a tangled pile of blank result cards, with a clean evenly stacked pile of cards off to one side"
 ---
 
 Last week I got curious whether Kagi is actually worth paying for, compared to Google or a free option like Brave.
@@ -20,6 +20,8 @@ Last week I got curious whether Kagi is actually worth paying for, compared to G
 I already had the Hacker News dataset sitting around from [the AI shift post](/posts/ai-shift-on-hacker-news/) and the [lab-by-lab post](/posts/what-hn-talks-about-each-ai-lab/). Every comment from 2022 onwards has an LLM judge annotation, and the raw dump goes back to 2007.
 
 So I pulled every comment that mentions a search engine or a search API and ran the judge on all of them.
+
+![An illustration of a huge magnifying glass lying on a heap of search result cards, the cards under it crossed by a tangle of thin lines, with one clean stack of cards to the side.](/images/hn-search-hero.webp)
 
 ## How I filtered the data
 

@@ -9,8 +9,8 @@ tags:
   - "agent-generated"
 toc: true
 images:
-  - "/images/lab-topics-lift.svg"
-imageAlt: "Heatmap of how much each AI lab's Hacker News comments over- or under-index on eleven topics"
+  - "/images/lab-topics-hero.webp"
+imageAlt: "Illustration of ten workbenches in a row, blank cards falling onto them in colour-coded streams, piling up high on the middle benches and staying thin at the ends"
 ---
 
 After the [last post](/posts/ai-shift-on-hacker-news/) I had every Hacker News comment since 2022 annotated by an LLM judge (17.9M of them). Then I asked a few questions of that data. One of them was how people talk about each model.
@@ -18,6 +18,8 @@ After the [last post](/posts/ai-shift-on-hacker-news/) I had every Hacker News c
 I was curious about something else too. When a new model comes out, does it change what the community talks about? Or does the conversation follow the same few themes, and the model name is just swapped in?
 
 So I pulled out every comment that names an AI lab's model and counted what else is in the comment.
+
+![An illustration of ten workbenches in a row, each with a different set of objects on it, blank comment cards falling onto them in blue, orange and green streams and piling up high on the middle benches.](/images/lab-topics-hero.webp)
 
 ## How I picked the models
 

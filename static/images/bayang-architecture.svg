@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="760" height="400" rx="12" fill="#fcfcfb" stroke="#e2e2df" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="28" y="38" font-size="16" font-weight="700" fill="#18181b">Inside a Bayang browser tab</text>
+
+  <!-- Browser Tab container -->
+  <rect x="28" y="56" width="440" height="316" rx="10" fill="#f4f4f1" stroke="#d4d4cf" stroke-width="1.5"/>
+  <text x="44" y="80" font-size="12" font-weight="600" fill="#52525b">BROWSER TAB (NO SERVER)</text>
+
+  <!-- Linux Guest box -->
+  <rect x="44" y="96" width="408" height="168" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+  <text x="60" y="122" font-size="14" font-weight="700" fill="#18181b">ARM64 Linux Guest (Wasm)</text>
+  <text x="60" y="142" font-size="12" fill="#52525b">unkernel + image.erofs (28.8 MB)</text>
+
+  <!-- Inner tools -->
+  <rect x="60" y="160" width="116" height="42" rx="6" fill="#eef4fc" stroke="#2a78d6" stroke-width="1"/>
+  <text x="118" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">kelir</text>
+
+  <rect x="190" y="160" width="116" height="42" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="248" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#27272a">bash / git</text>
+
+  <rect x="320" y="160" width="116" height="42" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="378" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#27272a">python 3.14</text>
+
+  <text x="60" y="226" font-size="11" fill="#71717a">Spawns kelir run --json per message</text>
+  <text x="60" y="244" font-size="11" fill="#71717a">Runs in page thread (Direct) or Web Worker (Wisp)</text>
+
+  <!-- Browser Storage box -->
+  <rect x="44" y="280" width="408" height="76" rx="8" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.5"/>
+  <text x="60" y="306" font-size="14" font-weight="700" fill="#18181b">Browser Storage</text>
+  <text x="60" y="326" font-size="12" fill="#52525b">IndexedDB / OPFS • Per-machine disks</text>
+  <text x="60" y="343" font-size="11" fill="#71717a">Export / import /home/user as .tar.gz</text>
+
+  <!-- Sync arrow between Guest and Storage -->
+  <line x1="248" y1="264" x2="248" y2="280" stroke="#71717a" stroke-width="2"/>
+  <polygon points="243,275 253,275 248,281" fill="#71717a"/>
+
+  <!-- Right side: 3 Network / Inference paths -->
+  <text x="500" y="80" font-size="12" font-weight="600" fill="#52525b">3 INFERENCE PATHS</text>
+
+  <!-- Path 1: Direct fetch -->
+  <rect x="500" y="96" width="232" height="78" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+  <circle cx="518" cy="118" r="5" fill="#2a78d6"/>
+  <text x="530" y="122" font-size="14" font-weight="700" fill="#18181b">Direct fetch()</text>
+  <text x="514" y="143" font-size="12" fill="#52525b">openrouter.ai only</text>
+  <text x="514" y="160" font-size="11" fill="#71717a">Default • ~1.1 s boot</text>
+
+  <!-- Path 2: Wisp -->
+  <rect x="500" y="192" width="232" height="78" rx="8" fill="#ffffff" stroke="#eb6834" stroke-width="2"/>
+  <circle cx="518" cy="214" r="5" fill="#eb6834"/>
+  <text x="530" y="218" font-size="14" font-weight="700" fill="#18181b">Wisp WebSocket</text>
+  <text x="514" y="239" font-size="12" fill="#52525b">Full internet (curl / git)</text>
+  <text x="514" y="256" font-size="11" fill="#71717a">Local npx or custom URL</text>
+
+  <!-- Path 3: On-device WebGPU -->
+  <rect x="500" y="288" width="232" height="84" rx="8" fill="#ffffff" stroke="#1baf7a" stroke-width="2"/>
+  <circle cx="518" cy="310" r="5" fill="#1baf7a"/>
+  <text x="530" y="314" font-size="14" font-weight="700" fill="#18181b">On-device WebGPU</text>
+  <text x="514" y="335" font-size="12" fill="#52525b">LFM3-1.7B via wllama</text>
+  <text x="514" y="352" font-size="11" fill="#71717a">Offline • No API key</text>
+
+  <!-- Connecting lines from Guest to 3 paths -->
+  <path d="M 452 135 L 500 135" fill="none" stroke="#2a78d6" stroke-width="2"/>
+  <path d="M 452 180 L 476 180 L 476 231 L 500 231" fill="none" stroke="#eb6834" stroke-width="2"/>
+  <path d="M 452 215 L 468 215 L 468 330 L 500 330" fill="none" stroke="#1baf7a" stroke-width="2"/>
+</svg>

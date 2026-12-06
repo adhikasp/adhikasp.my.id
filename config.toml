@@ -112,9 +112,9 @@ url = "https://github.com/adhikasp"
 icon = "github"
 
 [[params.social]]
-name = "Gitlab"
-url = "https://gitlab.com/adhikasp"
-icon = "gitlab"
+name = "Hugging Face"
+url = "https://huggingface.co/adhikasp"
+icon = "huggingface"
 
 [[params.social]]
 name = "Instagram"

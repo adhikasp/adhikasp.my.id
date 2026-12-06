@@ -1,7 +1,7 @@
 ---
 title: "Bayang: a discardable agent runtime in your browser"
 date: 2026-12-06T00:00:00+08:00
-lastmod: 2026-12-06T23:50:00+08:00
+lastmod: 2026-12-06T23:55:00+08:00
 description: "Bayang runs a real Linux VM and coding agent inside a browser tab with no server, using WebAssembly, IndexedDB or OPFS, and optional on-device WebGPU."
 images:
   - "/images/bayang-hero-fold.webp"
@@ -17,7 +17,7 @@ toc: true
 
 Most coding agents assume a real machine: a container, a VPS, or your own laptop. If you want to try something quick or let an agent run untrusted commands, you either risk your own environment or spin up a sandbox somewhere.
 
-I built [Bayang](https://bayang.adhikasp.id/) to see what happens when you put the whole thing in a browser tab instead. It boots an ARM64 Linux virtual machine in WebAssembly, runs a coding agent (`kelir`) inside it, and stores the guest disk in your browser. There is no backend server.
+I built Bayang to see what happens when you put the whole thing in a browser tab instead. You can try it right now at **[bayang.adhikasp.id](https://bayang.adhikasp.id/)**. It boots an ARM64 Linux virtual machine in WebAssembly, runs a coding agent ([`kelir`](https://github.com/adhikasp/kelir)) inside it, and stores the guest disk in your browser. There is no backend server.
 
 The source is on [GitHub](https://github.com/adhikasp/bayang).
 
@@ -37,7 +37,7 @@ A few other things:
 
 ## What it is
 
-When you open `bayang.adhikasp.id`, the page downloads a 28.8 MB Linux root filesystem (`image.erofs`) and boots it with [unkernel](https://unkernel.dev/). Inside that guest, `kelir` runs as a static `aarch64` binary alongside `bash`, `git`, `curl`, and Python 3.14.
+When you open [`bayang.adhikasp.id`](https://bayang.adhikasp.id/), the page downloads a 28.8 MB Linux root filesystem (`image.erofs`) and boots it with [unkernel](https://unkernel.dev/). Inside that guest, [`kelir`](https://github.com/adhikasp/kelir) runs as a static `aarch64` binary alongside `bash`, `git`, `curl`, and Python 3.14.
 
 Every message you send spawns `kelir run --json` inside the Linux guest. The agent plans, runs shell commands, edits files, and streams its events back to the chat UI. When the turn finishes, the guest disk syncs to browser storage.
 

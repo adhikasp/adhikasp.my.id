@@ -11,6 +11,7 @@ I run a few open source projects, feel free to use them. They are provided on a 
 ## Running
 
 - <a href="https://brainmax.adhikasp.id/">BrainMax</a> - a TikTok-style feed for browsing research papers (arXiv, medRxiv, bioRxiv, PubMed, Hacker News) with simplified abstracts and daily visual explainers. Started as a fork of <a href="https://github.com/Miguel07Alm/arxivtok">ArxivTok</a>.
+- <a href="https://bayang.adhikasp.id/">Bayang</a> - a real Linux VM with a coding agent running entirely in your browser tab, no server. Bring your own OpenRouter key, or use the optional on-device model. Write-up: [Bayang: a discardable agent runtime in your browser](/posts/bayang-discardable-agent-runtime-in-your-browser/). Source on <a href="https://github.com/adhikasp/bayang">GitHub</a>.
 - <a href="https://adhikasp.github.io/llm-token-calculator/">LLM Token Calculator</a> - count tokens and estimate cost for a given text across LLM models.
 
 ## Open data

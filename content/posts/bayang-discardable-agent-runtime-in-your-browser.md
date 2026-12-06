@@ -1,10 +1,11 @@
 ---
 title: "Bayang: a discardable agent runtime in your browser"
 date: 2026-12-06T00:00:00+08:00
+lastmod: 2026-12-06T23:50:00+08:00
 description: "Bayang runs a real Linux VM and coding agent inside a browser tab with no server, using WebAssembly, IndexedDB or OPFS, and optional on-device WebGPU."
 images:
-  - "/images/bayang-hero.webp"
-imageAlt: "Illustration of a browser window containing a terminal and a sandboxed virtual machine cube with three colored data paths."
+  - "/images/bayang-hero-fold.webp"
+imageAlt: "Collage of the Bayang landing page with its chat, a saved Hacker News chart app and a disk that survives a closed tab, floating around the browser window."
 tags:
   - "agents"
   - "webassembly"
@@ -12,7 +13,7 @@ tags:
 toc: true
 ---
 
-![A browser window hosting a sandboxed terminal and virtual machine cube](/images/bayang-hero.webp)
+![Bayang's landing page surrounded by a chat turn, a saved chart app and a persistent disk](/images/bayang-hero-fold.webp)
 
 Most coding agents assume a real machine: a container, a VPS, or your own laptop. If you want to try something quick or let an agent run untrusted commands, you either risk your own environment or spin up a sandbox somewhere.
 
@@ -40,7 +41,19 @@ When you open `bayang.adhikasp.id`, the page downloads a 28.8 MB Linux root file
 
 Every message you send spawns `kelir run --json` inside the Linux guest. The agent plans, runs shell commands, edits files, and streams its events back to the chat UI. When the turn finishes, the guest disk syncs to browser storage.
 
+![A Bayang chat: the agent hits a missing Python module, installs it, reruns and saves a chart app](/images/bayang-chat.webp)
+
+That is the shape of a turn. Here the script fails on a missing `requests` module, the agent installs it, runs it again and writes the result to disk. I didn't have to touch the shell.
+
 Because the whole machine lives in browser storage, you can treat it as discardable. You can create multiple named machines under Settings, each with its own disk, RAM (512 to 3072 MiB), CPU count (1 to 4), and provider settings. If an agent messes up a workspace, you can reset that machine's disk or delete it and start over.
+
+## It can build small apps too
+
+You can ask for an app instead of an answer. The agent writes a small web page, saves it on the machine's own disk, and it opens right in the chat. These are not static pages: an app can call back into the machine to run a script, read a file or refresh its data. So a chart, a file browser or a small dashboard is one prompt away.
+
+![An app the agent wrote: its code on the left, a Hacker News by site bar chart with a Refresh button on the right](/images/bayang-app.webp)
+
+The chart is the example from the Bayang page. The app calls `bayang.run("python3 hn.py")`, parses what comes back and draws the bars. The Refresh button just runs the script again.
 
 ## How it works
 
@@ -64,9 +77,13 @@ A browser tab cannot open raw TCP sockets on its own, so Bayang gives you three 
 
 Bayang is a static site, but it uses a few browser APIs to make the workspace practical:
 
+![Today the agent builds hn.py, a pip package and an app; after the tab is closed, tomorrow all three are still there](/images/bayang-keep.webp)
+
 - **Multiple conversations**: Each chat maps to a named `kelir` session on the guest disk. Reloading the page replays the session's `events.jsonl` log.
 - **Export and import**: You can export `/home/user` as a `.tar.gz` archive and import it into another machine or browser.
 - **PWA and file drops**: A service worker handles Cross-Origin Isolation headers (needed for `SharedArrayBuffer` in worker mode) and lets you install the app, paste or drop files into `/home/user/uploads/`, or share content into a draft on Android. The screen stays awake during a turn, and you get a notification when a turn finishes in a background tab. Settings also has a *Keep my disks* button so the browser doesn't evict the machine under storage pressure.
+
+![A laptop chat cloning a repo and speeding up a slow test, next to a phone chat that fact-checks a shared article](/images/bayang-devices.webp)
 
 ## Limits
 

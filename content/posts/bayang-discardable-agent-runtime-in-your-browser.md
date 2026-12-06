@@ -20,6 +20,20 @@ I built [Bayang](https://bayang.adhikasp.id/) to see what happens when you put t
 
 The source is on [GitHub](https://github.com/adhikasp/bayang).
 
+## Why would you want it
+
+The reason I actually use it: **trying new models that want your data.** Free and contributor-tier models on OpenRouter are often free because they log your prompts and train on them. I want to test them, but I don't want to point my everyday coding harness at them, because that harness sits on my real machine with my repos, SSH keys, dotfiles and a pile of sensitive files. In Bayang the agent only sees an empty Linux box in a tab. Whatever the provider reads is what I typed into that chat, and nothing else.
+
+It is also a quick way to get a clean environment. No VM to provision, no container to clean up, nothing shared with my personal setup. Open the link, press *Connect OpenRouter*, and I'm talking to an agent on a free model. The key it mints is capped at one cent and expires in a week, so there is little to lose if it leaks.
+
+A few other things:
+
+- **A sandbox you can hand to an agent.** It can `rm -rf /` and the worst case is a reset button in Settings. The guest sees your tab and nothing else, and by default it can reach OpenRouter and no other host.
+- **No account, no network.** Pick *On-device* and a 1.7B model downloads once (750 MB), then runs in the tab on WebGPU.
+- **Your phone works too.** Install it as a PWA, share a web page or a file from Android straight into a chat, and the screen stays awake while the agent works.
+- **Many machines.** Keep a scratch box, a project box and a throwaway one, each with its own disk, RAM, CPUs, model and chat history.
+- **Easy to host or fork.** `npm run build` writes a folder of static files. Put it on nginx, Caddy, GitHub Pages or `python3 -m http.server`.
+
 ## What it is
 
 When you open `bayang.adhikasp.id`, the page downloads a 28.8 MB Linux root filesystem (`image.erofs`) and boots it with [unkernel](https://unkernel.dev/). Inside that guest, `kelir` runs as a static `aarch64` binary alongside `bash`, `git`, `curl`, and Python 3.14.
@@ -52,7 +66,7 @@ Bayang is a static site, but it uses a few browser APIs to make the workspace pr
 
 - **Multiple conversations**: Each chat maps to a named `kelir` session on the guest disk. Reloading the page replays the session's `events.jsonl` log.
 - **Export and import**: You can export `/home/user` as a `.tar.gz` archive and import it into another machine or browser.
-- **PWA and file drops**: A service worker handles Cross-Origin Isolation headers (needed for `SharedArrayBuffer` in worker mode) and lets you install the app, paste or drop files into `/home/user/uploads/`, or share content into a draft on Android.
+- **PWA and file drops**: A service worker handles Cross-Origin Isolation headers (needed for `SharedArrayBuffer` in worker mode) and lets you install the app, paste or drop files into `/home/user/uploads/`, or share content into a draft on Android. The screen stays awake during a turn, and you get a notification when a turn finishes in a background tab. Settings also has a *Keep my disks* button so the browser doesn't evict the machine under storage pressure.
 
 ## Limits
 
@@ -60,6 +74,10 @@ Running Linux and an agent in WebAssembly has clear trade-offs:
 
 - **Local Wisp is Chromium-only**: Reaching `ws://127.0.0.1:5001` from a public HTTPS origin requires Chrome's Local Network Access permission. Firefox and Safari block it.
 - **On-device models are slow on prefill**: A 1.7B model in WebGPU works for simple shell tasks, but a ~1.7k-token agent system prompt takes ~49 seconds to prefill before the first token appears.
+- **Free models are flaky**: `:free` models often answer 429. The picker lists them anyway, and a failed turn says so.
+- **Your key is in the page**: anything running on the same origin, including the guest's own code, can read `localStorage`. Don't host Bayang next to untrusted apps.
+- **One tab, one VM**: another tab boots its own kernel, and the direct-mode IndexedDB disk is single-tab.
+- **Mobile**: Chrome on Android works. iOS Safari is untested.
 - **Guest memory and disk are bounded by the tab**: Heavy builds or large repositories will hit browser memory limits much sooner than a native container.
 
 Still, for quick experiments, testing prompts, or giving someone a link to a working agent sandbox with zero setup, a browser tab turns out to be enough.

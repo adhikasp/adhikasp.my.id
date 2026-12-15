@@ -1,6 +1,7 @@
 {{- /* Raster image for a page: social cards (og:image) and list thumbnails.
        Input: dict "page" <page> "body" <bool: fall back to the first image in the body> ["thumb" true: prefer
-       the 640x336 WebP list thumbnail made by rasterize-svgs.sh, falling back to the full card].
+       the WebP list thumbnail made by rasterize-svgs.sh (source aspect ratio kept), falling back to
+       the full card].
        Returns a site-relative path like "/images/x.jpg", or "" when there is none.
        SVGs map to the JPEG that scripts/rasterize-svgs.sh renders into static/images/card/;
        an SVG with no rendered card yields "" (callers then fall back to the logo / no thumb). */ -}}

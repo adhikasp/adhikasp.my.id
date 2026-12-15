@@ -17,11 +17,14 @@ for svg in static/images/*.svg; do
   echo "card: $jpg"
 done
 
-# List thumbnails: WebP at two widths, Lanczos-downscaled from the source raster or SVG card. The
-# browser must not do the 1600->160 px shrink itself: it aliases (pixelated, Adhika 2026-11-18). The
-# desktop column is 10rem (160 px), so 320 covers it at 2x; on a phone the row is full width, so it
-# takes 640. Sizes measured 2026-11-18 on one card: 61 KB as 640x336 JPEG q85, 39 KB as WebP q78,
-# 12 KB at 320. Dropped to q65 + method 6 + sharp-yuv on 2026-11-20 (Lighthouse image-delivery flagged ~27 KB of 39 KB per thumb). post-item.html emits srcset="...320w, ...640w" + sizes="(max-width: 640px) 100vw, 160px".
+# List thumbnails: WebP at two widths, Lanczos-downscaled from the source raster or SVG card, keeping
+# the source's aspect ratio (fit inside a 640x640 box, no crop; Adhika 2026-12-15: a portrait hero
+# stays portrait in the list). The browser must not do the 1600->160 px shrink itself: it aliases
+# (pixelated, Adhika 2026-11-18). The desktop column is 10rem (160 px), so 320 covers it at 2x; on a
+# phone the row is full width, so it takes 640. Sizes measured 2026-11-18 on one 16:9 card: 61 KB as
+# 640x336 JPEG q85, 39 KB as WebP q78, 12 KB at 320. Dropped to q65 + method 6 + sharp-yuv on
+# 2026-11-20 (Lighthouse image-delivery flagged ~27 KB of 39 KB per thumb). post-item.html emits
+# srcset with the real pixel widths + sizes="(max-width: 640px) 100vw, 160px".
 shopt -s nullglob
 rm -f "$OUT"/*.thumb.jpg
 for src in static/images/*.{webp,jpg,jpeg,png} "$OUT"/*.jpg; do
@@ -32,7 +35,7 @@ for src in static/images/*.{webp,jpg,jpeg,png} "$OUT"/*.jpg; do
   # Also redo when this script changes (new quality settings), not only when the source does.
   self="${BASH_SOURCE[0]}"
   [[ -f "$th640" && "$th640" -nt "$src" && "$th640" -nt "$self" && -f "$th320" && "$th320" -nt "$src" && "$th320" -nt "$self" ]] && continue
-  magick "$src" -filter Lanczos -resize 640x336^ -gravity center -extent 640x336 -background "#fcfcfb" -quality 65 -define webp:method=6 -define webp:sharp-yuv=true -strip "$th640"
-  magick "$src" -filter Lanczos -resize 320x168^ -gravity center -extent 320x168 -background "#fcfcfb" -quality 65 -define webp:method=6 -define webp:sharp-yuv=true -strip "$th320"
+  magick "$src" -filter Lanczos -resize '640x640' -background "#fcfcfb" -quality 65 -define webp:method=6 -define webp:sharp-yuv=true -strip "$th640"
+  magick "$src" -filter Lanczos -resize '320x320' -background "#fcfcfb" -quality 65 -define webp:method=6 -define webp:sharp-yuv=true -strip "$th320"
   echo "thumb: $th640 + $th320"
 done

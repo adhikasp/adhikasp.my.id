@@ -447,7 +447,7 @@ iframe, video { border: 0; border-radius: 8px; }
 .post-item time { grid-column: 1; grid-row: 1; }
 .post-thumb { grid-column: 1; grid-row: 2; align-self: start; margin-top: .4rem; }
 .post-thumb img {
-  display: block; width: 100%; height: auto; aspect-ratio: 640 / 336; object-fit: cover;
+  display: block; width: 100%; height: auto;
   border: 1px solid var(--line); border-radius: 6px; background: var(--chart-bg);
 }
 .post-thumb:hover img { border-color: var(--accent); }

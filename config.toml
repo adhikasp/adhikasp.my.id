@@ -1,7 +1,6 @@
 baseURL = "https://adhikasp.id/"
 locale = "en-US"
 title = "Adhika Setya Pramudita"
-theme = "ink-free"
 enableRobotsTXT = false
 tableOfContents = true
 

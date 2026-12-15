@@ -30,7 +30,7 @@ The emulator was already there from an earlier attempt: a small [PyBoy](https://
 
 ## What it had to work with
 
-The agent here is `kelir`, my terminal harness. It gets a shell, a file editor, and no game API at all. Every action is one bash command: boot the ROM, load the save state, press some buttons, read memory, save the state back, print JSON. The state file is the only thing that persists.
+The agent here is [`kelir`](https://github.com/adhikasp/kelir), my terminal harness. It gets a shell, a file editor, and no game API at all. Every action is one bash command: boot the ROM, load the save state, press some buttons, read memory, save the state back, print JSON. The state file is the only thing that persists.
 
 The cheap channel is RAM. The badge byte is at `0xD356`, coordinates at `0xD361`, the 20×18 tile grid the screen is drawn from at `0xC3A0`. Text in that grid is just tile ids, so a small glyph table turns `0x80`–`0x9A` back into letters, which is how it read every sign, menu and battle message.
 
@@ -114,4 +114,4 @@ The scratch directory at the end held 183 save states and a few dozen throwaway 
 
 I would not run it this way again. The parts that worked were the parts with a number to check: the badge byte, the coordinates, the party HP. The parts that burned days were the parts where the agent trusted its own model of the world and had nothing to compare it against. A cheap ground-truth check — "does this grid match the live collision list on 300 cells?" — would have caught both the inverted collision tables and the 2×2 geometry in minutes.
 
-The run is one kelir session, `ses_01m98bbgfy5ve9kq170t5yhtvs`, on `deepseek-v4.1-flash` for the whole 65 hours. Screenshots are 4× renders of real save states from it. An AI agent helped me draft this post.
+The run is one [`kelir`](https://github.com/adhikasp/kelir) session, `ses_01m98bbgfy5ve9kq170t5yhtvs`, on `deepseek-v4.1-flash` for the whole 65 hours. Screenshots are 4× renders of real save states from it. An AI agent helped me draft this post.

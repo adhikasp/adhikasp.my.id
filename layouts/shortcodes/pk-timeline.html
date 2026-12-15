@@ -1,0 +1,106 @@
+<style>
+#pkt {border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:14px 14px 10px;margin:1.75rem 0}
+#pkt .pkt-read {font:13px/1.45 var(--font-mono);color:var(--text-2);display:flex;flex-wrap:wrap;gap:2px 8px;min-height:2.9em;align-items:baseline}
+#pkt .pkt-read span {white-space:nowrap}
+#pkt .pkt-read b {font-weight:600;color:var(--text)}
+#pkt .pkt-chart {position:relative;margin-top:6px}
+#pkt .pkt-badges {position:relative;height:34px}
+#pkt .pkt-badges button {position:absolute;top:0;transform:translateX(-50%);font:600 11px/1 var(--font-mono);color:var(--muted);background:none;border:0;padding:2px 1px;cursor:pointer}
+#pkt .pkt-badges button::before {content:"";display:block;width:7px;height:7px;margin:0 auto 2px;background:var(--accent);border-radius:50%}
+#pkt .pkt-badges button.row2 {top:13px}
+#pkt .pkt-badges button.end {transform:translateX(-100%)}
+#pkt .pkt-badges button:hover, #pkt .pkt-badges button.on {color:var(--text)}
+#pkt .pkt-plot {position:relative;height:150px;display:grid;grid-template-columns:repeat(66,1fr);gap:1px;align-items:end;border-bottom:1px solid var(--line-strong)}
+#pkt .pkt-plot i {display:block;background:var(--accent);opacity:.5;border-radius:1px 1px 0 0;min-height:1px}
+#pkt .pkt-plot i.idle {background:var(--line-strong);opacity:.7;height:2px !important}
+#pkt .pkt-plot i.hot {opacity:1}
+#pkt .pkt-cursor {position:absolute;top:0;bottom:0;width:2px;background:var(--text);opacity:.75;pointer-events:none;transform:translateX(-1px)}
+#pkt .pkt-axis {display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
+#pkt input[type=range] {width:100%;margin:8px 0 2px;accent-color:var(--accent);cursor:ew-resize}
+#pkt .pkt-pills {display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#pkt .pkt-pills button {font:12px/1.2 var(--font-mono);border:1px solid var(--line-strong);background:var(--bg);color:var(--text-2);border-radius:999px;padding:3px 8px;cursor:pointer}
+#pkt .pkt-pills button:hover {border-color:var(--accent);color:var(--text)}
+@media (max-width:520px){#pkt .pkt-plot{height:120px}#pkt .pkt-read{font-size:12px}}
+</style>
+<figure id="pkt">
+  <div class="pkt-read" aria-live="polite">
+    <span id="pkt-time"><b>—</b></span>
+    <span id="pkt-calls">—</span>
+    <span id="pkt-loc"></span>
+  </div>
+  <div class="pkt-chart">
+    <div class="pkt-badges" id="pkt-badges"></div>
+    <div class="pkt-plot" id="pkt-plot"><div class="pkt-cursor" id="pkt-cursor"></div></div>
+  </div>
+  <div class="pkt-axis"><span>Dec 7, 21:33</span><span>Dec 10, 14:41</span></div>
+  <input id="pkt-range" type="range" min="0" max="65" step="1" value="0" aria-label="Hour of the run">
+  <div class="pkt-pills" id="pkt-pills"></div>
+  <figcaption>One bar per hour of the session, height is tool calls (8,266 in total, and seven hours with none, mostly while it was parked waiting for a message). Dots are the eight badges. Drag the slider or click a pill to read that hour: time, calls, and the place it talked about most.</figcaption>
+</figure>
+<script src="/js/pokemon-red-timeline.js"></script>
+<script>
+(function () {
+  var D = window.PKRED;
+  if (!D) return;
+  var plot = document.getElementById('pkt-plot'),
+      cursor = document.getElementById('pkt-cursor'),
+      badges = document.getElementById('pkt-badges'),
+      pills = document.getElementById('pkt-pills'),
+      range = document.getElementById('pkt-range'),
+      elTime = document.getElementById('pkt-time'),
+      elCalls = document.getElementById('pkt-calls'),
+      elLoc = document.getElementById('pkt-loc'),
+      max = Math.max.apply(null, D.calls),
+      start = Date.parse(D.start);
+  var bars = D.calls.map(function (c, i) {
+    var b = document.createElement('i');
+    b.style.height = (c / max * 100) + '%';
+    if (!c) b.className = 'idle';
+    b.title = 'hour ' + i + ' · ' + c + ' calls';
+    b.onmouseenter = function () { cursor.style.left = ((i + 0.5) / D.hours * 100) + '%'; };
+    plot.appendChild(b);
+    return b;
+  });
+  function fmt(h) {
+    var d = new Date(start + h * 3600e3);
+    return d.toLocaleString('en-GB', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+  function show(h) {
+    var i = Math.max(0, Math.min(D.hours - 1, Math.round(h)));
+    range.value = i;
+    cursor.style.left = ((i + 0.5) / D.hours * 100) + '%';
+    bars.forEach(function (b, j) { b.classList.toggle('hot', j === i); });
+    elTime.innerHTML = '<b>' + fmt(i) + '</b> · hour ' + i;
+    elCalls.textContent = D.calls[i] ? '· ' + D.calls[i] + ' calls' : '· no calls, waiting for a prompt';
+    elLoc.textContent = D.loc[i] ? '· ' + D.loc[i] : '';
+    document.querySelectorAll('#pkt-badges button').forEach(function (b) {
+      b.classList.toggle('on', Math.round(+b.dataset.h) === i);
+    });
+  }
+  var pos = D.badges.map(function (b) { return Math.min(99, b[4] / D.hours * 100); });
+  for (var i = 1; i < pos.length; i++) {
+    if (pos[i] - pos[i - 1] < 5) {
+      if (pos[i - 1] > 5) pos[i - 1] -= 5; else pos[i] += 5;
+    }
+  }
+  D.badges.forEach(function (b, k) {
+    var n = b[0], name = b[1], place = b[2], leader = b[3], h = b[4];
+    var btn = document.createElement('button');
+    btn.textContent = n;
+    btn.dataset.h = h;
+    var left = pos[k];
+    btn.style.left = left + '%';
+    if (left > 96) btn.classList.add('end');
+    btn.title = 'Badge ' + n + ' · ' + name + ' · ' + place + ' · ' + leader + ' · ' + h.toFixed(1) + ' h in';
+    btn.onclick = function () { show(h); };
+    badges.appendChild(btn);
+    var pill = document.createElement('button');
+    pill.textContent = n + ' · ' + leader + ' · ' + h.toFixed(1) + ' h';
+    pill.onclick = function () { show(h); };
+    pills.appendChild(pill);
+  });
+  range.oninput = function () { show(+range.value); };
+  show(0);
+})();
+</script>
+<noscript><p>The run lasted 65 hours: the first badge came at hour 2.3, the last at hour 65.1.</p></noscript>

@@ -1,0 +1,82 @@
+<style>
+#pkv {border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:12px;margin:1.75rem 0}
+#pkv .pkv-tabs {display:flex;gap:6px;margin-bottom:10px}
+#pkv .pkv-tabs button {font:600 13px/1 system-ui,sans-serif;padding:7px 11px;border:1px solid var(--line-strong);border-radius:7px;background:var(--bg);color:var(--text-2);cursor:pointer}
+#pkv .pkv-tabs button[aria-selected=true] {background:var(--accent);border-color:var(--accent);color:#fff}
+#pkv .pkv-pane {display:none}
+#pkv .pkv-pane.on {display:block}
+#pkv .pkv-pane img {display:block;width:100%;max-width:512px;margin:0 auto;image-rendering:pixelated;border-radius:4px}
+#pkv pre {margin:0 auto;padding:6px 8px;max-width:min(100%,26ch);font:13px/1.35 var(--font-mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-x:auto;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.35em - 1px),var(--line) calc(1.35em - 1px) 1.35em)}
+#pkv pre.walk {color:var(--muted)}
+#pkv figcaption {margin-top:10px}
+@media (max-width:520px){#pkv pre{font-size:10px}}
+</style>
+<figure id="pkv">
+  <div class="pkv-tabs" role="tablist" aria-label="How the frame is represented">
+    <button role="tab" aria-selected="true" data-t="screen">Screen</button>
+    <button role="tab" aria-selected="false" data-t="text">Tilemap</button>
+    <button role="tab" aria-selected="false" data-t="walk">Walls</button>
+  </div>
+  <div class="pkv-body">
+    <div class="pkv-pane on" data-p="screen">
+      <img src="/images/pokemon-red/pewter.png" width="640" height="576" alt="Pewter Gym on the Game Boy screen, with a text box reading You appear to be very gifted as">
+    </div>
+    <div class="pkv-pane" data-p="text">
+<pre>                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+┌──────────────────┐
+│                  │
+│You appear to be  │
+│                  │
+│very gifted as    │
+└──────────────────┘</pre>
+    </div>
+    <div class="pkv-pane" data-p="walk">
+<pre class="walk">####################
+####################
+####################
+####################
+####################
+####################
+##................##
+##................##
+##................##
+##................##
+########....########
+########....########
+####################
+####################
+####################
+####################
+####################
+####################</pre>
+    </div>
+  </div>
+  <figcaption>One frame, three representations. The agent never had a screenshot API: it read the 20×18 tile grid at <code>0xC3A0</code> out of the emulator's memory and mapped tile ids to letters to see text. The third view is the game's own passable-tile list, which says which of those tiles a foot can stand on.</figcaption>
+</figure>
+<script>
+(function () {
+  var root = document.getElementById('pkv');
+  if (!root) return;
+  var tabs = root.querySelectorAll('[role=tab]');
+  tabs.forEach(function (t) {
+    t.onclick = function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+      root.querySelectorAll('.pkv-pane').forEach(function (p) {
+        p.classList.toggle('on', p.dataset.p === t.dataset.t);
+      });
+    };
+  });
+})();
+</script>

@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-05-30T00:00:00+07:00
+images:
+  - "/images/gsoc-designing-config-hero.webp"
+imageAlt: "Illustration of a large configuration sheet with bracketed sections and sliders, while a koala mascot in glasses adjusts a big round knob."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![A large configuration sheet with bracketed sections and rows of sliders and toggles, while a koala mascot in glasses adjusts a big round knob on the right.](/images/gsoc-designing-config-hero.webp)
 
 With the emerge of aspect project in coala, come the need to redefine how
 configuration works and define various new parameter that should control how

@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-06-18T00:00:00+07:00
+images:
+  - "/images/gsoc-phase1-mid-hero.webp"
+imageAlt: "Illustration of a large orange star-shaped wildcard unpacking into a neat row of small tool icons, with unused pieces falling into a bin."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![A large orange star-shaped wildcard unpacks into a neat row of small tool icons, with unused pieces falling into a small bin below.](/images/gsoc-phase1-mid-hero.webp)
 
 In this week, I was [writting a patch](https://github.com/myint/autoflake/pull/18) 
 into [autoflake](https://github.com/myint/autoflake) for a new feature that

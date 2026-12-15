@@ -2,9 +2,14 @@
 title: "Path of Exile Phrecia event builds"
 description: "Path of Exile Legacy of Phrecia introduces all-new ascendancies. Mining the subreddit discussions to see which builds stand out in the event."
 date: 2025-03-01T18:39:00+07:00
+images:
+  - "/images/poe-phrecia-hero.webp"
+imageAlt: "Illustration of a hooded exile with a glowing sword in front of a wall of blue and orange skill-gem sockets, beside a grid of blank tier-list cards topped by a flame."
 ---
 
 Path of Exile [Legacy of Phrecia](https://www.poewiki.net/wiki/Legacy_of_Phrecia) has been going on for some time, it introduce all new ascendancies so let's see if what new build stands out.
+
+![A hooded exile holds a glowing orange sword before a wall of blue and orange skill-gem sockets, with a grid of blank build cards beside them and a small flame on the top row.](/images/poe-phrecia-hero.webp)
 
 ## Finding OP build in the event
 

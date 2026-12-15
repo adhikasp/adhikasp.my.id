@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-07-25T00:00:00+07:00
+images:
+  - "/images/gsoc-phase3-hero.webp"
+imageAlt: "Illustration of a koala mascot polishing a large gear while a ramp carries old blocks up into a tidy new cabinet."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![A koala mascot polishes a large gear with a soft cloth while a ramp carries old blocky shapes up into a tidy new cabinet.](/images/gsoc-phase3-hero.webp)
 
 Because aspect is still new and experimental, many things around it is still
 untested. Also, not all bear in coala (read: none of them) support aspect.

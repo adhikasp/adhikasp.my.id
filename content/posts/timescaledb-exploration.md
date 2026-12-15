@@ -5,9 +5,14 @@ description: "TimescaleDB vs MySQL and ScyllaDB for time series: one aggregation
 tags:
   - "software-development"
   - "data"
+images:
+  - "/images/timescaledb-hero.webp"
+imageAlt: "Illustration of three database cylinders racing along a timeline, one pulling ahead into fast streaks while two others trail behind."
 ---
 
 This is a simple exploration of [TimescaleDB](https://www.timescale.com/), a time-series database.
+
+![Three database cylinders race along a horizontal timeline, one pulling ahead into smooth fast tracks while the other two crawl behind under small clock faces.](/images/timescaledb-hero.webp)
 
 See the code in [adhikasp/timescaledb-exploration](https://github.com/adhikasp/timescaledb-exploration).
 

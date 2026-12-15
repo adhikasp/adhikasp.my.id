@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-05-31T00:00:00+07:00
+images:
+  - "/images/gsoc-bonding-hero.webp"
+imageAlt: "Illustration of a koala mascot with a magnifying glass studying a tree of connected boxes on a blueprint pinned to a wall."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![A koala mascot detective holds a magnifying glass over a tree of connected boxes and braces on a blueprint pinned to the wall.](/images/gsoc-bonding-hero.webp)
 
 Even though aspect project in coala still in its infancy, there are already 
 exist a basic prototype of itself in coala codebase. Today, I'll dive into

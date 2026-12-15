@@ -4,9 +4,14 @@ description: "How I got stuck on the open source community and loving it: from a
 tags:
   - "software-development"
 date: 2017-05-12T00:00:00+07:00
+images:
+  - "/images/gsoc-first-introduction-hero.webp"
+imageAlt: "Illustration of a student stepping through a doorway from a small room into a bright crowd of contributors passing puzzle pieces and cards."
 ---
 
 This is just a rant on how I got stuck on Open Source community and loving it.
+
+![A student with a backpack steps through an open doorway into a bright space full of contributors trading puzzle pieces and code cards.](/images/gsoc-first-introduction-hero.webp)
 
 6 month ago, at about October 2016, I just a normal college student who love
 programming. I like reading about new, hottest framework or library on

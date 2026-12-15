@@ -8,9 +8,14 @@ tags:
   - "tailscale"
   - "networking"
 toc: true
+images:
+  - "/images/tailscale-proxy-hero.webp"
+imageAlt: "Illustration of a warning cone blocking a pipe from a cloud, while an aqua tunnel loops down to a small house and back up to a video play button."
 ---
 
 One of the features in [TanyaGPT](https://tanyagpt.my.id/) is to "watch" a YouTube video and answer questions about it. It works by pulling the video transcript as part of the LLM inference.
+
+![A warning cone blocks a pipe coming from a cloud while an aqua tunnel loops down to a small house with a router and back up to a floating video play button.](/images/tailscale-proxy-hero.webp)
 
 The problem is, YouTube puts IP blocking on their public API, making the code work in my dev machine but not in the deployed production server that I have in fly.io. This is a common issue when using cloud providers, as their IP ranges are often blocked by services to prevent abuse.
 

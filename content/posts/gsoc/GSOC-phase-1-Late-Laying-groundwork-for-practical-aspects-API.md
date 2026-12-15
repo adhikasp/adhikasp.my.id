@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-06-26T00:00:00+07:00
+images:
+  - "/images/gsoc-phase1-late-hero.webp"
+imageAlt: "Illustration of a koala mascot laying stepping stones across a gap from a rolled configuration sheet to a turning gear."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![Two koalas lay stepping stones across a gap, bridging a rolled configuration sheet on the left and a large turning gear on the right.](/images/gsoc-phase1-late-hero.webp)
 
 The aspect module already had enough code to work on its own. What it did not
 have was the boring part that makes a module usable from somewhere else. No

@@ -5,9 +5,14 @@ tags:
   - "gsoc"
   - "software-development"
 date: 2017-07-21T00:00:00+07:00
+images:
+  - "/images/gsoc-phase2-hero.webp"
+imageAlt: "Illustration of a small machine of three connected modules with a green lamp lit, while a koala mascot holds a wrench."
 ---
 
 This post is part of my GSOC journey in coala.
+
+![A small machine made of three connected modules carries a card along a conveyor, with a green indicator lamp lit and a koala mascot holding a wrench.](/images/gsoc-phase2-hero.webp)
 
 In phase 2, my target is to make aspect-based configuration *works*. Maybe not
 with its full power and capabilities, but at least the core foundation must

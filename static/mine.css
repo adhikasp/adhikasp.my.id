@@ -452,6 +452,36 @@ iframe, video { border: 0; border-radius: 8px; }
 }
 .post-thumb:hover img { border-color: var(--accent); }
 
+/* Link-blog rows: a link card takes the thumbnail slot, so they read as links, not image-less posts. */
+.post-link {
+  grid-column: 1; grid-row: 2; align-self: start; margin-top: .4rem;
+  position: relative;
+  display: flex; flex-direction: column; gap: .05rem;
+  padding: .5rem .65rem .55rem;
+  padding-right: 1.6rem;
+  border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px;
+  background: var(--surface);
+  text-decoration: none; line-height: 1.35;
+}
+.post-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.post-link .icon {
+  position: absolute; top: .55rem; right: .5rem;
+  width: 13px; height: 13px; color: var(--muted);
+}
+.post-link:hover .icon { color: var(--accent); }
+.link-card-kicker {
+  font-size: .6rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted);
+}
+.link-card-host {
+  font-size: .82rem; font-weight: 600; color: var(--accent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.link-card-path {
+  font-family: var(--font-mono); font-size: .68rem; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
 .draft-label {
   display: inline-block;
   margin-left: .5rem;
@@ -471,6 +501,7 @@ iframe, video { border: 0; border-radius: 8px; }
   .post-item h2 { font-size: 1.15rem; }
   .post-main, .post-item time, .post-thumb { grid-column: 1; grid-row: auto; }
   .post-thumb { margin: .4rem 0 .5rem; }
+  .post-link { grid-column: 1; grid-row: auto; margin: .45rem 0 .1rem; }
 }
 
 .meta-line {

@@ -7,6 +7,20 @@
 {{- if reflect.IsMap . -}}{{- $p = .page -}}{{- $first = (.first | default false) -}}{{- end -}}
 <li class="post-item h-entry">
 	<time class="dt-published" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>
+	{{- $link := $p.Params.link -}}
+	{{- if $link }}
+	{{- /* Link-blog row: no thumbnail exists, so show where the link goes instead of an empty column. */ -}}
+	{{- $u := urls.Parse $link -}}
+	{{- $host := strings.TrimPrefix "www." $u.Host -}}
+	{{- $path := strings.TrimPrefix "/" $u.Path -}}
+	{{- if $u.RawQuery }}{{ $path = printf "%s?%s" $path $u.RawQuery }}{{ end -}}
+	<a class="post-link" href="{{ $link }}" target="_blank" rel="noopener" tabindex="-1" aria-label="External link: {{ $host }}">
+		<span class="link-card-kicker">Link</span>
+		<span class="link-card-host">{{ $host }}</span>
+		{{- with $path }}<span class="link-card-path">{{ . }}</span>{{ end }}
+		{{- partial "icons/external-link.svg" $p }}
+	</a>
+	{{- else }}
 	{{- $thumb := partial "card-image.html" (dict "page" $p "body" true "thumb" true) -}}
 	{{- if $thumb }}
 	{{- $r640 := resources.Get (strings.TrimPrefix "/" $thumb) -}}
@@ -20,6 +34,7 @@
 		{{- $srcset = printf "%s %dw, %s %dw" (partial "ver.html" $t320) $w320 (partial "ver.html" $thumb) $w -}}
 	{{- end -}}
 	<a class="post-thumb" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ partial "ver.html" $thumb }}"{{ with $srcset }} srcset="{{ . }}" sizes="(max-width: 640px) 100vw, 160px"{{ end }} alt="{{ with $p.Params.imageAlt }}{{ . }}{{ else }}{{ $p.Title }}{{ end }}" loading="{{ if $first }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if $first }} fetchpriority="high"{{ end }} width="{{ $w }}" height="{{ $h }}"></a>
+	{{- end }}
 	{{- end }}
 	<div class="post-main">
 		<h2 class="p-name"><a class="u-url" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if $p.Draft }}<span class="draft-label">DRAFT</span>{{ end }}</h2>

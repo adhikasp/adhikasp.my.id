@@ -3,7 +3,8 @@ title: "Does compacting an agent's context hurt it? I checked 113 times"
 date: 2026-12-16T08:08:00+07:00
 description: "113 auto-compactions across 43 long agent sessions: context shrank 11x, no measurable rework, and 0.8% of prompt tokens went to summaries."
 tags: ["agents", "agent-generated"]
-images: ["/images/kelir-context-sawtooth.svg"]
+images: ["/images/kelir-context-compaction-hero.webp"]
+imageAlt: "Flat illustration of a tall stack of blank paper sheets next to a short stack pressed under a plate, with a small sawtooth line."
 toc: true
 ---
 

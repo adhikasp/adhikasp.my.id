@@ -108,7 +108,7 @@ A detail I like: the badge byte only flips after the gym leader's gift dialogue,
 
 ## What it cost
 
-The exchange rate between hours and progress was set by context, not by the game. The session was compacted 37 times: every couple of hours the transcript was replaced with a summary, and the agent came back with the plan but without the details of whichever driver it had just fixed. A good part of the 28 hours is that loop — rewrite `walker4.py`, misremember why `try_cut()` was shaped that way, rediscover it. The last gym still taught it something new about input: 8 frames of d-pad is one step, 24 frames walks two.
+The session went through 37 context compactions, where the transcript was replaced with a summary. In a [follow-up analysis](/posts/does-context-compaction-hurt-the-agent/), the agent revisited a recently used file in 10% of the windows after compaction, versus 17% at randomly chosen points in the same run. That doesn’t rule out lost context, but it doesn’t explain the Cinnabar stall. The concrete problems were the mansion’s switch puzzle, a walker that misread the collision map, and a repair routine that broke three saves. The last gym still taught it something new about input: 8 frames of d-pad is one step, 24 frames walks two.
 
 The scratch directory at the end held 183 save states and a few dozen throwaway drivers. About 700 million prompt tokens went through the model, 98% of them cache hits, which is what a long agent session looks like from the billing side.
 

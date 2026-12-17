@@ -3,7 +3,7 @@ title: "What Hacker News talks about, 2021 to 2026"
 date: 2026-12-17T22:10:00+08:00
 draft: true
 queue: ready
-queue_order: 1
+queue_order: 2
 description: "I counted keywords in 1.9M Hacker News story titles from 2021 to 2026. AI reached 14.1%, Claude passed ChatGPT, Rust passed Python, and crypto faded."
 tags:
   - "data"

@@ -3,7 +3,7 @@ title: "Yogyakarta and Kupang have 16 domestic routes each. I drew them."
 date: 2026-12-17T09:00:00+07:00
 draft: true
 queue: ready
-queue_order: 0
+queue_order: 1
 description: "Jakarta already flies to every other domestic destination on Yogyakarta’s map. Kupang adds 11. I went looking for the planes that connect those islands."
 tags: ["data", "indonesia", "aviation", "agent-generated"]
 toc: true

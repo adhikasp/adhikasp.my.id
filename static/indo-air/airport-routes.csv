@@ -1,0 +1,106 @@
+Airport,Label,Domestic nonstop,Domestic within two legs,International nonstop,Domestic codes,International codes,Source
+AAP,Samarinda,6,53,0,BDJ BEJ CGK GHS SUB YIA,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+ABU,Atambua,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+AMQ,Ambon,11,72,0,CGK DOB LUV NAM NBX SOQ SQN SUB SXK TTE UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+APD,Bone,4,41,0,BPN KDI MOH UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+ARD,Alor,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BDJ,Banjarmasin,11,68,1,AAP BPN BTW CGK DPS HMS KBU SRG SUB UPG YIA,KUL,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BDO,Bandung,9,61,0,BPN DPS KNO PDG PKU PLM PNK SUB UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BEJ,Tanjung Redeb ,4,64,0,AAP CGK SUB UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BIK,Biak,3,43,0,DJJ SOQ UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BJW,Bajawa,2,17,0,KOE LBJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BKS,Bengkulu,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BMU,Bima,3,44,0,DPS LOP UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BPN,Balikpapan,18,75,3,APD BDJ BDO BTH CGK DPS GHS LOP MDC MJU PKY PLW PNK SRG SUB TRK UPG YIA,BWN KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BTH,Batam,15,61,3,BPN CGK DTB DUM KNO LMU NTX PDG PGK PKU PLM PNK SUB TKG YIA,ICN KUL PEN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BTJ,Banda Aceh,2,51,2,CGK KNO,KUL PEN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BTW,Batu Licin,2,40,0,BDJ UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BUW,Bau Bau,1,37,0,UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+BWX,Banyuwangi,3,52,0,CGK LOP SUB,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+CGK,Jakarta Soekarno-Hatta,46,100,49,AAP AMQ BDJ BEJ BKS BPN BTH BTJ BWX DHX DJB DJJ DPS DTB GTO KDI KNO KOE LBJ LLJ LOP MDC MKQ MLG MOH PDG PGK PKN PKU PKY PLM PLW PNK SKJ SMQ SOC SOQ SRG SUB TJQ TKG TNJ TRK TTE UPG YIA,AMS AUH BKI BKK BOM BWN CAI CAN CKG CMB DAD DMK DOH DXB FOC HAK HAN HKG HND ICN IST JED JHB KBR KCH KMG KTI KUL MCT MED MEL MNL NKG NNG NRT PEK PEN PER PVG RUH SGN SIN SYD SZB SZX TFU TPE WUH XMN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DEX,Dekai,1,12,0,DJJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DHX,Kediri,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DJB,Jambi,3,51,0,CGK KNO YIA,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DJJ,Jayapura,12,68,0,BIK CGK DEX MKQ MKW NBX OKL SOQ TIM UPG WMX ZRI,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DOB,Dobo,1,2,0,LUV,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DPS,Bali,20,87,38,BDJ BDO BMU BPN CGK HLP KNO KOE LBJ LOP MDC PNK SOQ SUB SWQ TIM TMC UPG WGP YIA,ADL AKL AUH AVV BKK BLR BNE BOM CAN CNS DEL DIL DMK DOH DRW DXB HAN HKG HKT ICN IST KUL MCY MEL MNL NRT NTL OOL PER PKX PUS SGN SIN SYD SZB TFU TPE XMN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DTB,Silangit,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+DUM,Dumai,1,15,0,BTH,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+ENE,Ende,2,17,0,KOE LBJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+EWE,Agats,2,8,0,MKQ TIM,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+FKQ,Fakfak,1,12,0,SOQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+FLZ,Sibolga (Pinangsori),1,13,0,KNO,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+GHS,Melak,2,20,0,AAP BPN,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+GNS,Gunungsitoli,3,15,0,KNO PDG PKU,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+GTO,Gorontalo,3,61,0,CGK MDC UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+HLP,Jakarta Halim,9,44,0,DPS JBB JOG KNO MLG PDG PKU PLM SUB,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+HMS,Muara Teweh,1,11,0,BDJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+JBB,Jember,1,9,0,HLP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+JOG,Yogyakarta Adisutjipto,1,9,0,HLP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KBU,Stagen,1,11,0,BDJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KDI,Kendari,4,63,0,APD CGK SUB UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KJT,Kertajati,0,0,1,,SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KNG,Kaimana,2,12,0,MKW SOQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KNO,Medan,13,61,5,BDO BTH BTJ CGK DJB DPS FLZ GNS HLP LSW PLM SUB YIA,DMK KUL MCT PEN SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KOE,Kupang,16,73,0,ABU ARD BJW CGK DPS ENE LBJ LKA LWE MOF RTG RTI SUB TMC UPG WGP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KSR,Selayar,1,37,0,UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KTG,Ketapang,1,11,0,PNK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+KXB,Kolaka,1,37,0,UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LAH,Labuha,1,7,0,TTE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LBJ,Labuan Bajo,9,73,2,BJW CGK DPS ENE KOE LOP MOF TMC UPG,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LKA,Larantuka,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LLJ,Lubuk Linggau,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LMU,Bukit Padi,1,15,0,BTH,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LOP,Lombok,10,68,2,BMU BPN BWX CGK DPS LBJ SUB SWQ UPG WGP,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LSW,Lhokseumawe,1,13,0,KNO,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LUV,Langgur,1,11,0,AMQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LUW,Luwuk,4,62,0,CGK MDC PLW UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+LWE,Lewoleba,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MDC,Manado,9,70,3,BPN CGK DPS GTO LUW SOQ SUB TTE UPG,CAN SIN SZX,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MJU,Mamuju,2,41,0,BPN UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MKQ,Merauke,4,66,0,CGK DJJ EWE UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MKW,Manokwari,4,17,0,DJJ KNG NBX SOQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MLG,Malang,2,49,0,CGK HLP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MOF,Maumere,3,47,0,KOE LBJ UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MOH,Morowali,3,38,0,APD PLW UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+MXB,Masamba,1,37,0,UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+NAM,Namniwel,1,11,0,AMQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+NBX,Nabire,5,48,0,AMQ DJJ MKW TIM UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+NTX,Natuna,1,15,0,BTH,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+OKL,Oksibil,1,12,0,DJJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+OTI,Gotalalamo,1,7,0,TTE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PDG,Padang,6,54,2,BDO BTH CGK GNS HLP YIA,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PGK,Pangkal Pinang,3,49,0,BTH CGK YIA,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PKN,Pangkalanbun,3,49,0,CGK SRG SUB,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PKU,Pekanbaru,7,55,2,BDO BTH CGK GNS HLP SUB YIA,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PKY,Palangkaraya,5,52,0,BPN CGK SRG SUB YIA,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PLM,Palembang,6,57,2,BDO BTH CGK HLP KNO SUB,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PLW,Palu,7,65,0,BPN CGK LUW MOH SUB TLI UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PNK,Pontianak,11,62,3,BDO BPN BTH CGK DPS KTG PSU SQG SRG SUB YIA,KCH KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+PSU,Putussibau,1,11,0,PNK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+RTG,Ruteng,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+RTI,Rote,1,16,0,KOE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SKJ,Singkawang,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SMQ,Sampit,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SOC,Surakarta,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SOQ,Sorong,12,77,0,AMQ BIK CGK DJJ DPS FKQ KNG MDC MKW NBX TIM UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SQG,Sintang,1,11,0,PNK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SQN,Sanana,2,14,0,AMQ TTE,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SRG,Semarang,8,69,2,BDJ BPN CGK PKN PKY PNK SUB UPG,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SUB,Surabaya,27,95,10,AAP AMQ BDJ BDO BEJ BPN BTH BWX CGK HLP KDI KNO KOE LOP MDC PKN PKU PKY PLM PLW PNK SMQ SRG TMC TRK TTE UPG,BWN CAN DMK FOC HKG JHB KUL PEN SIN SZX,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SWQ,Sumbawa Besar,2,21,0,DPS LOP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+SXK,Saumlaki,1,11,0,AMQ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TIM,Timika,6,50,0,DJJ DPS EWE NBX SOQ UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TJQ,Tanjung Pandan,1,46,1,CGK,SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TKG,Bandar Lampung,2,49,0,BTH CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TLI,Toli Toli,1,7,0,PLW,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TMC,Tambolaka,4,44,0,DPS KOE LBJ SUB,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TNJ,Tanjung Pinang,1,46,0,CGK,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TRK,Tarakan,4,64,0,BPN CGK SUB UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TTE,Ternate,7,70,0,AMQ CGK LAH MDC OTI SUB UPG,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+TXE,Takengon,1,14,0,KNO,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+UPG,Makassar,37,91,2,AMQ APD BDJ BDO BEJ BIK BMU BPN BTW BUW CGK DJJ DPS GTO KDI KOE KSR KXB LBJ LOP LUW MDC MJU MKQ MKW MOF MOH MXB NBX PLW SOQ SRG SUB TIM TRK TTE YIA,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+WGP,Waingapu,3,30,0,DPS KOE LOP,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+WMX,Wamena,2,14,0,DJJ TIM,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+YIA,Yogyakarta International,16,77,2,AAP BDJ BPN BTH CGK DJB DPS KNO LOP PDG PGK PKU PKY PLM PNK UPG,KUL SIN,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes
+ZRI,Serui,1,12,0,DJJ,,WhatFliesWhere 2026-11-27 CC BY 4.0 https://github.com/whatflieswhere/flight-routes

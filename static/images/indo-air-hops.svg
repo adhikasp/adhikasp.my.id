@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="374.4pt" height="267pt" viewBox="0 0 374.4 267" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 267 
+L 374.4 267 
+L 374.4 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 111 71 
+L 210 71 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 111 71 
+L 156.54 71 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 111 104 
+L 201.09 104 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 111 104 
+L 147.63 104 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 111 137 
+L 205.05 137 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 111 137 
+L 137.73 137 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 111 170 
+L 197.13 170 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 111 170 
+L 130.8 170 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 111 203 
+L 187.23 203 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 111 203 
+L 126.84 203 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 111 236 
+L 183.27 236 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #e3e9ec; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 111 236 
+L 126.84 236 
+" clip-path="url(#p14818e36e5)" style="fill: none; stroke: #2a78d6; stroke-width: 7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Domestic destinations</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #486076" x="12" y="47.598047" transform="rotate(-0 12 47.598047)">Origin</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #486076" x="244" y="47.597656" transform="rotate(-0 244 47.597656)">Nonstop</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #486076" x="361" y="47.598047" transform="rotate(-0 361 47.598047)">Up to 2 legs</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="73.857852" transform="rotate(-0 12 73.857852)">Jakarta CGK</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="74.117188" transform="rotate(-0 235 74.117188)">46</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="74.117188" transform="rotate(-0 348 74.117188)">100</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="106.857852" transform="rotate(-0 12 106.857852)">Makassar</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="107.117188" transform="rotate(-0 235 107.117188)">37</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="107.117188" transform="rotate(-0 348 107.117188)">91</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="139.857852" transform="rotate(-0 12 139.857852)">Surabaya</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="140.117188" transform="rotate(-0 235 140.117188)">27</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="140.117188" transform="rotate(-0 348 140.117188)">95</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="172.857852" transform="rotate(-0 12 172.857852)">Bali</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="173.117188" transform="rotate(-0 235 173.117188)">20</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="173.117188" transform="rotate(-0 348 173.117188)">87</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="205.857852" transform="rotate(-0 12 205.857852)">Yogyakarta</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="206.117188" transform="rotate(-0 235 206.117188)">16</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="206.117188" transform="rotate(-0 348 206.117188)">77</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="238.857422" transform="rotate(-0 12 238.857422)">Kupang</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="235" y="239.117188" transform="rotate(-0 235 239.117188)">16</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="348" y="239.117188" transform="rotate(-0 348 239.117188)">73</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p14818e36e5">
+   <rect x="0" y="0" width="374.4" height="267"/>
+  </clipPath>
+ </defs>
+</svg>

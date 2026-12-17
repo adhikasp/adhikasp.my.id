@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="374.4pt" height="264pt" viewBox="0 0 374.4 264" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 264 
+L 374.4 264 
+L 374.4 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 95 106.8 
+L 32.3 135.4 
+L 32.3 139.8 
+L 78.5 126.6 
+L 95 126.6 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 95 162.9 
+L 73 175 
+L 73 178.3 
+L 95 172.8 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 76.3 104.6 
+L 66.4 104.6 
+L 66.4 118.9 
+L 75.2 118.9 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 33.4 135.4 
+L 29 132.1 
+L 31.2 139.8 
+L 33.4 139.8 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 95 106.8 
+L 157.7 135.4 
+L 157.7 139.8 
+L 111.5 126.6 
+L 95 126.6 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 95 162.9 
+L 117 175 
+L 117 178.3 
+L 95 172.8 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 113.7 104.6 
+L 123.6 104.6 
+L 123.6 118.9 
+L 114.8 118.9 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 156.6 135.4 
+L 161 132.1 
+L 158.8 139.8 
+L 156.6 139.8 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 89.5 73.8 
+L 90.6 67.2 
+L 92.8 62.8 
+L 95 61.7 
+L 97.2 62.8 
+L 99.4 67.2 
+L 100.5 73.8 
+L 100.5 151.9 
+L 96.1 179.4 
+L 93.9 179.4 
+L 89.5 151.9 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 279 108.48 
+L 221.4 111.36 
+L 221.4 116.16 
+L 255.96 120.96 
+L 279 120.96 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 279 156.48 
+L 257.88 162.24 
+L 257.88 166.08 
+L 279 163.2 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 263.64 101.76 
+L 257.88 101.76 
+L 256.92 117.12 
+L 259.8 125.76 
+L 263.64 120.96 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 279 108.48 
+L 336.6 111.36 
+L 336.6 116.16 
+L 302.04 120.96 
+L 279 120.96 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 279 156.48 
+L 300.12 162.24 
+L 300.12 166.08 
+L 279 163.2 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 294.36 101.76 
+L 300.12 101.76 
+L 301.08 117.12 
+L 298.2 125.76 
+L 294.36 120.96 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 274.2 79.68 
+L 275.16 73.92 
+L 277.08 70.08 
+L 279 69.12 
+L 280.92 70.08 
+L 282.84 73.92 
+L 283.8 79.68 
+L 283.8 147.84 
+L 279.96 171.84 
+L 278.04 171.84 
+L 274.2 147.84 
+z
+" clip-path="url(#p9a3bc08538)" style="fill: #eb6834"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 92.8 71.6 
+L 97.2 71.6 
+" clip-path="url(#p9a3bc08538)" style="fill: none; stroke: #fcfcfb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 269.4 101.76 
+L 252.12 101.76 
+" clip-path="url(#p9a3bc08538)" style="fill: none; stroke: #132f44; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 288.6 101.76 
+L 305.88 101.76 
+" clip-path="url(#p9a3bc08538)" style="fill: none; stroke: #132f44; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 277.08 77.76 
+L 280.92 77.76 
+" clip-path="url(#p9a3bc08538)" style="fill: none; stroke: #fcfcfb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Two airports in Yogyakarta</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="95" y="51.117188" transform="rotate(-0 95 51.117188)">YIA</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="95" y="201.117656" transform="rotate(-0 95 201.117656)">Airbus A320</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2a78d6" x="95" y="229.156875" transform="rotate(-0 95 229.156875)">517 of 931</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="95" y="248.598047" transform="rotate(-0 95 248.598047)">departure matches</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="279" y="51.117188" transform="rotate(-0 279 51.117188)">JOG</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="279" y="201.117188" transform="rotate(-0 279 201.117188)">ATR 72</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #eb6834" x="279" y="229.156875" transform="rotate(-0 279 229.156875)">120 of 121</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="279" y="248.598047" transform="rotate(-0 279 248.598047)">departure matches</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9a3bc08538">
+   <rect x="0" y="0" width="374.4" height="264"/>
+  </clipPath>
+ </defs>
+</svg>

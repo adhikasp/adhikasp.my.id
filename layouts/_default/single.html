@@ -4,6 +4,9 @@
 <article class="h-entry">
 	<header class="post-head">
 		<h1 class="p-name">{{ .Title }}</h1>
+		{{- if .Draft }}
+		<p class="draft-banner">{{ if eq (.Params.queue | default "") "ready" }}Queued draft &mdash; auto-publishes after 7 quiet days{{ with .Params.queue_order }} (queue #{{ . }}){{ end }}{{ else }}Draft &mdash; not published{{ end }}</p>
+		{{- end }}
 		{{- if and (not $isPage) (eq .Section "posts") (ge (len .Description) 80) (not (strings.Contains $plain (substr .Description 0 40))) }}
 		<p class="lede">{{ .Description }}</p>
 		{{- end }}

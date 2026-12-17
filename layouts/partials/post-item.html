@@ -37,7 +37,7 @@
 	{{- end }}
 	{{- end }}
 	<div class="post-main">
-		<h2 class="p-name"><a class="u-url" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if $p.Draft }}<span class="draft-label">DRAFT</span>{{ end }}</h2>
+		<h2 class="p-name"><a class="u-url" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if $p.Draft }}<span class="draft-label">DRAFT</span>{{ if and $p.Draft (eq ($p.Params.queue | default "") "ready") }}<span class="queue-label">QUEUED{{ with $p.Params.queue_order }} #{{ . }}{{ end }}</span>{{ end }}{{ end }}</h2>
 		{{- with partial "page-desc.html" $p }}<p class="summary p-summary">{{ . }}</p>{{ end }}
 		<div class="meta-line">
 			{{- if eq $p.Section "posts" }}

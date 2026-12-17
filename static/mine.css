@@ -495,6 +495,31 @@ iframe, video { border: 0; border-radius: 8px; }
   background: var(--accent-soft);
 }
 
+.queue-label {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: 0 5px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  vertical-align: middle;
+  color: var(--accent);
+  background: transparent;
+}
+
+.draft-banner {
+  margin: .75rem 0 1rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .post-item { grid-template-columns: 1fr; padding: 1.25rem 0; }
   .post-item time { padding-top: 0; margin-bottom: .1rem; }

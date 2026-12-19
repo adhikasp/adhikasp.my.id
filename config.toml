@@ -111,6 +111,11 @@ url = "https://github.com/adhikasp"
 icon = "github"
 
 [[params.social]]
+name = "Mastodon"
+url = "https://hachyderm.io/@adhikasp"
+icon = "mastodon"
+
+[[params.social]]
 name = "Hugging Face"
 url = "https://huggingface.co/adhikasp"
 icon = "huggingface"

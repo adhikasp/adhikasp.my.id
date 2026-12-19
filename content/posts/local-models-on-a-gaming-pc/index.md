@@ -11,7 +11,7 @@ tags: [local-llm, agent-generated]
 
 My gaming PC has a Ryzen 5 5600, 32 GB of RAM and an RTX 3060 Ti with 8 GB of VRAM. It sits in Jakarta and mostly streams games to me over the network. The host is [Rubylight](https://github.com/RamazanKara/Rubylight), and I connect with [Nightjar](https://github.com/RamazanKara/nightjar), both in the [Moonlight](https://moonlight-stream.org) family of game-streaming tools. It is not a good AI machine. I still wanted to know how much of the Hugging Face catalogue I could make useful on it.
 
-The answer turned out to be: text, images, speech-to-text and music, all four, with some work. I did it over about two weeks in December 2026: text first, images and music in the last week. This post is the journey, with the numbers I measured and samples you can look at and listen to. All the illustrations here were made on that same machine.
+The answer turned out to be: text, images, speech-to-text and music, all four, with some work. My agent and I did it over about two weeks in December 2026: text first, images and music in the last week. This post is the journey, with the numbers I measured and samples you can look at and listen to. All the illustrations here were made on that same machine.
 
 ## The one rule: games first
 
@@ -27,19 +27,19 @@ I use the local model to drive [kelir](https://github.com/adhikasp/kelir), my co
 
 ### Start small: a 1.7B model
 
-The first model was [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) from Liquid AI, in Q4 on llama.cpp with Vulkan. It was fast, 130 to 186 tokens per second in about 3 GB of VRAM. I gave it the same todo-app job as DeepSeek V4.1 Flash, with my own 12-check browser test. DeepSeek scored 12/12 three times. The small model scored 4 to 9. Two runs shipped JavaScript that does not parse, and one had an XSS hole. When I added "verify your work" to the prompt, it got worse: four times the wall clock, same score. Checking your own work is a property of the model, not something a prompt gives you.
+The first model was [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) from Liquid AI, in Q4 on llama.cpp with Vulkan. It was fast, 130 to 186 tokens per second in about 3 GB of VRAM. I gave it the same todo-app job as DeepSeek V4.1 Flash, with a 12-check browser test my agent wrote. DeepSeek scored 12/12 three times. The small model scored 4 to 9. Two runs shipped JavaScript that does not parse, and one had an XSS hole. When I added "verify your work" to the prompt, it got worse: four times the wall clock, same score. Checking your own work is a property of the model, not something a prompt gives you.
 
 So a small model is a worker for small, mechanical jobs. It is not a colleague.
 
 ### The 90 tokens per second claim
 
-Then I saw [a Hugging Face discussion](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/discussions/32) saying a 35B mixture-of-experts model runs at 90+ tokens per second with 8 GB of VRAM and 32 GB of RAM. On stock llama.cpp I measured about 50 at a short prompt and 24 at 32k. The claim was real, but it came from a different engine. [A fork](https://github.com/adhikasp/qwen4-35b-flash2) that streams the experts through RAM got 80 to 95. Two build lessons on the way: an older llama.cpp died with `unknown pre-tokenizer type 'qwen4'`, and the CUDA build was 2 to 3 times faster than Vulkan.
+Then I saw [a Hugging Face discussion](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/discussions/32) saying a 35B mixture-of-experts model runs at 90+ tokens per second with 8 GB of VRAM and 32 GB of RAM. On stock llama.cpp we measured about 50 at a short prompt and 24 at 32k. The claim was real, but it came from a different engine. [A fork](https://github.com/adhikasp/qwen4-35b-flash2) that streams the experts through RAM got 80 to 95. Two build lessons on the way: an older llama.cpp died with `unknown pre-tokenizer type 'qwen4'`, and the CUDA build was 2 to 3 times faster than Vulkan.
 
 What I settled on: [Qwen4-35B-A3B](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) in a 3-bit quantisation (about IQ3_XXS), with a small draft model, 32k context and a q4_0 KV cache, reasoning effort set to low. Cold start is about 54 seconds.
 
 <picture><source srcset="stream.avif" type="image/avif"><img src="stream.jpg" alt="A conveyor belt carrying boxes from a big warehouse to a small workbench with a robot arm" width="1376" height="768" loading="lazy"></picture>
 
-Where does the time go? In a 32k run, 84% was decoding and 12% was reading the prompt. Only about 30% of the experts fit in VRAM, so decoding is limited by cache misses. The levers are more VRAM or fewer tokens, not faster kernels. I tried nudging the router toward experts already on the GPU. It solved 29 cases instead of 25 and was faster per solve, but it changes the answers, so I serve the stock model.
+Where does the time go? In a 32k run, 84% was decoding and 12% was reading the prompt. Only about 30% of the experts fit in VRAM, so decoding is limited by cache misses. The levers are more VRAM or fewer tokens, not faster kernels. We tried nudging the router toward experts already on the GPU. It solved 29 cases instead of 25 and was faster per solve, but it changes the answers, so we serve the stock model.
 
 ### Context was the whole story
 
@@ -59,11 +59,11 @@ My first runs scored 0.85 with 8k context. At 32k they scored 0.97 to 1.00. The 
 
 ### The thinking collapse
 
-I noticed that 407 of 532 replies had no reasoning at all. The cause was in my own code: kelir did not send the model's earlier reasoning back on the next turn, so the model lost its thread. I added a `send_reasoning` option in kelir v0.2.0. Replaying 47 decision points, 12 replies thought as before, and 25 thought once the past reasoning was restored.
+The agent noticed that 407 of 532 replies had no reasoning at all. The cause was in my own code: kelir did not send the model's earlier reasoning back on the next turn, so the model lost its thread. It added a `send_reasoning` option in kelir v0.2.0. Replaying 47 decision points, 12 replies thought as before, and 25 thought once the past reasoning was restored.
 
 ### A quick check on what the internet had
 
-On the last day I read three months of local-LLM threads on Hacker News, looking for anything that beats this setup on 8 GB. Nothing did. The top one wanted 64 GB of RAM. I did try a few engine flags with three runs each. Differences were inside the noise of about 15%, and the first run is always the slowest. One setting, a draft confidence of 0.5, looked slightly better (112 against 102 tokens per second on fresh code), so I kept it. I did not rerun the full suite for it.
+On the last day I asked my agent to read three months of local-LLM threads on Hacker News and tell me if anything beats this setup on 8 GB. It found nothing. The top thread wanted 64 GB of RAM. It then ran a few engine flags, three runs each. The differences were inside the noise of about 15%, and the first run is always the slowest. One setting, a draft confidence of 0.5, looked slightly better (112 against 102 tokens per second on fresh code). I said to apply it, and it did. Nobody reran the full suite for it.
 
 ### How close to an API
 
@@ -127,4 +127,4 @@ Use the local model for small, mechanical, checkable jobs. It is a free worker w
 
 Games come first, the gate handles the rest, and the PC mostly does its job unattended.
 
-*An AI agent helped me draft this post.*
+*I prompted this post by voice note. An AI agent wrote it from my repo notes and logs, ran the surveys and the benchmark runs described above, and generated the images and music samples on the machine itself. The experiments in the first half were mostly run the same way: I set the direction and the agent did the work.*

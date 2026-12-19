@@ -49,34 +49,34 @@ L 101 180
 " clip-path="url(#pb1323cfdd5)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #486076; stroke-width: 0.8"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Nonstop distance (km)</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Nonstop distance (km)</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="49.117656" transform="rotate(-0 12 49.117656)">Yogyakarta</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="12" y="49.117656" transform="rotate(-0 12 49.117656)">Yogyakarta</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="360" y="48.857852" transform="rotate(-0 360 48.857852)">1 under 500 km</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #132f44" x="360" y="48.857852" transform="rotate(-0 360 48.857852)">1 under 500 km</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="12" y="127.117188" transform="rotate(-0 12 127.117188)">Kupang</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="12" y="127.117188" transform="rotate(-0 12 127.117188)">Kupang</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="360" y="126.857852" transform="rotate(-0 360 126.857852)">12 under 500 km</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #132f44" x="360" y="126.857852" transform="rotate(-0 360 126.857852)">12 under 500 km</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="16" y="203.597656" transform="rotate(-0 16 203.597656)">0</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="16" y="203.597656" transform="rotate(-0 16 203.597656)">0</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="101" y="203.597656" transform="rotate(-0 101 203.597656)">500</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="101" y="203.597656" transform="rotate(-0 101 203.597656)">500</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="186" y="203.597656" transform="rotate(-0 186 203.597656)">1,000</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="186" y="203.597656" transform="rotate(-0 186 203.597656)">1,000</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="271" y="203.597656" transform="rotate(-0 271 203.597656)">1,500</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="271" y="203.597656" transform="rotate(-0 271 203.597656)">1,500</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #486076" x="356" y="203.597656" transform="rotate(-0 356 203.597656)">2,000</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #486076" x="356" y="203.597656" transform="rotate(-0 356 203.597656)">2,000</text>
    </g>
    <g id="patch_2">
     <path d="M 88.08 83.5 

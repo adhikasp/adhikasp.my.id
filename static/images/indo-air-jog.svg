@@ -197,31 +197,31 @@ L 280.92 77.76
 " clip-path="url(#p9a3bc08538)" style="fill: none; stroke: #fcfcfb; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Two airports in Yogyakarta</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Two airports in Yogyakarta</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="95" y="51.117188" transform="rotate(-0 95 51.117188)">YIA</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="95" y="51.117188" transform="rotate(-0 95 51.117188)">YIA</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="95" y="201.117656" transform="rotate(-0 95 201.117656)">Airbus A320</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="95" y="201.117656" transform="rotate(-0 95 201.117656)">Airbus A320</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2a78d6" x="95" y="229.156875" transform="rotate(-0 95 229.156875)">517 of 931</text>
+    <text style="font-weight: 700; font-size: 16px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #2a78d6" x="95" y="229.156875" transform="rotate(-0 95 229.156875)">517 of 931</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="95" y="248.598047" transform="rotate(-0 95 248.598047)">departure matches</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="95" y="248.598047" transform="rotate(-0 95 248.598047)">departure matches</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="279" y="51.117188" transform="rotate(-0 279 51.117188)">JOG</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="279" y="51.117188" transform="rotate(-0 279 51.117188)">JOG</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="279" y="201.117188" transform="rotate(-0 279 201.117188)">ATR 72</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="279" y="201.117188" transform="rotate(-0 279 201.117188)">ATR 72</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #eb6834" x="279" y="229.156875" transform="rotate(-0 279 229.156875)">120 of 121</text>
+    <text style="font-weight: 700; font-size: 16px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #eb6834" x="279" y="229.156875" transform="rotate(-0 279 229.156875)">120 of 121</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486076" x="279" y="248.598047" transform="rotate(-0 279 248.598047)">departure matches</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #486076" x="279" y="248.598047" transform="rotate(-0 279 248.598047)">departure matches</text>
    </g>
   </g>
  </g>

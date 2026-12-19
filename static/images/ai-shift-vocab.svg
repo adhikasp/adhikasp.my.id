@@ -58,7 +58,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="61.848" y="305.307195" transform="rotate(-0 61.848 305.307195)">2021</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="61.848" y="305.307195" transform="rotate(-0 61.848 305.307195)">2021</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -73,7 +73,7 @@ L 121.5912 23.457891
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="121.5912" y="305.307195" transform="rotate(-0 121.5912 305.307195)">2022</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="121.5912" y="305.307195" transform="rotate(-0 121.5912 305.307195)">2022</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -88,7 +88,7 @@ L 181.3344 23.457891
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="181.3344" y="305.307195" transform="rotate(-0 181.3344 305.307195)">2023</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="181.3344" y="305.307195" transform="rotate(-0 181.3344 305.307195)">2023</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -103,7 +103,7 @@ L 241.0776 23.457891
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="241.0776" y="305.307195" transform="rotate(-0 241.0776 305.307195)">2024</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="241.0776" y="305.307195" transform="rotate(-0 241.0776 305.307195)">2024</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -118,7 +118,7 @@ L 300.98448 23.457891
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="300.98448" y="305.307195" transform="rotate(-0 300.98448 305.307195)">2025</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="300.98448" y="305.307195" transform="rotate(-0 300.98448 305.307195)">2025</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -133,7 +133,7 @@ L 360.72768 23.457891
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="360.72768" y="305.307195" transform="rotate(-0 360.72768 305.307195)">2026</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="360.72768" y="305.307195" transform="rotate(-0 360.72768 305.307195)">2026</text>
      </g>
     </g>
     <g id="xtick_7">
@@ -148,7 +148,7 @@ L 420.47088 23.457891
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="420.47088" y="305.307195" transform="rotate(-0 420.47088 305.307195)">2027</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="420.47088" y="305.307195" transform="rotate(-0 420.47088 305.307195)">2027</text>
      </g>
     </g>
    </g>
@@ -170,7 +170,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="293.938543" transform="rotate(-0 54.848 293.938543)">0</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="293.938543" transform="rotate(-0 54.848 293.938543)">0</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -185,7 +185,7 @@ L 430.128 255.612506
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="259.981159" transform="rotate(-0 54.848 259.981159)">10</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="259.981159" transform="rotate(-0 54.848 259.981159)">10</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -200,7 +200,7 @@ L 430.128 221.655122
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="226.023775" transform="rotate(-0 54.848 226.023775)">20</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="226.023775" transform="rotate(-0 54.848 226.023775)">20</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -215,7 +215,7 @@ L 430.128 187.697738
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="192.06639" transform="rotate(-0 54.848 192.06639)">30</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="192.06639" transform="rotate(-0 54.848 192.06639)">30</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -230,7 +230,7 @@ L 430.128 153.740354
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="158.109006" transform="rotate(-0 54.848 158.109006)">40</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="158.109006" transform="rotate(-0 54.848 158.109006)">40</text>
      </g>
     </g>
     <g id="ytick_6">
@@ -245,7 +245,7 @@ L 430.128 119.78297
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="124.151622" transform="rotate(-0 54.848 124.151622)">50</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="124.151622" transform="rotate(-0 54.848 124.151622)">50</text>
      </g>
     </g>
     <g id="ytick_7">
@@ -260,7 +260,7 @@ L 430.128 85.825586
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="90.194238" transform="rotate(-0 54.848 90.194238)">60</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="90.194238" transform="rotate(-0 54.848 90.194238)">60</text>
      </g>
     </g>
     <g id="ytick_8">
@@ -275,11 +275,11 @@ L 430.128 51.868201
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="56.236854" transform="rotate(-0 54.848 56.236854)">70</text>
+      <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="54.848" y="56.236854" transform="rotate(-0 54.848 56.236854)">70</text>
      </g>
     </g>
     <g id="text_16">
-     <text style="font-size: 11.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="33.451555" y="156.513891" transform="rotate(-90 33.451555 156.513891)">titles per 1,000 stories (3-month avg)</text>
+     <text style="font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="33.451555" y="156.513891" transform="rotate(-90 33.451555 156.513891)">titles per 1,000 stories (3-month avg)</text>
     </g>
    </g>
    <g id="line2d_31">
@@ -637,23 +637,23 @@ L 430.128 289.569891
 " style="fill: none; stroke: #c8c7c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #eb6834" x="190.0656" y="108.334266" transform="rotate(-0 190.0656 108.334266)">"GPT" / ChatGPT</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #eb6834" x="190.0656" y="108.334266" transform="rotate(-0 190.0656 108.334266)">"GPT" / ChatGPT</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #2a78d6" x="369.45888" y="195.879382" transform="rotate(-0 369.45888 195.879382)">"LLM"</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #2a78d6" x="369.45888" y="195.879382" transform="rotate(-0 369.45888 195.879382)">"LLM"</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1baf7a" x="411.41232" y="71.549203" transform="rotate(-0 411.41232 71.549203)">"agent(s)"</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1baf7a" x="411.41232" y="71.549203" transform="rotate(-0 411.41232 71.549203)">"agent(s)"</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e87ba4" x="411.41232" y="267.152493" transform="rotate(-0 411.41232 267.152493)">"MCP"</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #e87ba4" x="411.41232" y="267.152493" transform="rotate(-0 411.41232 267.152493)">"MCP"</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 13.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="61.848" y="17.457891" transform="rotate(-0 61.848 17.457891)">What we call it keeps changing</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #0b0b0b" x="61.848" y="17.457891" transform="rotate(-0 61.848 17.457891)">What we call it keeps changing</text>
    </g>
   </g>
   <g id="text_22">
-   <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="7.2" y="334.497891" transform="rotate(-0 7.2 334.497891)">Title keyword counts per 1,000 live stories. "agent" is noisy before 2023 (~1 per 1,000).</text>
+   <text style="font-size: 8.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #52514e" x="7.2" y="334.497891" transform="rotate(-0 7.2 334.497891)">Title keyword counts per 1,000 live stories. "agent" is noisy before 2023 (~1 per 1,000).</text>
   </g>
  </g>
  <defs>

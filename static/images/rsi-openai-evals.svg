@@ -65,31 +65,31 @@ L 303.400976 286.857849
     <g id="xtick_1">
      <g id="line2d_6"/>
      <g id="text_1">
-      <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="18.796098" y="326.997539" transform="rotate(-0 18.796098 326.997539)">0</text>
+      <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="18.796098" y="326.997539" transform="rotate(-0 18.796098 326.997539)">0</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_7"/>
      <g id="text_2">
-      <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="89.947317" y="326.997539" transform="rotate(-0 89.947317 326.997539)">25</text>
+      <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="89.947317" y="326.997539" transform="rotate(-0 89.947317 326.997539)">25</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_8"/>
      <g id="text_3">
-      <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="161.098537" y="326.997539" transform="rotate(-0 161.098537 326.997539)">50</text>
+      <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="161.098537" y="326.997539" transform="rotate(-0 161.098537 326.997539)">50</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_9"/>
      <g id="text_4">
-      <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="232.249756" y="326.997539" transform="rotate(-0 232.249756 326.997539)">75</text>
+      <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="232.249756" y="326.997539" transform="rotate(-0 232.249756 326.997539)">75</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_10"/>
      <g id="text_5">
-      <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="303.400976" y="326.997539" transform="rotate(-0 303.400976 326.997539)">100</text>
+      <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="303.400976" y="326.997539" transform="rotate(-0 303.400976 326.997539)">100</text>
      </g>
     </g>
    </g>
@@ -125,7 +125,7 @@ L 363.168 313.02
 " style="fill: none; stroke: #ebebe6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="82.191293" transform="rotate(-0 18.796098 82.191293)">Research debugging</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="82.191293" transform="rotate(-0 18.796098 82.191293)">Research debugging</text>
    </g>
    <g id="PathCollection_1">
     <defs>
@@ -159,10 +159,10 @@ Q 324.709498 106.36266 333.909498 106.36266
 z
 " style="fill: #ebebe6"/>
     </g>
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="99.574965" transform="rotate(-0 337.553561 99.574965)">+4</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="99.574965" transform="rotate(-0 337.553561 99.574965)">+4</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="129.75884" transform="rotate(-0 18.796098 129.75884)">Kernel writing</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="129.75884" transform="rotate(-0 18.796098 129.75884)">Kernel writing</text>
    </g>
    <g id="PathCollection_2">
     <g clip-path="url(#p3fc79036fd)">
@@ -183,10 +183,10 @@ Q 320.708756 153.930208 329.908756 153.930208
 z
 " style="fill: #ebebe6"/>
     </g>
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="147.142512" transform="rotate(-0 337.553561 147.142512)">+10</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="147.142512" transform="rotate(-0 337.553561 147.142512)">+10</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="177.326387" transform="rotate(-0 18.796098 177.326387)">NanoGPT training speedup</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="177.326387" transform="rotate(-0 18.796098 177.326387)">NanoGPT training speedup</text>
    </g>
    <g id="PathCollection_3">
     <defs>
@@ -207,10 +207,10 @@ z
     </g>
    </g>
    <g id="text_11">
-    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="40.796055" y="205.993019" transform="rotate(-0 40.796055 205.993019)">8</text>
+    <text style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="40.796055" y="205.993019" transform="rotate(-0 40.796055 205.993019)">8</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f2328" x="140.806209" y="205.993019" transform="rotate(-0 140.806209 205.993019)">43</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #1f2328" x="140.806209" y="205.993019" transform="rotate(-0 140.806209 205.993019)">43</text>
    </g>
    <g id="text_13">
     <g id="patch_6">
@@ -226,10 +226,10 @@ Q 317.046842 203.622755 328.246842 203.622755
 z
 " style="fill: #fbd9c9"/>
     </g>
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #c4501f" x="337.553561" y="195.359473" transform="rotate(-0 337.553561 195.359473)">+35</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #c4501f" x="337.553561" y="195.359473" transform="rotate(-0 337.553561 195.359473)">+35</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="224.893934" transform="rotate(-0 18.796098 224.893934)">Post-training</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="224.893934" transform="rotate(-0 18.796098 224.893934)">Post-training</text>
    </g>
    <g id="PathCollection_4">
     <g clip-path="url(#p3fc79036fd)">
@@ -250,10 +250,10 @@ Q 324.709498 249.065302 333.909498 249.065302
 z
 " style="fill: #ebebe6"/>
     </g>
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="242.277607" transform="rotate(-0 337.553561 242.277607)">−2</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="242.277607" transform="rotate(-0 337.553561 242.277607)">−2</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="272.461481" transform="rotate(-0 18.796098 272.461481)">MLE-Bench percentile</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="18.796098" y="272.461481" transform="rotate(-0 18.796098 272.461481)">MLE-Bench percentile</text>
    </g>
    <g id="PathCollection_5">
     <g clip-path="url(#p3fc79036fd)">
@@ -274,10 +274,10 @@ Q 324.709498 296.632849 333.909498 296.632849
 z
 " style="fill: #ebebe6"/>
     </g>
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="289.845154" transform="rotate(-0 337.553561 289.845154)">+2</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #4b5260" x="337.553561" y="289.845154" transform="rotate(-0 337.553561 289.845154)">+2</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #6b7280" x="337.553561" y="72.803887" transform="rotate(-0 337.553561 72.803887)">change</text>
+    <text style="font-size: 9.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #6b7280" x="337.553561" y="72.803887" transform="rotate(-0 337.553561 72.803887)">change</text>
    </g>
    <g id="PathCollection_6">
     <defs>
@@ -332,7 +332,7 @@ z
    </g>
   </g>
   <g id="text_19">
-   <text style="font-weight: 700; font-size: 14px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="13.104" y="20.717813" transform="rotate(-0 13.104 20.717813)">OpenAI's self-improvement evals</text>
+   <text style="font-weight: 700; font-size: 14px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="13.104" y="20.717813" transform="rotate(-0 13.104 20.717813)">OpenAI's self-improvement evals</text>
   </g>
   <g id="legend_1">
    <g id="line2d_16">
@@ -354,7 +354,7 @@ z
     </g>
    </g>
    <g id="text_20">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="37.0428" y="49.576359" transform="rotate(-0 37.0428 49.576359)">GPT-6 Astra</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="37.0428" y="49.576359" transform="rotate(-0 37.0428 49.576359)">GPT-6 Astra</text>
    </g>
    <g id="line2d_17">
     <defs>
@@ -375,7 +375,7 @@ z
     </g>
    </g>
    <g id="text_21">
-    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f2328" x="133.985691" y="49.576359" transform="rotate(-0 133.985691 49.576359)">GPT-6.2 Astra</text>
+    <text style="font-size: 10.5px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1f2328" x="133.985691" y="49.576359" transform="rotate(-0 133.985691 49.576359)">GPT-6.2 Astra</text>
    </g>
   </g>
  </g>

@@ -648,28 +648,28 @@ Q 230.516974 221.585827 253.937375 207.85
 " clip-path="url(#p9a3bc08538)" style="fill: none; opacity: 0.88; stroke: #eb6834; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Six airports linked only to Kupang</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="11" y="21.637266" transform="rotate(-0 11 21.637266)">Six airports linked only to Kupang</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="334.955312" y="155.160414" transform="rotate(-0 334.955312 155.160414)">Atambua</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="334.955312" y="155.160414" transform="rotate(-0 334.955312 155.160414)">Atambua</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="58.386063" y="98.243109" transform="rotate(-0 58.386063 98.243109)">Ruteng</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="58.386063" y="98.243109" transform="rotate(-0 58.386063 98.243109)">Ruteng</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f44" x="311.8125" y="69.254102" transform="rotate(-0 311.8125 69.254102)">Alor</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #132f44" x="311.8125" y="69.254102" transform="rotate(-0 311.8125 69.254102)">Alor</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="208.125" y="78.134352" transform="rotate(-0 208.125 78.134352)">Larantuka</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #132f44" x="208.125" y="78.134352" transform="rotate(-0 208.125 78.134352)">Larantuka</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f44" x="245.409625" y="110.595664" transform="rotate(-0 245.409625 110.595664)">Lewoleba</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #132f44" x="245.409625" y="110.595664" transform="rotate(-0 245.409625 110.595664)">Lewoleba</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="209.752875" y="247.847047" transform="rotate(-0 209.752875 247.847047)">Rote</text>
+    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #132f44" x="209.752875" y="247.847047" transform="rotate(-0 209.752875 247.847047)">Rote</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #132f44" x="244.937375" y="209.707422" transform="rotate(-0 244.937375 209.707422)">Kupang</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #132f44" x="244.937375" y="209.707422" transform="rotate(-0 244.937375 209.707422)">Kupang</text>
    </g>
    <g id="patch_21">
     <path d="M 330.955312 135.702562 

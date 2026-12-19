@@ -89,6 +89,17 @@ The turbo LoRA made video generation 3.6 times faster. NVFP4 models are out: tha
 
 Every illustration in this post came out of the first row of that table, at about 84 seconds each. The prompts shared one style line (flat illustration, thin dark outlines, blue, orange and aqua fills, no text).
 
+Same prompt idea, five styles. I asked for a lighthouse on a rocky coast at dusk and changed only the style words. Swipe or scroll sideways. Each one took about 82 seconds.
+
+<div role="region" aria-label="Five styles of the same lighthouse scene, generated with tela" tabindex="0" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin:1.5rem 0">
+<figure style="flex:0 0 100%;scroll-snap-align:center;margin:0"><picture><source srcset="c1-photo.avif" type="image/avif"><img src="c1-photo.jpg" alt="Photo: a lighthouse on a rocky coast at dusk" width="1376" height="768" loading="lazy" style="width:100%;height:auto;display:block"></picture><figcaption style="text-align:center;font-size:.9em;margin-top:.4em"><strong>Photo</strong>. Realistic photograph, long exposure.</figcaption></figure>
+<figure style="flex:0 0 100%;scroll-snap-align:center;margin:0"><picture><source srcset="c2-oil.avif" type="image/avif"><img src="c2-oil.jpg" alt="Oil painting: a lighthouse on a rocky coast at dusk" width="1376" height="768" loading="lazy" style="width:100%;height:auto;display:block"></picture><figcaption style="text-align:center;font-size:.9em;margin-top:.4em"><strong>Oil painting</strong>. Impressionist, thick impasto.</figcaption></figure>
+<figure style="flex:0 0 100%;scroll-snap-align:center;margin:0"><picture><source srcset="c3-abstract.avif" type="image/avif"><img src="c3-abstract.jpg" alt="Abstract: a lighthouse on a rocky coast at dusk" width="1376" height="768" loading="lazy" style="width:100%;height:auto;display:block"></picture><figcaption style="text-align:center;font-size:.9em;margin-top:.4em"><strong>Abstract</strong>. Bold geometric shapes, three colors.</figcaption></figure>
+<figure style="flex:0 0 100%;scroll-snap-align:center;margin:0"><picture><source srcset="c4-ukiyoe.avif" type="image/avif"><img src="c4-ukiyoe.jpg" alt="Woodblock print: a lighthouse on a rocky coast at dusk" width="1376" height="768" loading="lazy" style="width:100%;height:auto;display:block"></picture><figcaption style="text-align:center;font-size:.9em;margin-top:.4em"><strong>Woodblock print</strong>. Ukiyo-e, flat color and ink outlines.</figcaption></figure>
+<figure style="flex:0 0 100%;scroll-snap-align:center;margin:0"><picture><source srcset="c5-pixel.avif" type="image/avif"><img src="c5-pixel.jpg" alt="Pixel art: a lighthouse on a rocky coast at dusk" width="1376" height="768" loading="lazy" style="width:100%;height:auto;display:block"></picture><figcaption style="text-align:center;font-size:.9em;margin-top:.4em"><strong>Pixel art</strong>. 16-bit, limited palette, dithered sky.</figcaption></figure>
+</div>
+
+
 ## Voice: transcription
 
 I tested speech-to-text on a mixed Indonesian and English set, because that is how I talk.

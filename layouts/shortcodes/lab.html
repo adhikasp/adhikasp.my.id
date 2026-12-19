@@ -1,0 +1,15 @@
+{{- /* Interactive lab mount point for page bundles that ship labs.js + img/ + manifest.json (webp-explained). First use on a page also emits the URL map and the script. */ -}}
+{{- $name := .Get 0 -}}
+<div class="lab" data-lab="{{ $name }}" role="group" aria-label="Interactive demo: {{ $name }}"><noscript>This demo needs JavaScript.</noscript></div>
+{{- if not (.Page.Scratch.Get "lab-loaded") -}}
+{{- .Page.Scratch.Set "lab-loaded" true -}}
+{{- $urls := dict -}}
+{{- range .Page.Resources.Match "img/*" }}{{ $urls = merge $urls (dict (path.Base .Name) .RelPermalink) }}{{ end -}}
+{{- $m := .Page.Resources.GetMatch "manifest.json" -}}
+{{- $j := .Page.Resources.GetMatch "labs.js" -}}
+{{- if and $m $j -}}
+<script id="lab-urls" type="application/json">{{ $urls | jsonify | safeJS }}</script>
+<script id="lab-manifest" type="application/json">{{ $m.Content | safeJS }}</script>
+<script src="{{ $j.RelPermalink }}" defer></script>
+{{- else -}}{{ errorf "lab shortcode: labs.js or manifest.json missing in bundle %s" .Page.File.Path }}{{- end -}}
+{{- end -}}

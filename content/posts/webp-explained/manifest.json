@@ -1,0 +1,200 @@
+{
+ "photo": [
+  {
+   "file": "photo-png.png",
+   "label": "PNG (original)",
+   "fmt": "png",
+   "target": 0,
+   "bytes": 558942,
+   "ssim": 1.0
+  },
+  {
+   "file": "photo-webp-lossless.webp",
+   "label": "WebP lossless",
+   "fmt": "webp-lossless",
+   "target": 0,
+   "bytes": 422106,
+   "ssim": 1.0
+  },
+  {
+   "file": "photo-t20-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 20,
+   "q": 34,
+   "bytes": 19985,
+   "ssim": 0.9319
+  },
+  {
+   "file": "photo-t20-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 20,
+   "q": 66,
+   "bytes": 19670,
+   "ssim": 0.9428
+  },
+  {
+   "file": "photo-t20-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 20,
+   "q": 55,
+   "bytes": 19879,
+   "ssim": 0.9564
+  },
+  {
+   "file": "photo-t35-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 35,
+   "q": 67,
+   "bytes": 34301,
+   "ssim": 0.9564
+  },
+  {
+   "file": "photo-t35-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 35,
+   "q": 84,
+   "bytes": 33668,
+   "ssim": 0.9606
+  },
+  {
+   "file": "photo-t35-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 35,
+   "q": 71,
+   "bytes": 34845,
+   "ssim": 0.9693
+  },
+  {
+   "file": "photo-t60-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 60,
+   "q": 85,
+   "bytes": 57871,
+   "ssim": 0.9707
+  },
+  {
+   "file": "photo-t60-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 60,
+   "q": 92,
+   "bytes": 59754,
+   "ssim": 0.9745
+  },
+  {
+   "file": "photo-t60-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 60,
+   "q": 85,
+   "bytes": 58422,
+   "ssim": 0.9797
+  }
+ ],
+ "chart": [
+  {
+   "file": "chart-png.png",
+   "label": "PNG (original)",
+   "fmt": "png",
+   "target": 0,
+   "bytes": 100616,
+   "ssim": 1.0
+  },
+  {
+   "file": "chart-webp-lossless.webp",
+   "label": "WebP lossless",
+   "fmt": "webp-lossless",
+   "target": 0,
+   "bytes": 34916,
+   "ssim": 1.0
+  },
+  {
+   "file": "chart-t12-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 12,
+   "q": 6,
+   "bytes": 11885,
+   "ssim": 0.9163
+  },
+  {
+   "file": "chart-t12-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 12,
+   "q": 9,
+   "bytes": 11762,
+   "ssim": 0.9605
+  },
+  {
+   "file": "chart-t12-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 12,
+   "q": 29,
+   "bytes": 11806,
+   "ssim": 0.9902
+  },
+  {
+   "file": "chart-t20-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 20,
+   "q": 14,
+   "bytes": 19691,
+   "ssim": 0.9565
+  },
+  {
+   "file": "chart-t20-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 20,
+   "q": 45,
+   "bytes": 19860,
+   "ssim": 0.9896
+  },
+  {
+   "file": "chart-t20-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 20,
+   "q": 63,
+   "bytes": 19776,
+   "ssim": 0.9989
+  },
+  {
+   "file": "chart-t30-jpeg.jpg",
+   "label": "JPEG",
+   "fmt": "jpeg",
+   "target": 30,
+   "q": 30,
+   "bytes": 29666,
+   "ssim": 0.9734
+  },
+  {
+   "file": "chart-t30-webp.webp",
+   "label": "WebP",
+   "fmt": "webp",
+   "target": 30,
+   "q": 81,
+   "bytes": 29410,
+   "ssim": 0.9965
+  },
+  {
+   "file": "chart-t30-avif.avif",
+   "label": "AVIF",
+   "fmt": "avif",
+   "target": 30,
+   "q": 86,
+   "bytes": 28427,
+   "ssim": 0.9997
+  }
+ ]
+}

@@ -23,14 +23,18 @@
 	{{- else }}
 	{{- $thumb := partial "card-image.html" (dict "page" $p "body" true "thumb" true) -}}
 	{{- if $thumb }}
-	{{- $r640 := resources.Get (strings.TrimPrefix "/" $thumb) -}}
 	{{- $w := 640 -}}{{- $h := 336 -}}
-	{{- with $r640 }}{{- $w = .Width }}{{- $h = .Height }}{{- end }}
-	{{- $t320 := replace $thumb ".thumb.webp" ".thumb-320.webp" -}}
+	{{- /* Hugo cannot decode AVIF: rasterize-svgs.sh writes "W H" next to each thumbnail. */ -}}
+	{{- if hasSuffix $thumb ".thumb.avif" -}}
+	{{- with resources.Get (replace (strings.TrimPrefix "/" $thumb) ".avif" ".dim") }}{{ $d := split (trim .Content " \n") " " }}{{ $w = int (index $d 0) }}{{ $h = int (index $d 1) }}{{ end }}
+	{{- else -}}
+	{{- with resources.Get (strings.TrimPrefix "/" $thumb) }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}
+	{{- end -}}
+	{{- $t320 := replace $thumb ".thumb.avif" ".thumb-320.avif" -}}
 	{{- $srcset := "" -}}
 	{{- if and (ne $t320 $thumb) (fileExists (printf "static%s" $t320)) -}}
 		{{- $w320 := 320 -}}
-		{{- with resources.Get (strings.TrimPrefix "/" $t320) }}{{ $w320 = .Width }}{{ end -}}
+		{{- with resources.Get (replace (strings.TrimPrefix "/" $t320) ".avif" ".dim") }}{{ $w320 = int (trim .Content " \n") }}{{ end -}}
 		{{- $srcset = printf "%s %dw, %s %dw" (partial "ver.html" $t320) $w320 (partial "ver.html" $thumb) $w -}}
 	{{- end -}}
 	<a class="post-thumb" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ partial "ver.html" $thumb }}"{{ with $srcset }} srcset="{{ . }}" sizes="(max-width: 640px) 100vw, 160px"{{ end }} alt="{{ with $p.Params.imageAlt }}{{ . }}{{ else }}{{ $p.Title }}{{ end }}" loading="{{ if $first }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if $first }} fetchpriority="high"{{ end }} width="{{ $w }}" height="{{ $h }}"></a>

@@ -447,4 +447,4 @@ All of this is running on 70 USD "server", running CPU from 2008
 
 https://www.cpubenchmark.net/compare/Intel-Xeon-E5-2676-v3-vs-Intel-Core2-Duo-E8400/2643vs955
 
-![selfhosted-server-image](/images/home-server.jpg)
+![selfhosted-server-image](/images/home-server.webp)

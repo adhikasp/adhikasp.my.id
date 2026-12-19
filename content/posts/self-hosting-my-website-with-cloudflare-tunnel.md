@@ -6,12 +6,12 @@ tags:
   - "software-development"
   - "infrastructure"
 images:
-  - "/images/home-server.jpg"
+  - "/images/home-server.webp"
 ---
 
 This site is served not from cloud or hosting service, but from a crappy consumer-grade desktop from 2008 that I store in my living room, with a Cloudflare Tunnel.
 
-![my server image](/images/home-server.jpg)
+![my server image](/images/home-server.webp)
 
 ## Why?
 
@@ -56,11 +56,11 @@ The installation is straightforward:
 
 You then can configure mapping between public hostname with port in your server, this function similarly like nginx reverse proxy where your web application may not necessarly serving in port 80 or 443.
 
-![tunnel mapping](/images/tunnel-public-hostname.png)
+![tunnel mapping](/images/tunnel-public-hostname.webp)
 
 In my case, as I already have Traefik in port 443 serving all my sites, I tell cloudflare to just forward all traffic to the same https://127.0.0.1:443 location.
 
-![tunnel-hostname-forwarding](/images/tunnel-hostname-forwarding.png)
+![tunnel-hostname-forwarding](/images/tunnel-hostname-forwarding.webp)
 
 I also need to tell Cloudflare to set the HTTP host header so the Traefik instances can properly route it.
 

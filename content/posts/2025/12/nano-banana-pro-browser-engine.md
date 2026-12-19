@@ -7,7 +7,7 @@ tags:
   - "llm"
 toc: true
 images:
-  - "/images/nano-banana-pro-render.png"
+  - "/images/nano-banana-pro-render.webp"
 imageAlt: "Convenience store web page rendered by Nano Banana Pro in the browser-engine experiment"
 ---
 
@@ -33,13 +33,13 @@ I rendered the same HTML script on both the Nano Banana Pro and a standard real 
 
 This is how the page looks when rendered by the Nano Banana Pro:
 
-![Figure 1: Rendered result on Nano Banana Pro](/images/nano-banana-pro-render.png)
+![Figure 1: Rendered result on Nano Banana Pro](/images/nano-banana-pro-render.webp)
 
 ### 2. Real Browser Output
 
 For comparison, here is the same page rendered in a real browser:
 
-![Figure 2: Rendered result on a Real Browser](/images/real-browser-render.png)
+![Figure 2: Rendered result on a Real Browser](/images/real-browser-render.webp)
 
 ## Observations
 

@@ -3,7 +3,7 @@ title: "Indonesia Postal Code"
 date: 2025-02-02T00:12:17+07:00
 description: "Inspired by a CGP Grey video, I plotted 83,761 Indonesian postal-code points to see how far the five-digit hierarchy holds outside Jakarta."
 images:
-  - "/images/kodepos-1.png"
+  - "/images/kodepos-1.webp"
 tags:
   - "software-development"
   - "data"
@@ -15,7 +15,7 @@ Today, I watch a video from CGP Grey on postal code patterns.
 
 I was curious about the postal code pattern in Indonesia, so I decided to visualize it in  <a href="/posts/kodepos/">Kodepos</a>.
 
-![kodepos-1](/images/kodepos-1.png)
+![kodepos-1](/images/kodepos-1.webp)
 
 I built it with help of [Cursor](https://www.cursor.com/). Lately I found it making producing code and exploring new ideas much more fun. As I can focus on what I want to do instead of how to do it and figuring out how to use this random Python library or trying to understand how pandas dataframe works.
 
@@ -31,11 +31,11 @@ But those rule doesn't apply for Jakarta capital region and its Bodetabek area.
 
 Another interesting things is the granualarity and coverage of area. More populated area like Java island have more unique code count and each code cover smaller area.
 
-![kodepos-java](/images/kodepos-java.png)
+![kodepos-java](/images/kodepos-java.webp)
 
 In more sparse area like Sulawesi, the density is concentrated in cities and inland region is more spares.
 
-![kodepos-sulawesi](/images/kodepos-sulawesi.png)
+![kodepos-sulawesi](/images/kodepos-sulawesi.webp)
 
 The dataset is taken from [sooluh/kodepos](https://github.com/sooluh/kodepos).
 
@@ -43,7 +43,7 @@ In total it has 83761 data point and 10671 unique postal code in Indonesia.
 
 On average, an area is sharing its postal code with 7 different place.
 
-![kodepos-distribution](/images/kodepos-distribution.png)
+![kodepos-distribution](/images/kodepos-distribution.webp)
 
 Few more things that I want to explore:
 

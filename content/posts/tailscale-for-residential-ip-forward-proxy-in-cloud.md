@@ -51,7 +51,7 @@ On my dev machine that has residential IP, I run the tailscale node. While Tails
 
 First, I created a new Tailscale app connector for YouTube:
 
-![Tailscale app connector](/images/tailscale-app-connector.png)
+![Tailscale app connector](/images/tailscale-app-connector.webp)
 
 I add the api.ipify.org to the connector to test if the proxy is working, so I can do quick curl check and see my residential IP.
 

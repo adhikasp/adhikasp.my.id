@@ -16,6 +16,12 @@
 	{{- else if gt $n $maxDesc -}}
 		{{- errorf "lint: %s: description is %d chars, max %d — rewrite it shorter; list teasers are never truncated" $file $n $maxDesc -}}
 	{{- end -}}
+	{{- if and (eq .Section "posts") (not .Draft) -}}
+		{{- $hero := partial "card-image.html" (dict "page" . "body" false "thumb" false) -}}
+		{{- if not $hero -}}
+			{{- errorf "lint: %s: missing or invalid hero image — set image: or images: to an existing file in static/images" $file -}}
+		{{- end -}}
+	{{- end -}}
 	{{- $t := strings.RuneCount .Title -}}
 	{{- if gt $t $maxTitle -}}
 		{{- errorf "lint: %s: title is %d chars, max %d — shorten it" $file $t $maxTitle -}}

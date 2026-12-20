@@ -1,0 +1,7 @@
+{{- /* Embeds the interactive capability map. Needs data.json and capmap.js as page-bundle resources. */ -}}
+{{- $d := .Page.Resources.GetMatch "data.json" -}}
+{{- $j := .Page.Resources.GetMatch "capmap.js" -}}
+{{- if and $d $j -}}
+<div class="cm" data-src="{{ $d.RelPermalink }}" role="application" aria-label="Interactive map of what each AI model can do, by task"><noscript>This chart needs JavaScript.</noscript></div>
+<script src="{{ $j.RelPermalink }}" defer></script>
+{{- else -}}{{ errorf "cap-map shortcode: data.json or capmap.js missing in page bundle %s" .Page.File.Path }}{{- end -}}

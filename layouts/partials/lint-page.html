@@ -16,7 +16,7 @@
 	{{- else if gt $n $maxDesc -}}
 		{{- errorf "lint: %s: description is %d chars, max %d — rewrite it shorter; list teasers are never truncated" $file $n $maxDesc -}}
 	{{- end -}}
-	{{- if and (eq .Section "posts") (not .Draft) -}}
+	{{- if in (slice "posts" "notebook") .Section -}}
 		{{- $hero := partial "card-image.html" (dict "page" . "body" false "thumb" false) -}}
 		{{- if not $hero -}}
 			{{- errorf "lint: %s: missing or invalid hero image — set image: or images: to an existing file in static/images" $file -}}

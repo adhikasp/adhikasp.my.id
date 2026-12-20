@@ -1,5 +1,6 @@
 ---
 title: "Balancing Extreme Reviews"
+images: ["/images/review-bias.webp"]
 description: "Ratings get averaged, but the people who bother to rate are the ones with strong opinions: a paper on mitigating participation bias."
 date: 2025-02-09T15:12:17+07:00
 tags: ["notebook", "data"]

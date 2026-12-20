@@ -3,7 +3,7 @@ title: "Alfamart vs Indomart dominance in Jakarta"
 images: ["/images/jakarta-stores.webp"]
 date: 2025-02-09T15:12:17+07:00
 description: "Counting Alfamart and Indomart stores from OpenStreetMap, then plotting both chains in 1 km grid cells over a Jakarta basemap."
-tags: ["osm", "notebook", "data"]
+tags: ["openstreetmap", "notebook", "data"]
 ---
 
 Alfamart and Indomart are two of the most popular convenience stores in Indonesia.

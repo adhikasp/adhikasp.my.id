@@ -21,8 +21,9 @@
 		</div>
 		{{- with .Params.tags }}
 		<ul class="tags">
-			{{- range . }}<li><a class="p-category" href="{{ printf "/tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a></li>{{ end }}
+			{{- range . }}{{ if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .) }}<li><a class="p-category" href="{{ printf "/tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a></li>{{ end }}{{ end }}
 		</ul>
+		{{- if in . "agent-generated" }}<p class="meta-line">Provenance: <a href="{{ "/tags/agent-generated/" | relLangURL }}">agent-generated</a></p>{{ end }}
 		{{- end }}
 		{{- end }}
 	</header>

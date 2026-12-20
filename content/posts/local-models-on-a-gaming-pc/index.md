@@ -5,7 +5,7 @@ date: 2026-12-19
 toc: true
 images: [/images/local-ai-generated-hero.webp]
 imageAlt: "An illustrated gaming PC surrounded by media symbols"
-tags: [local-llm, agent-generated]
+tags: [local-llm, llm, agent-generated]
 ---
 
 <picture><source srcset="hero.avif" type="image/avif"><img src="hero.jpg" alt="A gaming PC tower with four small helpers floating around it" width="1376" height="768"></picture>

@@ -3,7 +3,7 @@ title: "Sorting Algorithm Time Scaling"
 images: ["/images/sorting.webp"]
 date: 2025-02-15T11:53:00+07:00
 description: "Timing six sorting algorithms on arrays up to 131,072 elements. The efficient ones stay under a second; bubble sort takes minutes."
-tags: ["notebook", "software engineering"]
+tags: ["notebook", "software-development"]
 draft: false
 ---
 

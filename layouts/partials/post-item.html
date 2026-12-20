@@ -50,7 +50,9 @@
 			{{- end }}
 			{{- with $p.Params.tags }}
 			<ul class="tags">
-				{{- range first 4 . }}
+				{{- $subjects := slice }}
+				{{- range . }}{{ if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .) }}{{ $subjects = $subjects | append . }}{{ end }}{{ end }}
+				{{- range first 4 $subjects }}
 				<li><a href="{{ printf "/tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a></li>
 				{{- end }}
 			</ul>

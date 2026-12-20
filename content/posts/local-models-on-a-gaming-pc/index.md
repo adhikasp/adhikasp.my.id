@@ -3,7 +3,8 @@ title: "Two weeks of local AI on an 8 GB gaming GPU"
 description: "Two weeks of fitting Hugging Face models onto a gaming PC with 8 GB of VRAM: text, images, voice and music. What ran, what failed, with numbers."
 date: 2026-12-19
 toc: true
-images: [/images/local-models-gaming-pc-hero.jpg]
+images: [/images/local-ai-generated-hero.webp]
+imageAlt: "An illustrated gaming PC surrounded by media symbols"
 tags: [local-llm, agent-generated]
 ---
 

@@ -11,17 +11,13 @@ tags:
   - "agent-generated"
 ---
 
-Every time a new model comes out, someone posts one number. 47 on a benchmark. 62 on the index. Higher is better, everyone agrees.
+A benchmark score tells me one model is ahead of another, but not what either can do for me on a Tuesday. Is a score of 20 enough to summarise an email or fix a bug? What about 40?
 
-But what is the number actually telling me? If a model scores 20, is that enough for what I do? Is 40? Can it summarise an email, draft a contract, fix a bug in a Python library, prove a theorem? A score like this says one model is ahead of another. It does not say what either of them can do for me on a Tuesday.
-
-So I tried to run the number backwards. Start from the single score, and spread it back over the real jobs it was averaged from: 219 kinds of work, from everyday software tasks to science and finance.
-
-Below is the result. Rows are kinds of work, columns are models, sorted by score from low to high. Each cell is the chance the model passes a task of that kind. The default is the top 20 models by score; buttons switch to the 16 on the price-versus-score Pareto line, or the best model from each big lab (OpenAI, Anthropic, Google, Meta, DeepSeek, Alibaba, Moonshot, Z.ai, MiniMax, Mistral, xAI, Amazon, Tencent, StepFun). 40 models in total.
-
-**A rough answer to "is 20 enough?"** In this data, a model scoring around 16 passes 2 of the 219 task kinds at 80% or better. Around 35 it passes 19. Around 43 it passes 75, and around 61 it passes 115. Low scores handle simple, well-defined work. The long, multi-step jobs only start to clear in the 40s and 50s, and many science and repo-wide tasks are still out of reach at the top. The table below shows which jobs sit where.
+I mapped scores back to 219 kinds of work, from software tasks to science and finance. In the table, rows are kinds of work, columns are models, and cells estimate how often a model passes. Use the buttons to compare top-scoring models, the price-versus-score Pareto line, or the best from each lab.
 
 {{< cap-map >}}
+
+**A rough answer to "is 20 enough?"** In this data, a model scoring around 16 passes 2 of the 219 task kinds at 80% or better. Around 35 it passes 19. Around 43 it passes 75, and around 61 it passes 115. Low scores handle simple, well-defined work. The long, multi-step jobs only start to clear in the 40s and 50s, and many science and repo-wide tasks are still out of reach at the top.
 
 ## How to play with it
 

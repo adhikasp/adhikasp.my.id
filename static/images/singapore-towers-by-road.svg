@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 338" width="480" height="338" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title>Which way towers lie, by the road next to them</title>
+  <desc>2,850 slab blocks of 10 or more floors, grouped by the direction of the nearest road. Next to east-west roads (1,352 blocks), 92% lie east-west. Next to north-south roads (761 blocks), 69% still lie east-west and 21% follow the road. Next to diagonal roads (737 blocks), 58% are diagonal, 36% lie east-west and 6% lie north-south.</desc>
+  <defs>
+    <g id="road">
+      <rect x="-24" y="-7" width="48" height="14" rx="2" fill="#6b7280"/>
+      <line x1="-20" y1="0" x2="20" y2="0" stroke="#fcfcfb" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+  </defs>
+  <rect width="480" height="338" fill="#fcfcfb"/>
+
+  <text x="16" y="30" font-size="18" font-weight="700" fill="#1f2328">Which way towers lie, by the road next to them</text>
+
+  <g font-size="13.5" fill="#4b5260">
+    <rect x="80" y="50" width="26" height="9" rx="1.5" fill="#2a78d6"/>
+    <text x="114" y="59">lies E-W</text>
+    <rect x="200" y="50" width="26" height="9" rx="1.5" fill="#8b93a1" transform="rotate(-45 213 54.5)"/>
+    <text x="234" y="59">diagonal</text>
+    <rect x="335" y="42" width="9" height="26" rx="1.5" fill="#eb6834"/>
+    <text x="352" y="59">lies N-S</text>
+  </g>
+  <line x1="16" y1="80" x2="464" y2="80" stroke="#e6e6e2"/>
+
+  <use href="#road" x="40" y="133"/>
+  <text x="80" y="108" font-size="15" font-weight="600" fill="#1f2328">Road runs east-west</text>
+  <text x="460" y="108" font-size="13.5" fill="#6b7280" text-anchor="end">1,352 blocks</text>
+  <rect x="80.0" y="118" width="348.1" height="30" fill="#2a78d6"/>
+  <text x="92.0" y="139" font-size="17" font-weight="700" fill="#fff">92%</text>
+  <rect x="428.1" y="118" width="19.4" height="30" fill="#8b93a1"/>
+  <rect x="447.5" y="118" width="12.5" height="30" fill="#eb6834"/>
+
+  <use href="#road" transform="translate(40 213) rotate(90)"/>
+  <text x="80" y="188" font-size="15" font-weight="600" fill="#1f2328">Road runs north-south</text>
+  <text x="460" y="188" font-size="13.5" fill="#6b7280" text-anchor="end">761 blocks</text>
+  <rect x="80.0" y="198" width="260.7" height="30" fill="#2a78d6"/>
+  <text x="92.0" y="219" font-size="17" font-weight="700" fill="#fff">69%</text>
+  <rect x="340.7" y="198" width="38.4" height="30" fill="#8b93a1"/>
+  <rect x="379.1" y="198" width="80.9" height="30" fill="#eb6834"/>
+  <text x="387.1" y="219" font-size="17" font-weight="700" fill="#fff">21%</text>
+
+  <use href="#road" transform="translate(40 293) rotate(-45)"/>
+  <text x="80" y="268" font-size="15" font-weight="600" fill="#1f2328">Road runs diagonal</text>
+  <text x="460" y="268" font-size="13.5" fill="#6b7280" text-anchor="end">737 blocks</text>
+  <rect x="80.0" y="278" width="138.2" height="30" fill="#2a78d6"/>
+  <text x="92.0" y="299" font-size="17" font-weight="700" fill="#fff">36%</text>
+  <rect x="218.2" y="278" width="220.6" height="30" fill="#8b93a1"/>
+  <text x="226.2" y="299" font-size="17" font-weight="700" fill="#fff">58%</text>
+  <rect x="438.7" y="278" width="21.3" height="30" fill="#eb6834"/>
+</svg>

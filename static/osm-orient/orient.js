@@ -1,5 +1,5 @@
 /* Which way do Singapore's blocks face? Interactive map + compass rose.
-   Data: static/osm-orient/blocks.json (OpenStreetMap, ODbL). No tiles, no libraries:
+   Data: static/osm-orient/blocks.json (outlines: OpenStreetMap, ODbL; floors and years: HDB via data.gov.sg). No tiles, no libraries:
    every dot on the map is one building footprint's long axis. */
 (function () {
   "use strict";
@@ -7,20 +7,8 @@
   if (!root) return;
 
   var COL = { ew: "#2a78d6", ns: "#eb6834", diag: "#8b93a1" };
-  var TOWNS = [
-    ["Whole island", null],
-    ["Queenstown", [103.79, 103.81, 1.29, 1.31]],
-    ["Toa Payoh", [103.84, 103.865, 1.325, 1.345]],
-    ["Bukit Merah", [103.815, 103.84, 1.275, 1.29]],
-    ["Ang Mo Kio", [103.835, 103.865, 1.365, 1.385]],
-    ["Tampines", [103.93, 103.96, 1.34, 1.365]],
-    ["Jurong West", [103.69, 103.72, 1.34, 1.355]],
-    ["Woodlands", [103.77, 103.8, 1.425, 1.445]],
-    ["Sengkang", [103.885, 103.915, 1.38, 1.405]],
-    ["Punggol", [103.89, 103.92, 1.395, 1.42]],
-    ["Bukit Batok", [103.74, 103.76, 1.34, 1.36]]
-  ];
-  var ERAS = [["All", 0, 9999], ["Before 1980", 1900, 1979], ["1980 to 1994", 1980, 1994], ["1995 or later", 1995, 2099]];
+  var TOWNS = [["Whole island", null]]; // planning areas are appended from blocks.json
+  var ERAS = [["All", 0, 9999], ["Before 1990", 1900, 1989], ["1990 to 2004", 1990, 2004], ["2005 or later", 2005, 2099]];
 
   var css = [
     ".oo{--oo-bg:var(--surface,#f5f5f3);margin:1.5rem 0;font-size:.9rem;line-height:1.4}",
@@ -53,8 +41,8 @@
   root.className = "oo";
   root.innerHTML =
     '<div class="oo-lbl">Buildings</div><div class="oo-row" id="oo-layers"></div>' +
-    '<div class="oo-lbl">Built (only the 453 towers that have a build year)</div><div class="oo-row" id="oo-eras"></div>' +
-    '<div class="oo-lbl">Go to</div><div class="oo-row"><select id="oo-town" aria-label="Jump to a town"></select>' +
+    '<div class="oo-lbl">Built (HDB towers only)</div><div class="oo-row" id="oo-eras"></div>' +
+    '<div class="oo-lbl">Town</div><div class="oo-row"><select id="oo-town" aria-label="Show one town"></select>' +
     '<button id="oo-shuffle" aria-pressed="false" title="Give every block a random direction, to see what chance would look like">Spin them randomly</button></div>' +
     '<div class="oo-map"><canvas id="oo-map" tabindex="0" role="img" aria-label="Map of Singapore residential blocks coloured by the direction of their long side"></canvas>' +
     '<div class="oo-zoom"><button id="oo-in" aria-label="Zoom in">+</button><button id="oo-out" aria-label="Zoom out">&minus;</button></div>' +
@@ -66,7 +54,7 @@
 
   var $ = function (id) { return root.querySelector("#" + id); };
   var mapC = $("oo-map"), roseC = $("oo-rose"), ctx = mapC.getContext("2d"), rctx = roseC.getContext("2d");
-  var state = { towers: true, low: false, era: 0, shuffle: false, cx: 0, cy: 0, scale: 0.01 };
+  var state = { towers: true, low: false, era: 0, town: 0, shuffle: false, cx: 0, cy: 0, scale: 0.01 };
   var B = null, OUT = null; // parsed rows, island outline (metres)
 
   // ---- controls
@@ -81,7 +69,8 @@
     return chip($("oo-eras"), e[0], i === 0, function () { state.era = i; eraBtns.forEach(function (x, j) { x.setAttribute("aria-pressed", j === i); }); draw(); });
   });
   var sel = $("oo-town");
-  TOWNS.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t[0]; sel.appendChild(o); });
+  function fillTowns() { sel.textContent = ""; TOWNS.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t[0]; sel.appendChild(o); }); }
+  fillTowns();
   sel.addEventListener("change", function () { goTown(+sel.value); });
   $("oo-shuffle").addEventListener("click", function (e) {
     state.shuffle = !state.shuffle; e.currentTarget.setAttribute("aria-pressed", state.shuffle);
@@ -107,7 +96,7 @@
     var s = Math.min(W / w, H / h);
     animateTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, s, instant);
   }
-  function goTown(i) { sel.value = i; fit(TOWNS[i][1]); }
+  function goTown(i) { state.town = i; sel.value = i; fit(TOWNS[i][1]); }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, anim = 0;
   function animateTo(cx, cy, s, instant) {
     cancelAnimationFrame(anim);
@@ -135,7 +124,8 @@
   function bearing(i) { return state.shuffle ? rng(i * 7 + 1) * 180 : B.b[i]; }
   function visibleRow(i) {
     if (B.c[i] === 0 ? !state.towers : !state.low) return false;
-    if (state.era) { var y = B.yr[i]; if (!y) return false; y = y < 30 ? 2000 + y : 1900 + y; var e = ERAS[state.era]; if (y < e[1] || y > e[2]) return false; if (B.c[i] !== 0) return false; }
+    if (state.town && B.a[i] !== state.town) return false;
+    if (state.era) { var y = B.yr[i]; if (!y) return false; var e = ERAS[state.era]; if (y < e[1] || y > e[2]) return false; if (B.c[i] !== 0) return false; }
     return true;
   }
 
@@ -257,8 +247,8 @@
     if (best !== hover) { hover = best; draw(); }
     if (best >= 0) {
       var real = B.b[best], dev = devEW(real), where = dev < 30 ? "long sides face north and south" : dev > 60 ? "long sides face east and west" : "set at a diagonal";
-      var yv = B.yr[best], yr = yv ? ", built " + (yv < 30 ? 2000 + yv : 1900 + yv) : "";
-      $("oo-info").textContent = (B.c[best] === 0 ? B.lv[best] + "-storey tower" : "Low-rise block") + ": " + Math.round(B.l[best]) + " by " + Math.round(B.w[best]) + " m, long axis " + Math.round(real) + "° from north, " + where + yr + (state.shuffle ? " (shown spun at random)" : "") + ".";
+      var yv = B.yr[best], yr = yv ? ", built " + yv : "";
+      $("oo-info").textContent = (B.c[best] === 0 ? B.lv[best] + "-storey block" : "Low-rise block") + ": " + Math.round(B.l[best]) + " by " + Math.round(B.w[best]) + " m, long axis " + Math.round(real) + "° from north, " + where + yr + (state.shuffle ? " (shown spun at random)" : "") + ".";
     } else if (sticky) $("oo-info").textContent = "Nothing close to that spot. Tap a block.";
   }
 
@@ -269,9 +259,10 @@
   }).catch(function () {});
   fetch(url).then(function (r) { return r.json(); }).then(function (d) {
     var r = d.rows, n = r.length;
-    B = { n: n, x: new Float32Array(n), nn: new Float32Array(n), b: new Float32Array(n), l: new Float32Array(n), w: new Float32Array(n), lv: new Uint8Array(n), yr: new Uint8Array(n), c: new Uint8Array(n) };
+    TOWNS = TOWNS.concat(d.areas); fillTowns();
+    B = { n: n, x: new Float32Array(n), nn: new Float32Array(n), b: new Float32Array(n), l: new Float32Array(n), w: new Float32Array(n), lv: new Uint8Array(n), yr: new Uint16Array(n), c: new Uint8Array(n), a: new Uint8Array(n) };
     for (var i = 0; i < n; i++) {
-      var o = r[i]; B.x[i] = o[0] * KE; B.nn[i] = o[1] * KN; B.b[i] = o[2]; B.l[i] = o[3]; B.w[i] = o[4]; B.lv[i] = o[5]; B.yr[i] = o[6]; B.c[i] = o[7];
+      var o = r[i]; B.x[i] = o[0] * KE; B.nn[i] = o[1] * KN; B.b[i] = o[2]; B.l[i] = o[3]; B.w[i] = o[4]; B.lv[i] = o[5]; B.yr[i] = o[6]; B.c[i] = o[7]; B.a[i] = o[8];
     }
     resize(); fit(null, true);
   }).catch(function () { $("oo-info").textContent = "Couldn't load the map data."; });

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 338" width="480" height="338" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title>Which way HDB slab blocks lie, by year built</title>
+  <desc>3,240 HDB slab blocks of 10 or more floors. Built before 1990 (2,560 blocks): 78% east-west, 17% diagonal, 5% north-south. Built 1990 to 2004 (374 blocks): 51% east-west, 30% diagonal, 19% north-south. Built 2005 or later (306 blocks): 75% east-west, 21% diagonal, 4% north-south.</desc>
+  <rect width="480" height="338" fill="#fcfcfb"/>
+
+  <text x="16" y="30" font-size="18" font-weight="700" fill="#1f2328">Which way HDB slab blocks lie, by year built</text>
+
+  <g font-size="13.5" fill="#4b5260">
+    <rect x="16" y="50" width="26" height="9" rx="1.5" fill="#2a78d6"/>
+    <text x="50" y="59">lies E-W</text>
+    <rect x="136" y="50" width="26" height="9" rx="1.5" fill="#8b93a1" transform="rotate(-45 149 54.5)"/>
+    <text x="170" y="59">diagonal</text>
+    <rect x="271" y="42" width="9" height="26" rx="1.5" fill="#eb6834"/>
+    <text x="288" y="59">lies N-S</text>
+  </g>
+  <line x1="16" y1="80" x2="464" y2="80" stroke="#e6e6e2"/>
+
+  <text x="16" y="108" font-size="15" font-weight="600" fill="#1f2328">Before 1990</text>
+  <text x="460" y="108" font-size="13.5" fill="#6b7280" text-anchor="end">2,560 blocks</text>
+  <rect x="16.0" y="118" width="345.9" height="30" fill="#2a78d6"/>
+  <text x="28.0" y="139" font-size="17" font-weight="700" fill="#fff">78%</text>
+  <rect x="361.9" y="118" width="74.1" height="30" fill="#8b93a1"/>
+  <text x="369.9" y="139" font-size="17" font-weight="700" fill="#fff">17%</text>
+  <rect x="436.0" y="118" width="24.0" height="30" fill="#eb6834"/>
+
+  <text x="16" y="188" font-size="15" font-weight="600" fill="#1f2328">1990 to 2004</text>
+  <text x="460" y="188" font-size="13.5" fill="#6b7280" text-anchor="end">374 blocks</text>
+  <rect x="16.0" y="198" width="227.8" height="30" fill="#2a78d6"/>
+  <text x="28.0" y="219" font-size="17" font-weight="700" fill="#fff">51%</text>
+  <rect x="243.8" y="198" width="131.9" height="30" fill="#8b93a1"/>
+  <text x="251.8" y="219" font-size="17" font-weight="700" fill="#fff">30%</text>
+  <rect x="375.6" y="198" width="84.4" height="30" fill="#eb6834"/>
+  <text x="383.6" y="219" font-size="17" font-weight="700" fill="#fff">19%</text>
+
+  <text x="16" y="268" font-size="15" font-weight="600" fill="#1f2328">2005 or later</text>
+  <text x="460" y="268" font-size="13.5" fill="#6b7280" text-anchor="end">306 blocks</text>
+  <rect x="16.0" y="278" width="332.4" height="30" fill="#2a78d6"/>
+  <text x="28.0" y="299" font-size="17" font-weight="700" fill="#fff">75%</text>
+  <rect x="348.4" y="278" width="92.9" height="30" fill="#8b93a1"/>
+  <text x="356.4" y="299" font-size="17" font-weight="700" fill="#fff">21%</text>
+  <rect x="441.3" y="278" width="18.7" height="30" fill="#eb6834"/>
+</svg>

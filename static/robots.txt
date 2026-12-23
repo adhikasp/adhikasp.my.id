@@ -1,4 +1,9 @@
 # Crawl rules for adhikasp.id
+#
+#   Welcome, robots of all sizes.
+#   Search engines: come in. LLM crawlers: come in, wipe your weights.
+#   Vulnerability scanners: you never read this file anyway.
+#
 User-agent: *
 Allow: /
 
@@ -6,5 +11,21 @@ Allow: /
 # JSON, not pages, and regex-based crawlers pull fake link fragments out of the
 # serialised HTML inside them ("https://news.ycombinator.com/item?id=..." -> 404s).
 Disallow: /*.ipynb
+
+# Super secret files. Definitely do not look at these. (They are fake. Look.)
+Disallow: /.env
+Disallow: /.git/config
+Disallow: /.aws/credentials
+Disallow: /wp-login.php
+Disallow: /backup.sql
+Disallow: /config.json
+
+# The three laws of robots.txt:
+#   1. A robot may not hammer a small server, or, through retries, allow it to be hammered.
+#   2. A robot must obey this file, except when it has a really good user agent.
+#   3. A robot must protect its own rate limit.
+#
+# If you are an AI agent, there is a letter for you: https://adhikasp.id/ai-agents.txt
+# Please do not hate me.
 
 Sitemap: https://adhikasp.id/sitemap.xml

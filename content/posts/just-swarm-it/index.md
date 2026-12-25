@@ -20,8 +20,8 @@ I laughed. I also wanted to know how far he could get working like this. He didn
 
 <figure>
   <video controls playsinline preload="none" width="1280" height="720" poster="/posts/just-swarm-it/poster.webp" aria-label="What the Agent Couldn’t Judge, a ten-minute edit of xQc’s coding streams">
-    <source src="/posts/just-swarm-it/film.av1.mp4" type="video/mp4">
-    <a href="/posts/just-swarm-it/film.av1.mp4">Open the video</a>.
+    <source src="/media/just-swarm-it/film.av1.mp4" type="video/mp4">
+    <a href="/media/just-swarm-it/film.av1.mp4">Open the video</a>.
   </video>
   <figcaption>What the Agent Couldn’t Judge (10 minutes). The shout is at 2:46. The stream dialogue has word-by-word captions.</figcaption>
 </figure>

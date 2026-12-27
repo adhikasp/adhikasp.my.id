@@ -1,6 +1,4 @@
 {{ define "main" }}
-<h1 class="page-title">{{ .Title }}</h1>
-<ul class="post-list">
-	{{ range $i, $p := .Pages }}{{ partial "post-item.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}
-</ul>
+<header class="page-head"><h1>{{ .Title }}</h1></header>
+{{ partial "post-list.html" (dict "pages" .Pages) }}
 {{ end }}

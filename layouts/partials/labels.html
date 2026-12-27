@@ -1,0 +1,1 @@
+{{- if .Draft }}<span class="draft-label">Draft</span>{{ if eq (.Params.queue | default "") "ready" }}<span class="queue-label">Queued{{ with .Params.queue_order }} #{{ . }}{{ end }}</span>{{ end }}{{ end -}}

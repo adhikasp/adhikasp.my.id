@@ -1,57 +1,71 @@
 {{ define "main" }}
 {{- $isPage := eq .Type "page" -}}
 {{- $plain := .Plain | replaceRE `\s+` " " -}}
-<article class="h-entry">
+{{- $content := .Content -}}
+{{- /* The illustration moves up beside the title when it opens the post: a raster that is the page's card
+       image and comes before the first heading. Charts stay where the text put them. */ -}}
+{{- $hero := false -}}
+{{- if not $isPage -}}
+	{{- $h := partial "hero.html" (dict "page" . "size" "large") -}}
+	{{- if $h -}}{{- if not $h.chart -}}
+		{{- $intro := index (split .RawContent "\n## ") 0 -}}
+		{{- with findRESubmatch `!\[([^\]]*)\]\((/images/[^)\s]+)\)` $intro 1 -}}
+			{{- $m := index . 0 -}}
+			{{- if eq (index $m 2) $h.path -}}
+				{{- $first := index (findRE `(?s)<p>\s*<img [^>]*>\s*</p>` $content 1) 0 | default "" -}}
+				{{- if $first }}{{ $content = replace $content $first "" 1 | safeHTML }}{{ $hero = merge $h (dict "alt" (index $m 1)) }}{{ end -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}{{- end -}}
+{{- end -}}
+<article class="post h-entry{{ if $hero }} has-hero{{ if $hero.full }} hero-full{{ end }}{{ end }}">
 	<header class="post-head">
-		<h1 class="p-name">{{ .Title }}</h1>
-		{{- if .Draft }}
-		<p class="draft-banner">{{ if eq (.Params.queue | default "") "ready" }}Queued draft &mdash; auto-publishes after 7 quiet days{{ with .Params.queue_order }} (queue #{{ . }}){{ end }}{{ else }}Draft &mdash; not published{{ end }}</p>
-		{{- end }}
-		{{- if and (not $isPage) (eq .Section "posts") (ge (len .Description) 80) (not (strings.Contains $plain (substr .Description 0 40))) }}
-		<p class="lede">{{ .Description }}</p>
-		{{- end }}
-		{{- if not $isPage }}
-		<div class="meta-line">
-			<time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-			{{- if eq .Section "posts" }}
-			{{- $words := replaceRE `(?s)<div class="highlight">.*?</div>` "" .Content | countwords }}
-			<span aria-hidden="true">&middot;</span>
-			<span>{{ math.Max 1 (math.Ceil (div (float $words) .Site.Params.wpm)) | int }} min read</span>
+		<div class="post-title">
+			{{- if not $isPage }}
+			<p class="meta">
+				<time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+				{{- with partial "kind.html" . }}<span>{{ . }}</span>{{ end }}
+				{{- if in (.Params.tags | default slice) "agent-generated" }}<span><a href="{{ "/tags/agent-generated/" | relLangURL }}">agent-generated</a></span>{{ end }}
+			</p>
+			{{- end }}
+			<h1 class="p-name">{{ .Title }}</h1>
+			{{- if .Draft }}
+			<p class="draft-banner">{{ if eq (.Params.queue | default "") "ready" }}Queued draft: auto-publishes after 7 quiet days{{ with .Params.queue_order }} (queue #{{ . }}){{ end }}{{ else }}Draft, not published{{ end }}</p>
+			{{- end }}
+			{{- if and (not $isPage) (eq .Section "posts") (ge (len .Description) 80) (not (strings.Contains $plain (substr .Description 0 40))) }}
+			<p class="lede">{{ .Description }}</p>
 			{{- end }}
 		</div>
-		{{- with .Params.tags }}
-		<ul class="tags">
-			{{- range . }}{{ if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .) }}<li><a class="p-category" href="{{ printf "/tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a></li>{{ end }}{{ end }}
-		</ul>
-		{{- if in . "agent-generated" }}<p class="meta-line">Provenance: <a href="{{ "/tags/agent-generated/" | relLangURL }}">agent-generated</a></p>{{ end }}
-		{{- end }}
+		{{- with $hero }}
+		<figure class="hero">{{ partial "hero-img.html" (dict "hero" . "sizes" "(max-width: 48rem) 100vw, 60rem" "eager" true "alt" .alt) }}</figure>
 		{{- end }}
 	</header>
 
 	{{- with .Params.link }}
-	<a class="link-source" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icons/external-link.svg" $ }}<span>{{ . }}</span></a>
+	<a class="link-source" href="{{ . }}" target="_blank" rel="noopener"><span>{{ . }}</span>{{ partial "icons/external-link.svg" $ }}</a>
 	{{- end }}
 
 	{{- if and .Params.toc (gt .WordCount 400) (ne .Params.toc false) }}
 	<details class="toc">
-		<summary>On this page</summary>
+		<summary>Contents</summary>
 		{{ .TableOfContents }}
 	</details>
+	<script>if(matchMedia("(min-width:80rem)").matches)document.querySelector(".toc").open=true</script>
 	{{- end }}
 
 	<div class="prose e-content">
-		{{ .Content }}
+		{{ $content }}
 	</div>
 
 	{{- if not $isPage }}
 	<footer class="post-foot">
-		{{- if or .PrevInSection .NextInSection }}
-		<nav class="post-nav" aria-label="More posts">
-			{{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}" rel="prev"><small>&larr; Newer</small>{{ .Title }}</a>{{ end }}
-			{{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}" rel="next"><small>Older &rarr;</small>{{ .Title }}</a>{{ end }}
-		</nav>
+		{{ partial "end-mark.html" . }}
+		{{- with partial "subjects.html" . }}
+		<ul class="tags">
+			{{- range . }}<li><a class="p-category" href="{{ printf "/tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a></li>{{ end }}
+		</ul>
 		{{- end }}
-		<a class="back" href="/">{{ partial "icons/arrow-left.svg" . }} All posts</a>
+		{{ partial "post-nav.html" . }}
 	</footer>
 	{{- end }}
 </article>

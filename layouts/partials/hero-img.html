@@ -1,0 +1,4 @@
+{{- /* Input: dict "hero" <dict from hero.html> "sizes" <string> "eager" <bool> "alt" <string> */ -}}
+{{- with .hero -}}
+<img{{ if .full }} class="full"{{ end }} src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="{{ $.sizes }}"{{ end }} width="{{ .w }}" height="{{ .h }}" alt="{{ $.alt | default "" }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- end -}}

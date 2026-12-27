@@ -1,0 +1,9 @@
+{{- /* Compact rows for section and tag pages. Input: dict "pages" <Pages> */ -}}
+<ul class="rows">
+	{{- range where .pages "Params.hidden" "ne" true }}
+	<li class="row h-entry">
+		<a class="u-url p-name" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "labels.html" . }}
+		<span class="row-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ with partial "kind.html" . }}<span>{{ . }}</span>{{ end }}</span>
+	</li>
+	{{- end }}
+</ul>

@@ -1,0 +1,13 @@
+# Card images that are not ink on pale paper, by file name without extension.
+# ground: the picture has its own flat ground; the page around it takes that colour (fg = text colour on it).
+# photo: photos and screenshots, shown as they are.
+photo = ["card", "singapore-towers-hero", "home-server"]
+[ground.kodepos-level-5]
+bg = "#add3de"
+[ground.kodepos-1]
+bg = "#abd3dd"
+[ground.bayang-hero-fold]
+bg = "#f6ddba"
+[ground.rsi-hero-blueprint]
+bg = "#03367f"
+fg = "#ffffff"

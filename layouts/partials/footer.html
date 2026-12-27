@@ -1,12 +1,10 @@
 <footer class="site-footer">
-	<div class="inner">
-		<div>&copy; {{ now.Year }} {{ .Site.Title }}</div>
-		<ul class="social">
-			{{- range .Site.Params.Social }}
-			<li><a href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}"{{ if ne .icon "rss" }} rel="me"{{ end }}>{{ partial (printf "icons/%s.svg" .icon) $ }}</a></li>
-			{{- end }}
-		</ul>
-	</div>
+	<p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
+	<ul class="social">
+		{{- range .Site.Params.Social }}
+		<li><a href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}"{{ if ne .icon "rss" }} rel="me"{{ end }}>{{ partial (printf "icons/%s.svg" .icon) $ }}</a></li>
+		{{- end }}
+	</ul>
 </footer>
 
 <script>

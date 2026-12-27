@@ -1,7 +1,7 @@
 {{ define "main" }}
-<p class="meta-line"><a href="/tags/">All tags</a></p>
-<h1 class="page-title">Tagged &ldquo;{{ .Title }}&rdquo;</h1>
-<ul class="post-list">
-	{{ range $i, $p := .Pages }}{{ partial "post-item.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}
-</ul>
+<header class="page-head">
+	<p class="meta"><a href="/tags/">All tags</a></p>
+	<h1>{{ $t := .Data.Term }}{{ if in (slice "ai" "llm" "gsoc") $t }}{{ upper $t }}{{ else }}{{ humanize $t }}{{ end }}</h1>
+</header>
+{{ partial "post-list.html" (dict "pages" .Pages) }}
 {{ end }}

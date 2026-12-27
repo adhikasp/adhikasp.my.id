@@ -1,0 +1,6 @@
+{{- /* Reading time for posts, the kind of page for the rest. */ -}}
+{{- $k := "" -}}
+{{- if eq .Section "posts" }}{{ $k = printf "%d min read" (partial "min-read.html" .) -}}
+{{- else if .Params.link }}{{ $k = strings.TrimPrefix "www." (urls.Parse .Params.link).Host -}}
+{{- else if eq .Section "notebook" }}{{ $k = "Notebook" }}{{ end -}}
+{{- return $k -}}

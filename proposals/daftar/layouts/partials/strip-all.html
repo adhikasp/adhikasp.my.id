@@ -1,0 +1,5 @@
+{{- /* Every post as one stroke, oldest first; the height is its reading time. Grouped by year. */ -}}
+{{- $pages := (where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.hidden" "ne" true).ByDate -}}
+{{- range $pages.GroupByDate "2006" "asc" }}<li class="y" style="--n:{{ len .Pages }}"><ul>
+{{- range .Pages.ByDate }}{{ $m := partial "min-read.html" . }}<li><a href="{{ .RelPermalink }}" style="--m:{{ $m }}" data-t="{{ .Title }}" data-k="{{ .Date.Format "Jan 2, 2006" }}{{ with partial "kind.html" . }}, {{ . }}{{ end }}" aria-label="{{ .Title }}"></a></li>{{ end -}}
+</ul><span>{{ if lt (len .Pages) 4 }}’{{ substr .Key 2 }}{{ else }}{{ .Key }}{{ end }}</span></li>{{ end -}}

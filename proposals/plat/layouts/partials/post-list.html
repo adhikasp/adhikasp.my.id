@@ -1,0 +1,9 @@
+<ul class="rows">
+	{{- range where .pages "Params.hidden" "ne" true }}
+	<li class="row h-entry" style="{{ partial "plate-style.html" . | safeCSS }}">
+		<span class="chip" aria-hidden="true">{{ with partial "hero.html" (dict "page" . "size" "thumb") }}{{ partial "hero-img.html" (dict "hero" . "sizes" "9rem") }}{{ end }}</span>
+		<span class="row-words"><a class="u-url p-name" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "labels.html" . }}
+		<span class="row-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ with partial "kind.html" . }}<span>{{ . }}</span>{{ end }}</span></span>
+	</li>
+	{{- end }}
+</ul>

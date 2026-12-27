@@ -1,10 +1,10 @@
 {{ define "main" }}
-<h1 class="page-title">Tags</h1>
+<header class="page-head"><h1>Tags</h1></header>
 <ul class="tag-cloud">
-	{{ range .Data.Terms.ByCount }}
-	{{ if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .Page.Data.Term) }}
-	<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }}<span class="count">{{ .Count }}</span></a></li>
-	{{ end }}
-	{{ end }}
+	{{- range .Data.Terms.ByCount }}
+	{{- if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .Page.Data.Term) }}
+	<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }} <span class="count">{{ .Count }}</span></a></li>
+	{{- end }}
+	{{- end }}
 </ul>
 {{ end }}

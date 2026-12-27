@@ -1,0 +1,33 @@
+{{- /* The illustration of a page, ready for an <img>.
+       Input: dict "page" <page> "size" "thumb" (320/640) or "large" (up to 1600).
+       Returns false when the page has none, else dict src srcset w h alt path chart ground photo full.
+       "full" (ground or photo, see data/heroes.toml) pictures are shown as they are; the rest are ink on
+       pale paper and may be multiplied onto a colour. */ -}}
+{{- $p := .page -}}
+{{- $card := partial "card-image.html" (dict "page" $p "body" true) -}}
+{{- if not $card }}{{ return false }}{{ end -}}
+{{- $name := path.Base (replaceRE `\.[A-Za-z0-9]+$` "" $card) -}}
+{{- $src := $card }}{{ $srcset := "" }}{{ $w := 640 }}{{ $h := 360 -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" $card) -}}
+{{- $dim := resources.Get (printf "images/card/%s.thumb.dim" $name) -}}
+{{- $isAvif := hasSuffix $card ".avif" -}}
+{{- if and (eq .size "thumb") $dim -}}
+	{{- $src = printf "/images/card/%s.thumb.avif" $name -}}
+	{{- $d := split (trim $dim.Content " \n") " " }}{{ $w = int (index $d 0) }}{{ $h = int (index $d 1) -}}
+	{{- with resources.Get (printf "images/card/%s.thumb-320.dim" $name) -}}
+		{{- $srcset = printf "%s %dw, %s %dw" (partial "ver.html" (printf "/images/card/%s.thumb-320.avif" $name)) (int (trim .Content " \n")) (partial "ver.html" $src) $w -}}
+	{{- end -}}
+	{{- $src = partial "ver.html" $src -}}
+{{- else if and $res (not $isAvif) -}}
+	{{- $w = $res.Width }}{{ $h = $res.Height -}}
+	{{- $set := slice -}}
+	{{- range slice 640 1000 1600 }}{{ if lt . $res.Width }}{{ $r := $res.Resize (printf "%dx webp q78" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ $src = $r.RelPermalink }}{{ end }}{{ end -}}
+	{{- if le $res.Width 1600 }}{{ $r := $res.Process "webp q78" }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}{{ $src = $r.RelPermalink }}{{ end -}}
+	{{- $srcset = delimit $set ", " -}}
+{{- else -}}
+	{{- with $dim }}{{ $d := split (trim .Content " \n") " " }}{{ $w = int (index $d 0) }}{{ $h = int (index $d 1) }}{{ end -}}
+	{{- $src = partial "ver.html" $src -}}
+{{- end -}}
+{{- $ground := index (hugo.Data.heroes.ground | default dict) $name | default false -}}
+{{- $photo := in hugo.Data.heroes.photo $name -}}
+{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "full" (or $photo (ne $ground false)) "chart" (strings.Contains $card "/card/") "path" $card) -}}

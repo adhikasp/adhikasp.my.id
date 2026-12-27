@@ -1,0 +1,5 @@
+{{- /* Every page gets one of five papers, counted from the oldest post: neighbours always differ and a new
+       post never recolours an old one. */ -}}
+{{- $m := dict -}}
+{{- range $i, $p := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate }}{{ $m = merge $m (dict $p.RelPermalink (mod $i 5)) }}{{ end -}}
+{{- return $m -}}

@@ -1,0 +1,32 @@
+{{- $all := partialCached "strip-all.html" . "x" -}}
+{{- if .IsPage }}{{ $u := printf `href="%s"` .RelPermalink }}{{ $all = replace $all $u (printf `%s aria-current="page"` $u) | safeHTML }}{{ end -}}
+<nav class="strip" aria-label="All posts by date">
+	<ul class="strokes">{{ $all }}</ul>
+	<p class="readout" aria-hidden="true"></p>
+</nav>
+<script>
+/* Pointing at a stroke names it, and on the home page lights its title; pointing at a title lights its stroke. */
+(function () {
+	var nav = document.querySelector(".strip"), out = nav.querySelector(".readout"), ul = nav.querySelector(".strokes"), as = [].slice.call(nav.querySelectorAll("a")), rest = nav.querySelector("[aria-current]") || as[as.length - 1], lit;
+	rest.classList.add("rest");
+	function row(a) { return document.querySelector('.index a[href="' + a.getAttribute("href") + '"]'); }
+	function light(a) {
+		if (lit) { lit.classList.remove("lit"); var r = row(lit); if (r) r.classList.remove("lit"); }
+		lit = a; if (!a) a = rest; else { a.classList.add("lit"); var q = row(a); if (q) q.classList.add("lit"); }
+		out.innerHTML = "<b></b> <span></span>"; out.firstChild.textContent = a.dataset.t; out.lastChild.textContent = a.dataset.k;
+		out.style.translate = "";
+		var box = ul.getBoundingClientRect(), max = box.width - out.getBoundingClientRect().width, x = a.getBoundingClientRect().left - box.left;
+		out.style.translate = Math.max(0, Math.min(max, x)) + "px";
+	}
+	function near(e) { return as.reduce(function (p, q) { var f = function (n) { var b = n.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - e.clientX); }; return f(q) < f(p) ? q : p; }); }
+	ul.addEventListener("pointermove", function (e) { light(near(e)); });
+	ul.addEventListener("focusin", function (e) { light(e.target); });
+	ul.addEventListener("pointerleave", function () { light(null); });
+	ul.addEventListener("click", function (e) { if (!e.target.closest("a") && lit) lit.click(); });
+	document.querySelectorAll(".index a").forEach(function (r) {
+		var a = nav.querySelector('a[href="' + r.getAttribute("href") + '"]'); if (!a) return;
+		r.addEventListener("pointerenter", function () { light(a); }); r.addEventListener("pointerleave", function () { light(null); });
+	});
+	light(null); document.fonts.ready.then(function () { if (!lit) light(null); });
+})();
+</script>

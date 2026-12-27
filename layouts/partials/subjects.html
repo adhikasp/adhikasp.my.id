@@ -1,0 +1,4 @@
+{{- /* The tags worth showing: what a page is about, not how it was made or which section it is in. */ -}}
+{{- $out := slice -}}
+{{- range .Params.tags }}{{ if not (in (slice "agent-generated" "notebook" "link-blog" "random" "experiment") .) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

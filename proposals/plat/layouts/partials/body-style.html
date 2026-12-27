@@ -1,0 +1,3 @@
+{{- $s := "" -}}
+{{- if and .IsPage (in .Site.Params.mainSections .Type) }}{{ $s = partial "plate-style.html" . }}{{ end -}}
+{{- return $s -}}

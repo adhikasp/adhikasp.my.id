@@ -9,7 +9,7 @@
 	{{- end }}
 	<div class="words">
 		<h2 class="p-name"><a class="u-url" href="{{ $p.RelPermalink }}">{{ partial "title.html" $p }}</a>{{ partial "labels.html" $p }}</h2>
-		{{- if $lead }}{{ with partial "page-desc.html" $p }}<p class="p-summary">{{ . }}</p>{{ end }}{{ end }}
+		{{- with partial "page-desc.html" $p }}<p class="p-summary">{{ . }}</p>{{ end }}
 		<p class="meta"><time class="dt-published" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ with partial "kind.html" $p }}<span>{{ . }}</span>{{ end }}</p>
 	</div>
 </li>

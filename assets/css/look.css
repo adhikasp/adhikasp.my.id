@@ -68,6 +68,8 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
 .plate:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .plate a:focus-visible { outline: 0; }
 .plate:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.plate .p-summary { margin-top: .5rem; max-width: 34rem; font-size: 1rem; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+.plate.no-img .p-summary { margin-top: .8rem; }
 .plate .meta { margin-top: .7rem; color: var(--ink-2); font-size: .9rem; }
 /* Without a picture the title is the picture. */
 .no-img .words { flex: 1; display: flex; flex-direction: column; padding-top: 1.35rem; }
@@ -80,7 +82,7 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
   .lead .art { order: 2; }
   .lead .words { display: flex; flex-direction: column; padding: 2rem 1rem 2rem 2rem; }
   .lead h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -.032em; }
-  .lead .p-summary { margin: 1.1rem 0 2rem; font-size: 1.08rem; line-height: 1.5; color: var(--ink-2); }
+  .plate.lead .p-summary { margin: 1.1rem 0 2rem; font-size: 1.08rem; line-height: 1.5; color: var(--ink-2); }
   .lead .meta { margin-top: auto; }
 }
 @media (max-width: 47.99rem) {
@@ -89,7 +91,6 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
   .plate .words { padding: .6rem var(--gutter) 1.25rem; }
   .plate h2 { font-size: 1.4rem; }
   .plate.lead h2 { font-size: 1.75rem; line-height: 1.12; letter-spacing: -.03em; }
-  .plate .p-summary { display: none; }
   .no-img .words { padding-top: 1.25rem; }
 }
 .pagination { display: grid; grid-template-columns: 1fr auto 1fr; margin-block: 3rem 0; font-size: 1.1rem; }

@@ -1,0 +1,15 @@
+{{- /* One post on the home page. Input: dict "page" <page> "size" lead|wide|narrow "eager" <bool> */ -}}
+{{- $p := .page -}}{{- $size := .size -}}{{- $lead := eq $size "lead" -}}{{- $eager := .eager -}}
+{{- $hero := partial "hero.html" (dict "page" $p "size" (cond (eq $size "narrow") "thumb" "large")) -}}
+{{- /* A chart is made to be read, not to be a picture: its plate is set in large type instead. */ -}}
+{{- if $hero }}{{ if $hero.chart }}{{ $hero = false }}{{ end }}{{ end -}}
+<li class="plate h-entry {{ $size }}{{ if not $hero }} no-img{{ end }}" style="{{ partial "plate-style.html" $p | safeCSS }};view-transition-name:plate-{{ $p.File.ContentBaseName | urlize | replaceRE `[^a-z0-9-]` "" | safeCSS }}">
+	{{- with $hero }}
+	<div class="art{{ if .photo }} photo{{ end }}">{{ partial "hero-img.html" (dict "hero" . "eager" $eager "sizes" (printf "(max-width: 48rem) 100vw, %s" (index (dict "lead" "43rem" "wide" "43rem" "narrow" "31rem") $size))) }}</div>
+	{{- end }}
+	<div class="words">
+		<h2 class="p-name"><a class="u-url" href="{{ $p.RelPermalink }}">{{ partial "title.html" $p }}</a>{{ partial "labels.html" $p }}</h2>
+		{{- if $lead }}{{ with partial "page-desc.html" $p }}<p class="p-summary">{{ . }}</p>{{ end }}{{ end }}
+		<p class="meta"><time class="dt-published" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ with partial "kind.html" $p }}<span>{{ . }}</span>{{ end }}</p>
+	</div>
+</li>

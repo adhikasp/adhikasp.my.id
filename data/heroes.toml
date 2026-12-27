@@ -1,7 +1,9 @@
 # Card images that are not ink on pale paper, by file name without extension.
+# photo: photos and screenshots, shown as they are, edge to edge.
+# soft: the picture would show a hard edge on the colour, so its edges are faded out.
 # ground: the picture has its own flat ground; the page around it takes that colour (fg = text colour on it).
-# photo: photos and screenshots, shown as they are.
-photo = ["card", "singapore-towers-hero", "home-server"]
+photo = ["webp-explained-hero", "singapore-towers-hero", "home-server"]
+soft = ["what-can-each-model-do-hero", "personal-software-hero-seedream", "poe-phrecia-hero", "kodepos-level-5", "kodepos-1"]
 [ground.kodepos-level-5]
 bg = "#add3de"
 [ground.kodepos-1]

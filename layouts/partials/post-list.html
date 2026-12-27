@@ -1,9 +1,17 @@
-{{- /* Compact rows for section and tag pages. Input: dict "pages" <Pages> */ -}}
-<ul class="rows">
-	{{- range where .pages "Params.hidden" "ne" true }}
-	<li class="row h-entry">
-		<a class="u-url p-name" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "labels.html" . }}
-		<span class="row-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ with partial "kind.html" . }}<span>{{ . }}</span>{{ end }}</span>
-	</li>
+{{- /* Posts by year. Input: dict "pages" <pages>. A post without an illustration shows its first letter. */ -}}
+<div class="years">
+	{{- range (where .pages "Params.hidden" "ne" true).GroupByDate "2006" }}
+	<section class="year">
+		<h2>{{ .Key }}</h2>
+		<ul class="rows">
+			{{- range .Pages }}
+			<li class="row h-entry" style="{{ partial "plate-style.html" . | safeCSS }}">
+				<span class="chip" aria-hidden="true">{{ $hero := partial "hero.html" (dict "page" . "size" "thumb") }}{{ if and $hero (not (index ($hero | default dict) "chart")) }}{{ partial "hero-img.html" (dict "hero" $hero "sizes" "9rem") }}{{ else }}{{ substr (strings.TrimLeft "\"'“‘[(" .Title) 0 1 | upper }}{{ end }}</span>
+				<span class="row-words"><a class="u-url p-name" href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a>{{ partial "labels.html" . }}
+				<span class="row-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>{{ with partial "kind.html" . }}<span>{{ . }}</span>{{ end }}</span></span>
+			</li>
+			{{- end }}
+		</ul>
+	</section>
 	{{- end }}
-</ul>
+</div>

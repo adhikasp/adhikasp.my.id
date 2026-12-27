@@ -27,7 +27,7 @@
 @media (min-width: 60rem) { :root { --bleed: 2.5rem; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
 body {
   margin: 0; min-height: 100svh; display: flex; flex-direction: column;
   background: var(--bg); color: var(--text);
@@ -162,7 +162,6 @@ details > summary { cursor: pointer; }
 @view-transition { navigation: auto; }
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   @view-transition { navigation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

@@ -1,6 +1,6 @@
 {{- /* The illustration of a page, ready for an <img>.
        Input: dict "page" <page> "size" "thumb" (320/640) or "large" (up to 1600).
-       Returns false when the page has none, else dict src srcset w h alt path chart ground photo full.
+       Returns false when the page has none, else dict src srcset w h alt path chart ground photo soft full.
        "full" (ground or photo, see data/heroes.toml) pictures are shown as they are; the rest are ink on
        pale paper and may be multiplied onto a colour. */ -}}
 {{- $p := .page -}}
@@ -30,4 +30,4 @@
 {{- end -}}
 {{- $ground := index (hugo.Data.heroes.ground | default dict) $name | default false -}}
 {{- $photo := in hugo.Data.heroes.photo $name -}}
-{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "full" (or $photo (ne $ground false)) "chart" (strings.Contains $card "/card/") "path" $card) -}}
+{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "soft" (in hugo.Data.heroes.soft $name) "full" (or $photo (ne $ground false)) "chart" (strings.Contains $card "/card/") "path" $card) -}}

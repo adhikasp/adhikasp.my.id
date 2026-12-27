@@ -1,3 +1,0 @@
-{{- if and .IsPage .File (in .Site.Params.mainSections .Type) }}
-	<style>.post-head{view-transition-name:plate-{{ .File.ContentBaseName | urlize | replaceRE `[^a-z0-9-]` "" | safeCSS }}}</style>
-{{- end }}

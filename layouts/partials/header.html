@@ -4,6 +4,7 @@
 	<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 	{{- partial "seo.html" . -}}
 	<meta name="color-scheme" content="light dark" />
+	<meta name="theme-color" content="#fbfbfc" />
 	{{- /* Fonts are self-hosted (static/fonts): no third-party origin. Only the text face is preloaded; the
 	       code face loads on demand. */}}
 	<link rel="preload" href="/fonts/{{ .Site.Params.textFont }}" as="font" type="font/woff2" crossorigin />

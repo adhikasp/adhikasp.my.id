@@ -44,7 +44,7 @@ const css=`
 .cm .cheap.none{color:#b4552d}
 .cm .side{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}@media(max-width:760px){.cm .side{grid-template-columns:minmax(0,1fr)}}.cm .det:empty{display:none}
 .cm svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #e6e6e2;border-radius:10px}
-.cm svg text{font:10px Inter,system-ui,sans-serif;fill:#555}
+.cm svg text{font:10px var(--font-sans);fill:#555}
 .cm .det{font-size:12.5px;border:1px solid #e6e6e2;border-radius:10px;padding:8px 10px;background:#fff}
 .cm .det h4{margin:0 0 4px;font-size:13.5px}.cm .det p{margin:3px 0;color:#444}
 .cm .det .chip{font-size:11px;padding:1px 7px}

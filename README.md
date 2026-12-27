@@ -89,6 +89,15 @@ shade, and say the two are separate planes at right angles — otherwise it
 paints a bright stripe on the windowed facade, which reads as sun in the
 windows.
 
+## The look
+
+Every post gets a coloured plate behind its illustration, on the home page and at the top of the post.
+The five colours are `--t0` to `--t4` in `assets/css/look.css` and follow the post's date order.
+
+- Ink drawings on pale paper need nothing: they are multiplied onto the colour.
+- Photos, dark or uneven paper, and pictures with their own flat colour are listed by file name in `data/heroes.toml`.
+- A post whose only picture is a chart, or that has none, gets its title in large type instead.
+
 ## Descriptions are linted
 
 Every page in `posts`, `link-blog` and `notebook` must have a `description:`

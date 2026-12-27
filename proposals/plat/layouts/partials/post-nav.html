@@ -1,6 +1,0 @@
-{{- if or .PrevInSection .NextInSection }}
-<nav class="post-nav" aria-label="More posts">
-	{{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="next" style="{{ partial "plate-style.html" . | safeCSS }}"><small>Older</small><span>{{ .Title }}</span></a>{{ end }}
-	{{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="prev" style="{{ partial "plate-style.html" . | safeCSS }}"><small>Newer</small><span>{{ .Title }}</span></a>{{ end }}
-</nav>
-{{- end }}

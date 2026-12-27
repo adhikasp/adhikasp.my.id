@@ -52,11 +52,12 @@ subtitle = "Collection of thoughts"
 homeTitle = "Adhika Setya Pramudita: AI agents, data and self-hosting"
 description = "Notes by Adhika Setya Pramudita, a software engineer: AI agents, MCP servers, Hacker News data analysis and self-hosting."
 mainSections = ["posts", "link-blog", "notebook"]
+textFont = "plus-jakarta-sans-normal-latin.woff2" # preloaded in partials/header.html
 wpm = 150
 maxTags = 5
 mermaidCDN = "https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.esm.min.mjs"
 favicon = "/favicon.svg"
-Avatar = "/favicon.svg"
+
 
 [markup.goldmark.renderer]
 unsafe = true

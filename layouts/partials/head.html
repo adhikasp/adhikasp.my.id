@@ -1,6 +1,6 @@
 {{- /* Visible site header: name, nav, theme toggle. */ -}}
 <header class="site-header">
-	<a class="brand p-author h-card" href="/" rel="home">{{ partial "brand-mark.html" . }}{{ $n := split .Site.Title " " }}<span>{{ index $n 0 }}<span class="rest"> {{ delimit (after 1 $n) " " }}</span></span></a>
+	<a class="brand p-author h-card" href="/" rel="home">{{ $n := split .Site.Title " " }}<span>{{ index $n 0 }}<span class="rest"> {{ delimit (after 1 $n) " " }}</span></span></a>
 	<nav class="site-nav" aria-label="Main">
 		{{- $cur := strings.TrimSuffix "/" .RelPermalink -}}
 		{{- range .Site.Menus.main }}

@@ -1,0 +1,2 @@
+{{- /* A page's title with its hyphenated words (speech-to-text) kept on one line. */ -}}
+{{- replaceRE `([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)` `<span class="nb">$1</span>` (.Title | htmlEscape) | safeHTML -}}

@@ -1,10 +1,18 @@
 {{ define "main" }}
-<h1 class="page-title">Writing on AI agents, data and self-hosting</h1>
-<p class="page-lede">{{ .Site.Params.description }}</p>
-{{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-{{ $paginator := .Paginate (where $pages "Params.hidden" "ne" true) }}
-<ul class="post-list">
-	{{ range $i, $p := $paginator.Pages }}{{ partial "post-item.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}
+{{- $pages := where (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) "Params.hidden" "ne" true }}
+{{- $paginator := .Paginate $pages 11 }}
+<header class="page-head">
+	<h1>Writing on AI agents, data and self-hosting</h1>
+</header>
+{{- /* The newest post of each page spans the wall; the rest hang in pairs, wide beside narrow and then the
+       other way round. A last plate without a partner spans the wall too. */}}
+{{- $last := sub (len $paginator.Pages) 1 }}
+<ul class="plates">
+	{{- range $i, $p := $paginator.Pages }}
+	{{- $size := cond (in (slice 1 0) (mod $i 4)) "wide" "narrow" }}
+	{{- if or (eq $i 0) (and (eq $i $last) (eq (mod $i 2) 1)) }}{{ $size = "lead" }}{{ end }}
+	{{- partial "plate.html" (dict "page" $p "size" $size "eager" (eq $i 0)) }}
+	{{- end }}
 </ul>
 {{ partial "paginator.html" . }}
 {{ end }}

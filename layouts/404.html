@@ -1,7 +1,9 @@
 {{ define "main" }}
-<header class="page-head not-found">
-	<p class="code">404</p>
-	<h1>Page not found</h1>
-	<p>That page doesn't exist (anymore). Try the <a href="/">home page</a> or the <a href="/posts/">posts</a>.</p>
-</header>
+<div class="lost">
+	<div>
+		<h1>This page was never printed</h1>
+		<p>Or it was, and I moved it. Try <a href="/posts/">all posts</a> or the <a href="/">home page</a>.</p>
+	</div>
+	<p class="code" aria-label="Error 404">404</p>
+</div>
 {{ end }}

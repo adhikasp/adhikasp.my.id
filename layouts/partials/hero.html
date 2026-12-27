@@ -25,6 +25,8 @@
 	{{- if le $res.Width 1600 }}{{ $r := $res.Process "webp q78" }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}{{ $src = $r.RelPermalink }}{{ end -}}
 	{{- $srcset = delimit $set ", " -}}
 {{- else -}}
+	{{- /* AVIF: Hugo can read its size but not resize it. */ -}}
+	{{- with $res }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
 	{{- with $dim }}{{ $d := split (trim .Content " \n") " " }}{{ $w = int (index $d 0) }}{{ $h = int (index $d 1) }}{{ end -}}
 	{{- $src = partial "ver.html" $src -}}
 {{- end -}}

@@ -53,9 +53,11 @@ h1, h2, h3, h4 { letter-spacing: -.022em; font-weight: 700; }
 .plate .art { flex: 1; display: grid; place-items: center; overflow: hidden; }
 .art img { width: 100%; mix-blend-mode: multiply; filter: var(--to-ink); transition: scale .18s ease-out; }
 .plate:not(.lead) .art:not(.photo) img { max-height: 24rem; object-fit: contain; }
+/* The fade follows the image box, so the box must be exactly the picture. */
+.plate:not(.lead) .art:not(.photo) img.soft { width: min(100%, 24rem * var(--ratio)); }
 img.full.full { mix-blend-mode: normal; filter: var(--as-is); }
 @media (min-width: 22rem) { .nb { white-space: nowrap; } }
-img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear-gradient(#0000, #000 12%, #000 88%, #0000); mask-composite: intersect; }
+img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear-gradient(#0000, #000 10%, #000 95%, #0000); mask-composite: intersect; }
 .art.photo { flex: 1 0 auto; position: relative; aspect-ratio: 16 / 9; }
 .art.photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .plate:hover .art img { scale: 1.025; }

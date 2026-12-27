@@ -23,11 +23,11 @@ done
 # (pixelated, Adhika 2026-11-18). The desktop column is 10rem (160 px), so 320 covers it at 2x; on a
 # phone the row is full width, so it takes 640. Sizes measured 2026-11-18 on one 16:9 card: 61 KB as
 # 640x336 JPEG q85, 39 KB as WebP q78, 12 KB at 320. Dropped to q65 + method 6 + sharp-yuv on
-# 2026-11-20 (Lighthouse image-delivery flagged ~27 KB of 39 KB per thumb). post-item.html emits
+# 2026-11-20 (Lighthouse image-delivery flagged ~27 KB of 39 KB per thumb). hero.html emits
 # srcset with the real pixel widths + sizes="(max-width: 640px) 100vw, 160px".
 shopt -s nullglob
 rm -f "$OUT"/*.thumb.jpg "$OUT"/*.thumb.webp "$OUT"/*.thumb-320.webp
-for src in static/images/*.{webp,jpg,jpeg,png} "$OUT"/*.jpg; do
+for src in static/images/*.{avif,webp,jpg,jpeg,png} "$OUT"/*.jpg; do
   [[ "$src" == *.thumb.* ]] && continue
   name="$(basename "${src%.*}")"
   th640="$OUT/$name.thumb.avif"
@@ -37,7 +37,7 @@ for src in static/images/*.{webp,jpg,jpeg,png} "$OUT"/*.jpg; do
   [[ -f "$th640" && "$th640" -nt "$src" && "$th640" -nt "$self" && -f "$th320" && "$th320" -nt "$src" && "$th320" -nt "$self" ]] && continue
   magick "$src" -filter Lanczos -resize '640x640' -background "#fcfcfb" -define heic:speed=6 -quality 50 -strip "$th640"
   magick "$src" -filter Lanczos -resize '320x320' -background "#fcfcfb" -define heic:speed=6 -quality 50 -strip "$th320"
-  # Hugo cannot decode AVIF, so post-item.html reads the pixel sizes from these sidecars.
+  # Hugo cannot resize AVIF, so hero.html reads the pixel sizes from these sidecars.
   magick "$src" -filter Lanczos -resize '640x640' -format '%w %h' info: > "$OUT/$name.thumb.dim"
   magick "$src" -filter Lanczos -resize '320x320' -format '%w' info: > "$OUT/$name.thumb-320.dim"
   echo "thumb: $th640 + $th320"

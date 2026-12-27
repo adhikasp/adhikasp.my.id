@@ -1,5 +1,5 @@
 {{- /* Input: dict "hero" <dict from hero.html> "sizes" <string> "eager" <bool> "alt" <string> */ -}}
 {{- with .hero -}}
 {{- $class := slice }}{{ if .full }}{{ $class = $class | append "full" }}{{ end }}{{ if .photo }}{{ $class = $class | append "photo" }}{{ end }}{{ if .soft }}{{ $class = $class | append "soft" }}{{ end -}}
-<img{{ with $class }} class="{{ delimit . " " }}"{{ end }} src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="{{ $.sizes }}"{{ end }} width="{{ .w }}" height="{{ .h }}" alt="{{ $.alt | default "" }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+<img{{ with $class }} class="{{ delimit . " " }}"{{ end }} src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="{{ $.sizes }}"{{ end }}{{ if .soft }} style="--ratio:{{ div (float .w) .h | lang.FormatNumber 3 | safeCSS }}"{{ end }} width="{{ .w }}" height="{{ .h }}" alt="{{ $.alt | default "" }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
 {{- end -}}

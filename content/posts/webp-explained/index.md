@@ -4,7 +4,7 @@ date: 2026-12-19T14:30:00+08:00
 description: "In my tests lossy WebP was 18-30% smaller than JPEG at the same SSIM, and lossless 24-65% smaller than PNG. Four demos show where the savings come from."
 draft: true
 queue: ready
-queue_order: 4
+queue_order: 5
 toc: true
 images:
   - "/images/webp-explained-hero.webp"

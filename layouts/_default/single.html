@@ -30,7 +30,7 @@
 			{{- end }}
 			<h1 class="p-name">{{ partial "title.html" . }}</h1>
 			{{- if .Draft }}
-			<p class="draft-banner">{{ if eq (.Params.queue | default "") "ready" }}Queued draft: auto-publishes after 2 quiet days{{ with .Params.queue_order }} (queue #{{ . }}){{ end }}{{ else }}Draft, not published{{ end }}</p>
+			<p class="draft-banner">{{ if eq (.Params.queue | default "") "ready" }}Queued draft: auto-publishes after a day without a post{{ with .Params.queue_order }} (queue #{{ . }}){{ end }}{{ else }}Draft, not published{{ end }}</p>
 			{{- end }}
 			{{- if and (not $isPage) (eq .Section "posts") (ge (len .Description) 80) (not (strings.Contains $plain (substr .Description 0 40))) }}
 			<p class="lede">{{ .Description }}</p>

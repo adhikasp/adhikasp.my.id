@@ -12,12 +12,21 @@
   --accent: light-dark(#1d5fb8, #8fbdf5);
   --accent-hover: light-dark(#174b92, #b5d3f9);
   --accent-soft: light-dark(#e4eefb, #1c2a3e);
-  /* The five papers: the palette of the illustrations, thinned. Dark mode turns the lamp down, not the hue. */
-  --t0: light-dark(#bcd6f7, #88a9d2);
-  --t1: light-dark(#ffcbb0, #d59a7d);
-  --t2: light-dark(#b4e5d0, #80b69f);
-  --t3: light-dark(#f8cadb, #cb95ab);
-  --t4: light-dark(#fbe08c, #cfb264);
+  /* The papers: every hue the illustrations are inked in, thinned, with a second strength of the two house inks
+     (blue and orange). scripts/plates.py picks one per post. Dark mode turns the lamp down, not the hue. */
+  --paper-sky: light-dark(#bcd6f7, #8ea8c9);
+  --paper-cornflower: light-dark(#98bff5, #6e96cc);
+  --paper-mist: light-dark(#dde8f3, #acb7c2);
+  --paper-aqua: light-dark(#9fe0e0, #6fb3b3);
+  --paper-mint: light-dark(#b9e8cb, #89b99c);
+  --paper-sage: light-dark(#cfe0a8, #a1b279);
+  --paper-butter: light-dark(#fbe08c, #cbaf56);
+  --paper-sand: light-dark(#f0dfc6, #c0af95);
+  --paper-apricot: light-dark(#ffc884, #d19a52);
+  --paper-peach: light-dark(#ffcbb0, #d09c81);
+  --paper-coral: light-dark(#fcaf98, #d0836d);
+  --paper-pink: light-dark(#f8c6dc, #c998ae);
+  --paper-lilac: light-dark(#dccbf8, #ae9dca);
   --to-ink: brightness(1.14) contrast(1.05); /* pushes the pale paper of a picture to pure white, which multiply drops */
   --ink: light-dark(#1f2430, #11141b);
   --ink-2: light-dark(#3a4152, #1f2533);
@@ -29,7 +38,7 @@
 /* A picture with its own ground dims by as much as its plate does (plate-style.html). */
 :root[data-theme="dark"] { --as-is: brightness(.82); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --as-is: brightness(.82); } }
-::selection { background: var(--plate, var(--t4)); color: var(--ink); }
+::selection { background: var(--plate, var(--paper-butter)); color: var(--ink); }
 [style*="--plate"] .site-header ::selection, .post-head ::selection, .plate ::selection, .post-nav ::selection { background: var(--ink); color: var(--plate); }
 h1, h2, h3, h4 { letter-spacing: -.022em; font-weight: 700; }
 .site-header, .page-head, .plates, .pagination, .site-footer, .years, .tag-cloud { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
@@ -149,7 +158,7 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
 .row-meta { display: flex; gap: 1.25rem; font-size: .92rem; color: var(--muted); margin-top: .15rem; }
 .tag-cloud a { font-weight: 600; letter-spacing: -.02em; }
 /* 404: a plate with nothing on it but its number, running off the edge. */
-.lost { --plate: var(--t1); max-width: var(--page); margin: 1rem auto 0; background: var(--plate); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: min(74svh, 46rem); overflow: hidden; }
+.lost { --plate: var(--paper-peach); max-width: var(--page); margin: 1rem auto 0; background: var(--plate); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: min(74svh, 46rem); overflow: hidden; }
 .lost > div { padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) 0; }
 .lost h1 { font-size: clamp(2.1rem, 5.4vw, 4rem); line-height: 1.06; letter-spacing: -.035em; max-width: 12ch; }
 .lost p { margin-top: 1.25rem; color: var(--ink-2); }

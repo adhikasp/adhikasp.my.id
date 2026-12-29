@@ -1,5 +1,5 @@
 {{- /* The colour of a page's plate as CSS custom properties. */ -}}
 {{- $n := index (partialCached "tint-map.html" "x") .RelPermalink -}}
-{{- $s := printf "--plate:var(--t%d)" (int ($n | default 0)) -}}
+{{- $s := printf "--plate:var(--paper-%s)" ($n | default "sky") -}}
 {{- with partial "hero.html" (dict "page" . "size" "thumb") }}{{ with .ground }}{{ $s = printf "--plate:light-dark(%s,color-mix(in srgb,%s 82%%,#000))" .bg .bg }}{{ with .fg }}{{ $s = printf "%s;--ink:%s;--ink-2:%s" $s . . }}{{ end }}{{ end }}{{ end -}}
 {{- return $s -}}

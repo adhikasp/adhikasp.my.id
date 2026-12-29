@@ -92,7 +92,13 @@ windows.
 ## The look
 
 Every post gets a coloured plate behind its illustration, on the home page and at the top of the post.
-The five colours are `--t0` to `--t4` in `assets/css/look.css` and follow the post's date order.
+The thirteen colours are the `--paper-*` variables in `assets/css/look.css`; `data/plates.toml` says which post has which.
+
+- `uv run scripts/plates.py` gives every new post the paper closest in hue to the main ink of its picture, and avoids a colour like its neighbours'. It never changes a post that already has one (`--all` chooses again for all, `--check` only looks).
+- Don't like a choice? Change the name in `data/plates.toml`. A post without a line still builds; it gets a colour by date order.
+- Matching matters because the drawing is multiplied onto the paper: blue ink on yellow paper turns green.
+
+Pictures:
 
 - Ink drawings on pale paper need nothing: they are multiplied onto the colour.
 - Photos, dark or uneven paper, and pictures with their own flat colour are listed by file name in `data/heroes.toml`.

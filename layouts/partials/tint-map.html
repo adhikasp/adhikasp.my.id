@@ -1,5 +1,7 @@
-{{- /* Every page gets one of five papers, counted from the oldest post: neighbours always differ and a new
-       post never recolours an old one. */ -}}
-{{- $m := dict -}}
-{{- range $i, $p := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate }}{{ $m = merge $m (dict $p.RelPermalink (mod $i 5)) }}{{ end -}}
+{{- /* The paper of every page: its line in data/plates.toml (scripts/plates.py writes it from the picture).
+       A page without one gets a paper by date order, counted from the oldest post. */ -}}
+{{- $m := dict -}}{{- $turn := slice "sky" "peach" "mint" "pink" "butter" -}}
+{{- range $i, $p := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate -}}
+	{{- $m = merge $m (dict $p.RelPermalink (index hugo.Data.plates $p.RelPermalink | default (index $turn (mod $i 5)))) -}}
+{{- end -}}
 {{- return $m -}}

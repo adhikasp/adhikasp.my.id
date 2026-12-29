@@ -1,8 +1,9 @@
 {{- /* The illustration of a page, ready for an <img>.
        Input: dict "page" <page> "size" "thumb" (320/640) or "large" (up to 1600).
-       Returns false when the page has none, else dict src srcset w h alt path chart ground photo soft full.
-       "full" (ground or photo, see data/heroes.toml) pictures are shown as they are; the rest are ink on
-       pale paper and may be multiplied onto a colour. */ -}}
+       Returns false when the page has none, else dict src srcset w h alt path chart ground photo soft full sticker flat.
+       "full" (ground or photo, see data/heroes.toml) pictures are shown as they are. "sticker" ones lie on the
+       colour with a shadow: the cut-out from scripts/stickers.py, or the whole picture when it is listed as flat.
+       The rest are ink on pale paper and are multiplied onto the colour. */ -}}
 {{- $p := .page -}}
 {{- $card := partial "card-image.html" (dict "page" $p "body" true) -}}
 {{- if not $card }}{{ return false }}{{ end -}}
@@ -30,6 +31,14 @@
 	{{- with $dim }}{{ $d := split (trim .Content " \n") " " }}{{ $w = int (index $d 0) }}{{ $h = int (index $d 1) }}{{ end -}}
 	{{- $src = partial "ver.html" $src -}}
 {{- end -}}
+{{- $sticker := in hugo.Data.heroes.flat $name -}}
+{{- $cuts := slice }}{{ range slice 320 640 1400 }}{{ with resources.Get (printf "images/sticker/%s-%d.avif" $name .) }}{{ $cuts = $cuts | append . }}{{ end }}{{ end -}}
+{{- if $cuts -}}
+	{{- $sticker = true }}{{ $set := slice -}}
+	{{- range $cuts }}{{ $url := partial "ver.html" (printf "/images/sticker/%s" (path.Base .Name)) }}{{ $set = $set | append (printf "%s %dw" $url .Width) -}}
+		{{- if or (ne $.size "thumb") (le .Width 640) }}{{ $src = $url }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ end -}}
+	{{- $srcset = delimit $set ", " -}}
+{{- end -}}
 {{- $ground := index (hugo.Data.heroes.ground | default dict) $name | default false -}}
 {{- $photo := in hugo.Data.heroes.photo $name -}}
-{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "soft" (in hugo.Data.heroes.soft $name) "full" (or $photo (ne $ground false)) "chart" (strings.Contains $card "/card/") "path" $card) -}}
+{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "soft" (in hugo.Data.heroes.soft $name) "full" (or $photo (ne $ground false)) "sticker" $sticker "flat" (and $sticker (not $cuts)) "chart" (strings.Contains $card "/card/") "path" $card) -}}

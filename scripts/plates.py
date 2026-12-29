@@ -10,7 +10,7 @@
   uv run scripts/plates.py --next    before drawing a new picture: the papers used least, with the ink to ask for
 
 The papers are the --paper-* colours in assets/css/look.css. A picture fits a paper that has the hue of one of its
-main inks: multiplied onto it, the ink keeps its colour. Posts next to each other never get papers that look alike.
+main inks. Posts next to each other never get papers that look alike.
 A picture listed under [ground] in data/heroes.toml brings its own colour and gets no entry here."""
 import html, re, subprocess, sys, tempfile, tomllib
 from pathlib import Path
@@ -46,7 +46,8 @@ def apart(a, b):
 
 def inks(file):
     """[(hue, share)] of the picture's coloured inks, biggest first; [] for a grey picture."""
-    lab = oklab(np.asarray(Image.open(file).convert("RGB")).reshape(-1, 3))
+    im = Image.open(file).convert("RGBA")   # a sticker is transparent around the drawing
+    lab = oklab(np.asarray(Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")).reshape(-1, 3))
     chroma = np.hypot(lab[:, 1], lab[:, 2])
     m = chroma > .06
     if m.mean() < .002:

@@ -97,7 +97,7 @@ The thirteen colours are the `--paper-*` variables in `assets/css/look.css`; `da
 
 - `uv run scripts/plates.py` gives every new post the paper closest in hue to the main ink of its picture, and avoids a colour like its neighbours'. It never changes a post that already has one (`--all` chooses again for all, `--check` only looks).
 - Don't like a choice? Change the name in `data/plates.toml`. A post without a line still builds; it gets a colour by date order.
-- Matching matters because the drawing is multiplied onto the paper: blue ink on yellow paper turns green.
+- The drawing lies on the paper like a sticker, with a white rim and a small shadow. Its main ink should have the hue of the paper, so the two look made for each other.
 
 A new picture, colour first (nearly every drawing used to be blue and orange, so the same few papers kept coming back):
 
@@ -110,8 +110,9 @@ Look at the result, save it under a new file name (browsers keep the old one), f
 
 Pictures:
 
-- Ink drawings on pale paper need nothing: they are multiplied onto the colour.
-- Photos, dark or uneven paper, and pictures with their own flat colour are listed by file name in `data/heroes.toml`.
+- Ink drawings on pale paper: `uv run scripts/stickers.py` cuts out the new ones into `static/images/sticker/`. Commit those files. Without them the drawing is multiplied onto the colour, which looks flat.
+- After changing a picture under the same name, run `uv run scripts/stickers.py <name>` again.
+- Everything else is listed by file name in `data/heroes.toml`: photos, pictures with their own flat colour, screenshots and uneven paper that can't be cut out, and drawings of many small pieces that look better without the rim.
 - A post whose only picture is a chart, or that has none, gets its title in large type instead.
 
 ## Descriptions are linted

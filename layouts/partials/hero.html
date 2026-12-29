@@ -1,8 +1,9 @@
 {{- /* The illustration of a page, ready for an <img>.
        Input: dict "page" <page> "size" "thumb" (320/640) or "large" (up to 1600).
-       Returns false when the page has none, else dict src srcset w h alt path chart ground photo soft full sticker flat.
+       Returns false when the page has none, else dict src srcset w h alt path chart ground photo soft full sticker flat cutout.
        "full" (ground or photo, see data/heroes.toml) pictures are shown as they are. "sticker" ones lie on the
        colour with a shadow: the cut-out from scripts/stickers.py, or the whole picture when it is listed as flat.
+       A "cutout" is made by hand and has no margin of its own.
        The rest are ink on pale paper and are multiplied onto the colour. */ -}}
 {{- $p := .page -}}
 {{- $card := partial "card-image.html" (dict "page" $p "body" true) -}}
@@ -41,4 +42,4 @@
 {{- end -}}
 {{- $ground := index (hugo.Data.heroes.ground | default dict) $name | default false -}}
 {{- $photo := in hugo.Data.heroes.photo $name -}}
-{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "soft" (in hugo.Data.heroes.soft $name) "full" (or $photo (ne $ground false)) "sticker" $sticker "flat" (and $sticker (not $cuts)) "chart" (strings.Contains $card "/card/") "path" $card) -}}
+{{- return (dict "src" $src "srcset" $srcset "w" $w "h" $h "alt" ($p.Params.imageAlt | default "") "ground" $ground "photo" $photo "soft" (in hugo.Data.heroes.soft $name) "full" (or $photo (ne $ground false)) "sticker" $sticker "flat" (and $sticker (not $cuts)) "cutout" (and $sticker (fileExists (printf "scripts/cutouts/%s.avif" $name))) "chart" (strings.Contains $card "/card/") "path" $card) -}}

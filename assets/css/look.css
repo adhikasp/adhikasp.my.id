@@ -68,7 +68,7 @@ h1, h2, h3, h4 { letter-spacing: -.022em; font-weight: 700; }
 img.full.full { mix-blend-mode: normal; filter: var(--as-is); }
 @media (min-width: 22rem) { .nb { white-space: nowrap; } }
 img.sticker.sticker { mix-blend-mode: normal; filter: var(--dim-sticker) drop-shadow(0 3px 5px rgb(0 0 0 / .28)); }
-.art img.flat { padding: 1.5rem 1.5rem .5rem; }
+.art img.flat, .plate .art img.cutout { padding: 1.5rem 1.5rem .5rem; }
 .chip img.sticker.sticker { filter: var(--dim-sticker) drop-shadow(0 1px 1.5px rgb(0 0 0 / .3)); }
 img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear-gradient(#0000, #000 10%, #000 95%, #0000); mask-composite: intersect; }
 .art.photo { flex: 1 0 auto; position: relative; aspect-ratio: 16 / 9; }

@@ -1,5 +1,6 @@
 # The paper of each post, chosen from its picture by scripts/plates.py. Edit a line to overrule it.
 "/posts/ai-in-the-linux-kernel/" = "sky"
+"/posts/blast-radius/" = "mint"
 "/posts/fine-tuning-speech-to-text-on-my-voice/" = "pink"
 "/posts/rattle-vs-rust/" = "butter"
 "/posts/what-can-each-model-do/" = "lilac"

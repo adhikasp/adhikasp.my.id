@@ -112,6 +112,7 @@ Pictures:
 
 - Ink drawings on pale paper: `uv run scripts/stickers.py` cuts out the new ones into `static/images/sticker/`. Commit those files. Without them the drawing is multiplied onto the colour, which looks flat.
 - After changing a picture under the same name, run `uv run scripts/stickers.py <name>` again.
+- Look at the new sticker. If the cut is loose (a ground with shapes, parts cropped by the edge), save the drawing alone, transparent around it and without a rim, as `scripts/cutouts/<name>.avif` and run the line above: only the rim is added.
 - Everything else is listed by file name in `data/heroes.toml`: photos, pictures with their own flat colour, screenshots and uneven paper that can't be cut out, and drawings of many small pieces that look better without the rim.
 - A post whose only picture is a chart, or that has none, gets its title in large type instead.
 

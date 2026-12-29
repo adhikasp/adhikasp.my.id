@@ -1,13 +1,16 @@
 # How the picture of a post lies on its colour, by file name without extension.
 # Not listed: scripts/stickers.py cuts the drawing out of its pale paper with a white rim, like a sticker.
+# When its cut is not tight, a hand-made one in scripts/cutouts/ takes its place.
 # cut: a sticker without the rim, for a drawing of many small pieces that the rim would glue together.
+# true: a sticker in its exact colours, for a render or a screenshot; ink drawings are made a bit brighter.
 # flat: the whole picture is the sticker (a screenshot, or a ground that can't be cut away cleanly).
 # photo: photos and screenshots, shown as they are, edge to edge.
 # soft: the picture would show a hard edge on the colour, so its edges are faded out.
 # ground: the picture has its own flat ground; the page around it takes that colour (fg = text colour on it).
-photo = ["webp-explained-hero", "singapore-towers-hero", "home-server", "blast-radius-hero"]
-cut = ["jakarta-stores", "review-bias-gold"]
-flat = ["nano-banana-pro-render", "card", "what-can-each-model-do-hero-violet"]
+photo = ["webp-explained-hero", "singapore-towers-hero", "home-server"]
+cut = ["jakarta-stores"]
+true = ["blast-radius-hero", "nano-banana-pro-render"]
+flat = ["card"]
 soft = ["kodepos-level-5", "kodepos-1"]
 [ground.kodepos-level-5]
 bg = "#add3de"
@@ -18,5 +21,3 @@ bg = "#f6ddba"
 [ground.rsi-hero-blueprint]
 bg = "#03367f"
 fg = "#ffffff"
-[ground.blast-radius-hero]
-bg = "#f4b17e"

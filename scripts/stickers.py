@@ -8,8 +8,13 @@
   uv run scripts/stickers.py NAME ...    make these again (file name of the picture, without extension)
   uv run scripts/stickers.py --all       make all of them again
 
+A drawing that this can't cut tightly (a ground with shapes, parts cropped by the edge, big empty loops) gets a
+hand-made cut: save the drawing alone, transparent around it and without a rim, as scripts/cutouts/NAME.avif.
+It is used in place of the picture, and only the rim is added.
+
 Commit the results: the site shows a picture without a sticker as before, multiplied onto its paper.
-data/heroes.toml says which pictures get none (photo, flat, soft, ground) and which get no rim (cut)."""
+data/heroes.toml says which pictures get none (photo, flat, soft, ground) which get no rim (cut)
+and which keep their exact colours (true)."""
 import re, sys, tomllib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -20,14 +25,14 @@ from scipy import ndimage as nd
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "static/images"
 OUT = IMAGES / "sticker"
+CUTOUTS = ROOT / "scripts/cutouts"
 WIDTHS = (320, 640, 1400)
 RIM = 9          # px of white around the drawing, on a picture 1000 px wide
 PALE = .055      # how much darker than the paper a pixel may be and still count as paper
 
 
-def cut(im, rim):
-    """The picture as RGBA: paper that touches the edge is gone, pale areas inside the drawing stay white."""
-    k = im.width / 1000
+def cut(im):
+    """The drawing as colour and alpha: paper that touches the edge is gone, pale areas inside the drawing stay white."""
     a = np.asarray(im.convert("RGB"), float)
     border = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
     pale = border[border.min(1) > 215]
@@ -40,7 +45,11 @@ def cut(im, rim):
     ring = nd.binary_dilation(bg, iterations=2) & ~bg   # soft outline: take the paper out of these pixels
     alpha = np.where(bg, 0, np.where(ring, np.clip(dark * 1.35, 0, 1), 1.))
     s = np.maximum(alpha, 1e-3)[..., None]
-    colour = np.where(ring[..., None], np.clip((n - (1 - s)) / s, 0, 1), n)
+    return np.where(ring[..., None], np.clip((n - (1 - s)) / s, 0, 1), n), alpha
+
+
+def finish(colour, alpha, rim, k, bright):
+    """The sticker as RGBA: the drawing with a white rim, in brighter colours if bright. k = px per 1/1000 of the width."""
     if rim:
         solid = nd.binary_dilation(nd.binary_opening(alpha > .35) | (alpha > .6))
         white = np.clip(rim * k - nd.distance_transform_edt(~solid) + .5, 0, 1)
@@ -54,7 +63,8 @@ def cut(im, rim):
         out = alpha + white * (1 - alpha)
         colour = (colour * alpha[..., None] + (white * (1 - alpha))[..., None]) / np.maximum(out, 1e-3)[..., None]
         alpha = out
-    colour = np.clip((np.clip(colour * 1.14, 0, 1) - .5) * 1.05 + .5, 0, 1)   # as --to-ink in look.css
+    if bright:
+        colour = np.clip((np.clip(colour * 1.14, 0, 1) - .5) * 1.05 + .5, 0, 1)   # as --to-ink in look.css
     colour[alpha < .004] = 1
     return Image.fromarray((np.dstack([colour, alpha]) * 255).round().astype("uint8"))
 
@@ -72,10 +82,18 @@ def pictures():
                 yield file
 
 
-def make(file, rim):
-    im = Image.open(file).convert("RGB")
-    w = min(WIDTHS[-1], im.width)
-    sticker = cut(im.resize((w, round(im.height * w / im.width)), Image.LANCZOS), rim)
+def make(file, rim, bright):
+    by_hand = CUTOUTS / f"{file.stem}.avif"
+    im = Image.open(by_hand).convert("RGBa") if by_hand.exists() else Image.open(file).convert("RGB")
+    k = min(WIDTHS[-1], im.width) / 1000
+    pad = round((RIM + 3) * k) if by_hand.exists() else 0   # room for the rim
+    w = min(WIDTHS[-1], im.width + 2 * pad) - 2 * pad
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    if by_hand.exists():
+        a = np.pad(np.asarray(im.convert("RGBA"), float) / 255, ((pad, pad), (pad, pad), (0, 0)))
+        sticker = finish(a[..., :3], a[..., 3], rim, k, bright)
+    else:
+        sticker = finish(*cut(im), rim, k, bright)
     sizes = []
     for width in WIDTHS:
         to = OUT / f"{file.stem}-{width}.avif"
@@ -96,7 +114,7 @@ def main():
     for file in dict.fromkeys(pictures()):
         done = (OUT / f"{file.stem}-{WIDTHS[-1]}.avif").exists()
         if file.stem not in skip and (file.stem in names if names else "--all" in sys.argv or not done):
-            todo.append((file, 0 if file.stem in lists["cut"] else RIM))
+            todo.append((file, 0 if file.stem in lists["cut"] else RIM, file.stem not in lists["true"]))
     with ProcessPoolExecutor(4) as pool:
         for line in pool.map(make, *zip(*todo)) if todo else ():
             print(line)

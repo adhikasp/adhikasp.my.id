@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/plates.toml"
 MAIN_INK = .25   # share of the coloured ink a hue needs before the paper may follow it
 ALIKE = .045     # OKLab distance under which two papers read as the same one
-INK = {"sky": "#1985f4", "cornflower": "#2a78d6", "mist": "#008ae5", "aqua": "#00999b", "mint": "#00a063", "sage": "#789300", "butter": "#e2b916",
-       "sand": "#f6ae21", "apricot": "#df9100", "peach": "#d36000", "coral": "#e04f1e", "pink": "#d54995", "lilac": "#9d62e3"}   # main ink for a picture on that paper
+INK = {"sky": "#008fd2", "cornflower": "#2a78d6", "mist": "#6c78e9", "aqua": "#00999b", "mint": "#00a063", "sage": "#789300", "butter": "#e2b916",
+       "sand": "#f6ae21", "apricot": "#e48e17", "peach": "#d36000", "coral": "#e24a40", "pink": "#d54995", "lilac": "#9d62e3"}   # main ink for a picture on that paper
 M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 M2 = np.array([[.2104542553, .793617785, -.0040720468], [1.9779984951, -2.428592205, .4505937099], [.0259040371, .7827717662, -.808675766]])
 

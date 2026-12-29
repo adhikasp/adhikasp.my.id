@@ -12,21 +12,21 @@
   --accent: light-dark(#1d5fb8, #8fbdf5);
   --accent-hover: light-dark(#174b92, #b5d3f9);
   --accent-soft: light-dark(#e4eefb, #1c2a3e);
-  /* The papers: every hue the illustrations are inked in, thinned, with a second strength of the two house inks
-     (blue and orange). scripts/plates.py picks one per post. Dark mode turns the lamp down, not the hue. */
-  --paper-sky: light-dark(#bcd6f7, #8ea8c9);
-  --paper-cornflower: light-dark(#98bff5, #6e96cc);
-  --paper-mist: light-dark(#dde8f3, #acb7c2);
-  --paper-aqua: light-dark(#9fe0e0, #6fb3b3);
-  --paper-mint: light-dark(#b9e8cb, #89b99c);
-  --paper-sage: light-dark(#cfe0a8, #a1b279);
-  --paper-butter: light-dark(#fbe08c, #cbaf56);
-  --paper-sand: light-dark(#f0dfc6, #c0af95);
-  --paper-apricot: light-dark(#ffc884, #d19a52);
-  --paper-peach: light-dark(#ffcbb0, #d09c81);
-  --paper-coral: light-dark(#fcaf98, #d0836d);
-  --paper-pink: light-dark(#f8c6dc, #c998ae);
-  --paper-lilac: light-dark(#dccbf8, #ae9dca);
+  /* The papers: every hue the illustrations are inked in, as strong as it can be while the drawing and the small
+     text (contrast 4.5) still read on it. scripts/plates.py picks one per post. Dark mode turns the lamp down, not the hue. */
+  --paper-sky: light-dark(#8dd0ff, #75b1db);
+  --paper-cornflower: light-dark(#80b0fe, #6892d8);
+  --paper-mist: light-dark(#bec9ff, #a1abdd);
+  --paper-aqua: light-dark(#69e4e3, #54c4c2);
+  --paper-mint: light-dark(#88e9b3, #71c898);
+  --paper-sage: light-dark(#c5e376, #a8c360);
+  --paper-butter: light-dark(#ffdc5a, #ddbd48);
+  --paper-sand: light-dark(#fdce75, #dbb060);
+  --paper-apricot: light-dark(#ffb463, #e2943b);
+  --paper-peach: light-dark(#feac86, #da906f);
+  --paper-coral: light-dark(#fc8a7d, #d67165);
+  --paper-pink: light-dark(#fea5cc, #d98aad);
+  --paper-lilac: light-dark(#ceb0fc, #af94d8);
   --to-ink: brightness(1.14) contrast(1.05); /* pushes the pale paper of a picture to pure white, which multiply drops */
   --ink: light-dark(#1f2430, #11141b);
   --ink-2: light-dark(#3a4152, #1f2533);

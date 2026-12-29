@@ -13,3 +13,5 @@ bg = "#f6ddba"
 [ground.rsi-hero-blueprint]
 bg = "#03367f"
 fg = "#ffffff"
+[ground.blast-radius-hero]
+bg = "#f4b17e"

@@ -8,13 +8,13 @@ queue_order: 4
 toc: true
 tags: ["agents", "software-development", "rust", "agent-generated"]
 images:
-  - "/images/eight-agent-worktrees-hero.webp"
-imageAlt: "Eight small preview windows branch from one blue build artifact. An orange marker shows the same selected row in every window."
+  - "/images/eight-agent-worktrees-hero-red.webp"
+imageAlt: "Eight small preview windows branch from one red build artifact. A blue marker shows the same selected row in every window."
 ---
 
 I was collecting [examples](https://github.com/adhikasp/awesome-rust-rewrite#desktop-apps) of software rewritten in [Rust](https://rust-lang.org/) and ran into a question from my own setup. A fast native binary is nice to use. But what happens when eight agents need to change the app at the same time, each in a fresh [Git worktree](https://git-scm.com/docs/git-worktree)?
 
-![Eight preview windows branch from one build artifact, with each window retaining its own selected row.](/images/eight-agent-worktrees-hero.webp)
+![Eight preview windows branch from one build artifact, with each window retaining its own selected row.](/images/eight-agent-worktrees-hero-red.webp)
 
 On [Kelir](https://github.com/adhikasp/kelir), a warm test rebuild took about **6 seconds**. A fresh worktree took about **116 seconds** and left 1.2 GB of build output. Both are from the same project. The fresh run is closer to what an agent gets when I hand it a new checkout.
 

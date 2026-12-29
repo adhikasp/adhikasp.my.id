@@ -1,6 +1,6 @@
 ---
 title: "What does a benchmark score mean for a model? A task map"
-images: ["/images/what-can-each-model-do-hero.avif"]
+images: ["/images/what-can-each-model-do-hero-violet.avif"]
 date: 2026-12-20T12:50:00+08:00
 description: "Benchmarks give one number per model. I turned that number back into 219 real tasks to see what a score of 20, 40 or 60 can actually do, and what it costs."
 toc: false

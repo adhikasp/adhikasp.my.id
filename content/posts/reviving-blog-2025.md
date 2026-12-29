@@ -5,13 +5,13 @@ description: "Every blog of mine died with its host. This one came back on GitHu
 tags:
   - "software-development"
 images:
-  - "/images/reviving-blog-2025-hero.webp"
+  - "/images/reviving-blog-2025-hero-green.webp"
 imageAlt: "Illustration of a tipped-over home-server tower with its plug pulled, a green sprout growing beside it and a paper plane carrying a page lifting away."
 ---
 
 Feels like writting, so I dig into my GitHub repostory and refound this old blog of mine.
 
-![A small home-server tower lies tipped on its side with its power plug pulled out, a green sprout growing beside it, and a paper plane carrying a blog page lifts away from the top.](/images/reviving-blog-2025-hero.webp)
+![A small home-server tower lies tipped on its side with its power plug pulled out, a green sprout growing beside it, and a paper plane carrying a blog page lifts away from the top.](/images/reviving-blog-2025-hero-green.webp)
 
 I have few different iteration of my blog.
 

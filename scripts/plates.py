@@ -7,6 +7,7 @@
   uv run scripts/plates.py           add the posts that have no paper yet; the rest keep theirs
   uv run scripts/plates.py --all     choose again for every post
   uv run scripts/plates.py --check   change nothing; exit 1 if a post has no paper
+  uv run scripts/plates.py --next    before drawing a new picture: the papers used least, with the ink to ask for
 
 The papers are the --paper-* colours in assets/css/look.css. A picture fits a paper that has the hue of one of its
 main inks: multiplied onto it, the ink keeps its colour. Posts next to each other never get papers that look alike.
@@ -20,6 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/plates.toml"
 MAIN_INK = .25   # share of the coloured ink a hue needs before the paper may follow it
 ALIKE = .045     # OKLab distance under which two papers read as the same one
+INK = {"sky": "#1985f4", "cornflower": "#2a78d6", "mist": "#008ae5", "aqua": "#00999b", "mint": "#00a063", "sage": "#789300", "butter": "#e2b916",
+       "sand": "#f6ae21", "apricot": "#df9100", "peach": "#d36000", "coral": "#e04f1e", "pink": "#d54995", "lilac": "#9d62e3"}   # main ink for a picture on that paper
 M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 M2 = np.array([[.2104542553, .793617785, -.0040720468], [1.9779984951, -2.428592205, .4505937099], [.0259040371, .7827717662, -.808675766]])
 
@@ -115,6 +118,13 @@ def main():
         missing = [p for p, _, own in rows if not own and keep.get(p) not in papers]
         print("\n".join(missing) or "every post has a paper")
         sys.exit(bool(missing))
+    if "--next" in sys.argv:
+        newest = [of_hex(own) if own else papers[keep[p]] for p, _, own in rows[:3] if own or keep.get(p) in papers]
+        uses = list(keep.values())
+        for n in sorted(papers, key=uses.count):
+            if all(np.linalg.norm(papers[n] - c) >= ALIKE for c in newest):
+                print(f"{n:11} used {uses.count(n)}x   main ink {INK[n]}")
+        return
     got = choose(rows, papers, keep)
     lines = ["# The paper of each post, chosen from its picture by scripts/plates.py. Edit a line to overrule it."]
     here = {path for path, _, _ in rows}

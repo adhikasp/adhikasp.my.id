@@ -11,7 +11,7 @@ tags:
   - "agent-generated"
 toc: true
 images:
-  - "/images/hn-search-hero.webp"
+  - "/images/hn-search-hero-teal.webp"
 imageAlt: "Illustration of a magnifying glass over a tangled pile of blank result cards, with a clean evenly stacked pile of cards off to one side"
 ---
 
@@ -21,7 +21,7 @@ I already had the Hacker News dataset sitting around from [the AI shift post](/p
 
 So I pulled every comment that mentions a search engine or a search API and ran the judge on all of them.
 
-![An illustration of a huge magnifying glass lying on a heap of search result cards, the cards under it crossed by a tangle of thin lines, with one clean stack of cards to the side.](/images/hn-search-hero.webp)
+![An illustration of a huge magnifying glass lying on a heap of search result cards, the cards under it crossed by a tangle of thin lines, with one clean stack of cards to the side.](/images/hn-search-hero-teal.webp)
 
 ## How I filtered the data
 

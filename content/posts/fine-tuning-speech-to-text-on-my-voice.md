@@ -3,12 +3,12 @@ title: "I fine-tuned a speech-to-text model on my own voice notes"
 description: "A 1.7B speech model, 426 of my voice notes and a gaming PC. Word errors dropped from 9.9% to 4.4%, about the same as the cloud service I was using."
 date: 2026-12-23
 toc: true
-images: [/images/fine-tuning-speech-to-text-on-my-voice-hero.webp]
+images: [/images/fine-tuning-speech-to-text-on-my-voice-hero-pink.webp]
 imageAlt: "A small robot in headphones at a school desk, listening to a phone next to a PC tower"
 tags: [local-llm, llm, agent-generated]
 ---
 
-![A small robot in headphones at a school desk, listening to a phone next to a PC tower](/images/fine-tuning-speech-to-text-on-my-voice-hero.webp)
+![A small robot in headphones at a school desk, listening to a phone next to a PC tower](/images/fine-tuning-speech-to-text-on-my-voice-hero-pink.webp)
 
 I talk to my AI agent mostly through Telegram voice notes, about 1,100 of them a month. I speak English with my own accent, sometimes Indonesian, and I keep saying names that no speech model has heard of. One day I said "Okay, publish to production" and the local model wrote "Okay, please to protection".
 

@@ -3,14 +3,14 @@ title: "Is Anthropic's Rattle really 2x faster than Rust?"
 description: "A tweet claimed Rattle ran 2x as fast as Rust. Most of that gap is musl's allocator, and on hand-tuned programs Rattle leads by 7 to 18%."
 date: 2026-12-21T01:00:00+08:00
 toc: true
-images: [/images/rattle-vs-rust-hero.webp]
+images: [/images/rattle-vs-rust-hero-gold.webp]
 imageAlt: "An isometric toy maze with a stopwatch at one corner, three small cars at the start line and two tiny people checking them with magnifying glasses."
 tags: [rust, software-development, agent-generated]
 ---
 
 I saw [a tweet](https://x.com/bebuu_ai/status/2134286077263544618) saying that Anthropic's new language Rattle ran 2x as fast as Rust. I had no idea if that was real. So I asked my agent to find out: install Rattle, run the tweet's benchmark, then write more realistic programs in both languages and see who wins.
 
-![An isometric toy maze with a stopwatch at one corner, three small cars at the start line and two tiny people checking them with magnifying glasses.](/images/rattle-vs-rust-hero.webp)
+![An isometric toy maze with a stopwatch at one corner, three small cars at the start line and two tiny people checking them with magnifying glasses.](/images/rattle-vs-rust-hero-gold.webp)
 
 ## What Rattle is
 

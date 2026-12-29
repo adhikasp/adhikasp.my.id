@@ -84,7 +84,8 @@ for its `og:image:width`/`height` tags, so no JPEG copy is needed (Adhika,
 2026-11-18: "I want webp"). A 291 KB JPEG hero is the thing to avoid.
 
 Brief the picture the way the post argues: the model draws what the prompt
-describes, not what the caption claims. Name which face is lit and which is in
+describes, not what the caption claims. Pick its colour first (see "The
+look"). Name which face is lit and which is in
 shade, and say the two are separate planes at right angles — otherwise it
 paints a bright stripe on the windowed facade, which reads as sun in the
 windows.
@@ -97,6 +98,15 @@ The thirteen colours are the `--paper-*` variables in `assets/css/look.css`; `da
 - `uv run scripts/plates.py` gives every new post the paper closest in hue to the main ink of its picture, and avoids a colour like its neighbours'. It never changes a post that already has one (`--all` chooses again for all, `--check` only looks).
 - Don't like a choice? Change the name in `data/plates.toml`. A post without a line still builds; it gets a colour by date order.
 - Matching matters because the drawing is multiplied onto the paper: blue ink on yellow paper turns green.
+
+A new picture, colour first (nearly every drawing used to be blue and orange, so the same few papers kept coming back):
+
+1. `uv run scripts/plates.py --next` lists the papers used least that don't look like the newest three posts, each with its ink.
+2. Brief the drawing with that ink as the main colour (at least half of the coloured area) and one contrasting ink for the accent. Lines stay `#1f2430`, the ground stays `#fcfcfb`.
+3. Colours that mean something (a brand, a colour the text or a chart names) win over variety.
+
+An old drawing changes colour without an image model: `uv run scripts/recolor.py in.webp` lists its inks, `… in.webp out-violet.webp blue=300` moves one.
+Look at the result, save it under a new file name (browsers keep the old one), fix the alt text if it names a colour, and never recolour a photo.
 
 Pictures:
 

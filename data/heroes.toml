@@ -7,7 +7,7 @@
 # photo: photos and screenshots, shown as they are, edge to edge.
 # soft: the picture would show a hard edge on the colour, so its edges are faded out.
 # ground: the picture has its own flat ground; the page around it takes that colour (fg = text colour on it).
-photo = ["webp-explained-hero", "singapore-towers-hero", "home-server"]
+photo = ["webp-explained-hero", "singapore-towers-hero", "home-server", "ten-million-stadium-hero"]
 cut = ["jakarta-stores"]
 true = ["blast-radius-hero", "nano-banana-pro-render"]
 flat = ["card"]

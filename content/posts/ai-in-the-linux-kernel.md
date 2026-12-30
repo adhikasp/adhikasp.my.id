@@ -24,17 +24,17 @@ Is that normal? I had no idea, so I asked for a chart of every release since the
 
 ## Is 3,000 commits normal?
 
-It wasn't until this year. For years, a kernel version got around 1,700 to 2,300 commits of bugfix updates in its first eight weeks. Version 7.3 got 6,766.
+It wasn't until 2026. For years, a kernel version got around 1,700 to 2,300 commits of bugfix updates in its first eight weeks. Version 7.3 got 6,766.
 
 The main releases are growing too. The history in git starts in 2005, and this is everything since then:
 
 ![Bar chart of commits in each Linux release from 2.6.12 in 2005, with 5,047, to 7.4 in December 2026, with 23,816. The old record was 6.7 with 17,284.](/images/ai-linux-kernel-commits.svg)
 
-Linux 7.4 came out on 20 December. It has 66% more commits than 6.19, which came out in February.
+Linux 7.4 came out on 20 December 2026. It has 66% more commits than 6.19, which came out that February.
 
 ## How much of it is AI?
 
-This is the difficult part, because nobody has to tell you. The kernel asked people to add an `Assisted-by` tag to patches made with AI help, but many didn't, and the rule was dropped in October. At this year's [Maintainers Summit](https://lwn.net/Articles/1099594/), Dave Airlie said that probably 90% of contributors are using LLMs now, and that many of them fear a witch hunt if they say so.
+This is the difficult part, because nobody has to tell you. The kernel asked people to add an `Assisted-by` tag to patches made with AI help, but many didn't, and the rule was dropped in October 2026. At the [2026 Maintainers Summit](https://lwn.net/Articles/1099594/), Dave Airlie said that probably 90% of contributors are using LLMs now, and that many of them fear a witch hunt if they say so.
 
 So we counted two things. The first is commits that credit an AI tool somewhere in the message. The second is commits with no credit, where the message reads like the ones AI writes. That one is an estimate from a small text model we trained.
 
@@ -74,13 +74,13 @@ But we only see the patches that got merged. Greg Kroah-Hartman, who runs the st
 
 ## The takeaway
 
-Finding and fixing a bug got a lot cheaper this year. Deciding whether the fix is correct still takes a person who knows that part of the code, and there are only slightly more of them than in February.
+Finding and fixing a bug got a lot cheaper in 2026. Deciding whether the fix is correct still takes a person who knows that part of the code, and there are only slightly more of them than in February 2026.
 
 I think the same thing happens in any codebase where people use agents. The number of fixes can triple in a year, but the number of people who can review them grows much slower, so that is where I would spend the effort.
 
 There is some hope that this is temporary. At the summit, Kroah-Hartman said to expect 18 more months of this, and then most of the bugs will be fixed.
 
-And update your machine. In [a talk this year](https://lwn.net/Articles/1096908/), he said the time from finding a bug to someone exploiting it went from 63 days in 2018 to 7 days in 2026. When I wrote this, I still hadn't rebooted mine.
+And update your machine. In [a 2026 talk](https://lwn.net/Articles/1096908/), he said the time from finding a bug to someone exploiting it went from 63 days in 2018 to 7 days in 2026. When I wrote this, I still hadn't rebooted mine.
 
 ## How we counted
 

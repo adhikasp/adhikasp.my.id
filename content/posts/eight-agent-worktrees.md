@@ -4,7 +4,7 @@ date: 2026-12-19T09:00:00+08:00
 description: "Eight Slint previews kept their state at 74 ms per edit. The experiment changed how I think about build caches, hot reload, and parallel agents."
 draft: true
 queue: ready
-queue_order: 4
+queue_order: 6
 toc: true
 tags: ["agents", "software-development", "rust", "agent-generated"]
 images:

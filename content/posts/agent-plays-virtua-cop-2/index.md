@@ -12,7 +12,7 @@ tags:
 toc: true
 draft: true
 queue: ready
-queue_order: 6
+queue_order: 2
 ---
 
 I asked my agent, by voice, to build something that plays Virtua Cop 2 with the "decision API". I had two rules. It could only use free models, and it should play in real time, without freezing the game while the model thinks.

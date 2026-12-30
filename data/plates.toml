@@ -1,4 +1,5 @@
 # The paper of each post, chosen from its picture by scripts/plates.py. Edit a line to overrule it.
+"/posts/agent-plays-virtua-cop-2/" = "cornflower"
 "/posts/agent-finished-jagged-alliance-2/" = "sand"
 "/posts/ai-in-the-linux-kernel/" = "sky"
 "/posts/blast-radius/" = "mint"

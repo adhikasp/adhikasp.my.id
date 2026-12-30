@@ -1,6 +1,6 @@
 ---
 title: "My agent finished Jagged Alliance 2 in 60 hours"
-date: 2026-12-30T00:00:00+08:00
+date: 2026-12-30T09:48:02+08:00
 description: "I asked Claude Code to take one town in a 1999 strategy game. On the third day it was in the palace, out of bandages, looking for a hidden door."
 images:
   - "/images/ja2-hero.webp"
@@ -10,7 +10,7 @@ tags:
   - "games"
   - "agent-generated"
 toc: true
-draft: true
+draft: false
 ---
 
 On Sunday morning I told my agent, by voice, to play "Jaket Alliance 2" until it took over "the first city, Dresden". My voice typing doesn't know the game. The agent worked out that I meant Jagged Alliance 2 and the town of Drassen, and started hiring mercenaries.

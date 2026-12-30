@@ -12,11 +12,13 @@
 	var root = document.documentElement;
 	/* The browser's own bar continues the colour at the top of the page. */
 	var bar = document.querySelector('meta[name="theme-color"]');
+	var head = document.querySelector(".is-page[style] .post-head");
 	function paint() {
-		var c = getComputedStyle(document.querySelector(".site-header")).backgroundColor;
+		var c = head ? getComputedStyle(head, "::before").backgroundColor : getComputedStyle(document.querySelector(".site-header")).backgroundColor;
 		bar.content = /^(transparent|rgba\(0, 0, 0, 0\))$/.test(c) ? getComputedStyle(document.body).backgroundColor : c;
 	}
-	paint();
+	/* Both this and the contents list ask for the layout of the whole page, so they wait until the page has opened. */
+	calm.then(paint);
 	matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
 	var btn = document.getElementById("theme-toggle");
 	if (!btn) return;
@@ -44,7 +46,7 @@
 		links.forEach(function (a, i) { if (i === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
 	}
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
-	mark();
+	calm.then(mark);
 })();
 </script>
 {{ end }}

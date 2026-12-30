@@ -3,7 +3,7 @@
 {{- $hero := partial "hero.html" (dict "page" $p "size" (cond (eq $size "narrow") "thumb" "large")) -}}
 {{- /* A chart is made to be read, not to be a picture: its plate is set in large type instead. */ -}}
 {{- if $hero }}{{ if $hero.chart }}{{ $hero = false }}{{ end }}{{ end -}}
-<li class="plate h-entry {{ $size }}{{ if not $hero }} no-img{{ end }}" style="{{ partial "plate-style.html" $p | safeCSS }};view-transition-name:plate-{{ $p.File.ContentBaseName | urlize | replaceRE `[^a-z0-9-]` "" | safeCSS }}">
+<li class="plate h-entry {{ $size }}{{ if not $hero }} no-img{{ end }}" style="{{ partial "plate-style.html" $p | safeCSS }}">
 	{{- with $hero }}
 	<div class="art{{ if .photo }} photo{{ end }}">{{ partial "hero-img.html" (dict "hero" . "eager" $eager "sizes" (printf "(max-width: 48rem) 100vw, %s" (index (dict "lead" "43rem" "wide" "43rem" "narrow" "31rem") $size))) }}</div>
 	{{- end }}

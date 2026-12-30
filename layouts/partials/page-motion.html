@@ -1,0 +1,71 @@
+{{- /* Opening a post from the wall, and going back. The names are given only to the plate that is opened, at the moment
+       it is opened: paper, picture and words then move as separate parts (css/look.css, "Opening a post").
+       A browser without these events, or a plate that is off screen, gets a plain fade. */ -}}
+<script>
+/* Work that can wait until the page stands still: calm.then(...) */
+var calm=Promise.resolve();
+(function(){
+	var de=document.documentElement,named=[],wall=/^\/(page\/\d+\/)?$/;
+	function name(el,n){if(el){el.style.viewTransitionName=n;named.push(el)}}
+	function clear(){named.forEach(function(el){el.style.viewTransitionName=""});named=[];de.classList.remove("opening","sheet-named")}
+	function seen(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+	function path(u){try{return new URL(u).pathname}catch(e){return""}}
+	/* Name the parts on this page; other = the page on the far side. Returns the picture. */
+	function mark(other){
+		clear();
+		var bar=document.querySelector(".site-header"),pic;
+		if(wall.test(location.pathname)){
+			var a=[].find.call(document.querySelectorAll(".plate h2 a"),function(a){return a.pathname===other}),p=a&&a.closest(".plate");
+			if(!seen(p))return;
+			de.classList.add("opening");
+			pic=p.querySelector(".art img");
+			name(p,"sheet");name(pic&&pic.closest(".photo")||pic,"art");name(p.querySelector(".words"),"card-words");
+		}else{
+			var h=document.querySelector(".is-page[style] .post-head");
+			if(!wall.test(other)||!seen(h))return;
+			pic=h.querySelector(".hero img");
+			de.classList.add("opening","sheet-named");name(pic,"art");name(h.querySelector(".post-title"),"post-words");
+		}
+		if(seen(bar))name(bar,"bar");
+		return pic;
+	}
+	addEventListener("pageswap",function(e){
+		if(!e.viewTransition||!e.activation)return;
+		var pic=mark(path(e.activation.entry.url));
+		try{pic&&pic.currentSrc?sessionStorage.setItem("pic",pic.currentSrc):sessionStorage.removeItem("pic")}catch(x){}
+	});
+	addEventListener("pagereveal",function(e){
+		clear();
+		if(e.viewTransition)calm=e.viewTransition.finished.catch(function(){});
+		var act=window.navigation&&navigation.activation,vt=e.viewTransition;
+		if(!vt||!act||!act.from)return;
+		var pic=mark(path(act.from.url)),src;
+		try{src=sessionStorage.getItem("pic")}catch(x){}
+		vt.ready.then(function(){
+			/* The picture of the plate stays on top while it moves. If the large one is still loading by then, the small one
+			   stands in for it; not at once, that would hold up the first frame. */
+			if(pic&&src&&pic.closest(".hero"))setTimeout(function(){
+				if(pic.complete)return;
+				pic.style.background='url("'+src+'") 0 0/100% 100% no-repeat';
+				var done=function(){pic.style.background=""};
+				pic.decode().then(done,done);
+			},60);
+			/* The browser animates width and height, which needs layout on every frame while the new page is still busy
+			   loading. The same path as a scale runs on the compositor. */
+			document.getAnimations().forEach(function(an){
+				var ps=an.effect&&an.effect.pseudoElement;
+				if(ps!=="::view-transition-group(sheet)"&&ps!=="::view-transition-group(art)")return;
+				var old=an.effect.getKeyframes(),k=old[0],ease="cubic-bezier(.2,0,0,1)";
+				if(!k||!k.width||!k.height)return;
+				/* Without the width and height keyframes the style gives the final size. */
+				an.effect.setKeyframes([{transform:k.transform,offset:0}]);
+				var s=getComputedStyle(de,ps),x=parseFloat(k.width)/parseFloat(s.width),y=parseFloat(k.height)/parseFloat(s.height);
+				/* A picture cropped differently on the two pages would be squeezed: leave that one to the browser. */
+				if(!(x>0&&y>0)||(ps.indexOf("(art)")>0&&Math.abs(x/y-1)>.02)){an.effect.setKeyframes(old);return}
+				an.effect.setKeyframes([{transform:k.transform+" scale("+x+","+y+")",easing:ease,offset:0}]);
+			});
+		}).catch(function(){});
+		vt.finished.then(clear);
+	});
+})();
+</script>

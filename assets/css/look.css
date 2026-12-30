@@ -34,6 +34,7 @@
   --dim-sticker: brightness(1);
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --page: 74rem;
+  --bar: calc(1.8rem + 44px); /* height of the site header */
   --radius: 4px;
 }
 /* A picture with its own ground dims by as much as its plate does (plate-style.html). */
@@ -62,13 +63,12 @@ h1, h2, h3, h4 { letter-spacing: -.022em; font-weight: 700; }
 .plate { position: relative; display: flex; flex-direction: column; background: var(--plate); color: var(--ink); overflow: hidden; }
 .plate .art { flex: 1; display: grid; place-items: center; overflow: hidden; }
 .art img { width: 100%; mix-blend-mode: multiply; filter: var(--to-ink); transition: scale .18s ease-out; }
-.plate:not(.lead) .art:not(.photo) img { max-height: 24rem; object-fit: contain; }
-/* The fade follows the image box, so the box must be exactly the picture. */
-.plate:not(.lead) .art:not(.photo) img.soft { width: min(100%, 24rem * var(--ratio)); }
+/* The image box is exactly the picture: the soft fade follows it, and so does the move to the post. */
+.plate:not(.lead) .art:not(.photo) img { width: min(100%, var(--tall, 24rem) * var(--ratio)); }
 img.full.full { mix-blend-mode: normal; filter: var(--as-is); }
 @media (min-width: 22rem) { .nb { white-space: nowrap; } }
 img.sticker.sticker { mix-blend-mode: normal; filter: var(--dim-sticker) drop-shadow(0 3px 5px rgb(0 0 0 / .28)); }
-.art img.flat, .plate .art img.cutout { padding: 1.5rem 1.5rem .5rem; }
+.art:has(> .flat, > .cutout) { --tall: 22rem; padding: 1.5rem 1.5rem .5rem; }
 .chip img.sticker.sticker { filter: var(--dim-sticker) drop-shadow(0 1px 1.5px rgb(0 0 0 / .3)); }
 img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear-gradient(#0000, #000 10%, #000 95%, #0000); mask-composite: intersect; }
 .art.photo { flex: 1 0 auto; position: relative; aspect-ratio: 16 / 9; }
@@ -115,8 +115,12 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
 .is-page:not([style]) .prose { width: auto; }
 .is-page:not([style]) .post-head { max-width: var(--measure); margin: clamp(2rem, 6vw, 4rem) auto 2rem; }
 .is-page:not([style]) h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.035em; }
-.is-page[style] .site-header { max-width: none; background: var(--plate); color: var(--ink); padding-inline: max(var(--gutter), (100vw - var(--page)) / 2); }
-.is-page[style] .post-head { background: var(--plate); color: var(--ink); padding: clamp(1.25rem, 4vw, 3rem) max(var(--gutter), (100vw - var(--page)) / 2) clamp(1.75rem, 4vw, 3.25rem); margin-top: -1px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.is-page[style] .site-header { max-width: none; color: var(--ink); padding-inline: max(var(--gutter), (100vw - var(--page)) / 2); }
+/* The paper is one sheet behind both the site header and the post head. */
+.is-page[style] .site-header { height: var(--bar); }
+.is-page[style] .post-head { position: relative; }
+.is-page[style] .post-head::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--bar)) 0 0; background: var(--plate); }
+.is-page[style] .post-head { color: var(--ink); padding: clamp(1.25rem, 4vw, 3rem) max(var(--gutter), (100vw - var(--page)) / 2) clamp(1.75rem, 4vw, 3.25rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .is-page[style] .post-title { max-width: 46rem; }
 .is-page[style] .post:not(.has-hero) .post-head { padding-inline: max(var(--gutter), (100vw - var(--measure)) / 2); }
 .post-head h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.07; letter-spacing: -.035em; }
@@ -181,4 +185,23 @@ img.soft { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear
 .social { display: flex; margin-inline: -.8rem; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .social a:hover { color: var(--accent); }
-::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; object-position: top left; }
+
+/* ---------- Opening a post (partials/page-motion.html gives the names) ----------
+   The plate's paper grows into the top of the post and its picture travels along. Words never cross each other:
+   the old ones are gone before the new ones come. All of it in 0.2 s. */
+.sheet-named .post-head::before { view-transition-name: sheet; }
+::view-transition { pointer-events: none; background: var(--bg); }
+::view-transition-group(sheet), ::view-transition-group(art) { transform-origin: 0 0; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+::view-transition-group(sheet) { z-index: 1; }
+::view-transition-group(art) { z-index: 2; }
+::view-transition-group(card-words), ::view-transition-group(post-words), ::view-transition-group(bar) { z-index: 3; }
+::view-transition-old(sheet), ::view-transition-new(sheet), ::view-transition-old(art), ::view-transition-new(art) { height: 100%; }
+/* The new picture covers the old one first, then the old one goes. The browser's own fade adds the two together
+   (plus-lighter, set by an animation, so only !important stops it), which is too bright while both are solid. */
+::view-transition-old(art), ::view-transition-new(art) { object-fit: cover; mix-blend-mode: normal !important; animation-duration: .1s; }
+::view-transition-old(art) { animation-delay: .1s; }
+::view-transition-old(card-words), ::view-transition-old(post-words) { animation-duration: .06s; }
+::view-transition-new(card-words), ::view-transition-new(post-words), ::view-transition-new(bar):only-child { animation-duration: .13s; animation-delay: .07s; }
+::view-transition-old(bar):only-child { animation-duration: .06s; }
+.opening::view-transition-old(root) { animation-duration: .09s; }
+.opening::view-transition-new(root) { animation-duration: .14s; animation-delay: .06s; }

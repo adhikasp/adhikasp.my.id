@@ -116,6 +116,12 @@ Pictures:
 - Everything else is listed by file name in `data/heroes.toml`: photos, pictures with their own flat colour, screenshots and uneven paper that can't be cut out, and drawings of many small pieces that look better without the rim.
 - A post whose only picture is a chart, or that has none, gets its title in large type instead.
 
+Opening a post, and going back (0.2 s in all): the plate's paper grows into the top of the post and its picture travels along.
+
+- `layouts/partials/page-motion.html` names only the parts of the opened plate, at the moment it is opened, and turns the browser's width and height animation into a scale. Timings are in `assets/css/look.css`, "Opening a post".
+- A script that measures the page (`getComputedStyle`, `getBoundingClientRect`) must wait with `calm.then(...)`, or it holds up the motion.
+- Look at it frame by frame after a change: pause `document.getAnimations()` and set `currentTime`. Colours that turn too bright mean that old and new are being added together.
+
 ## Descriptions are linted
 
 Every page in `posts`, `link-blog` and `notebook` must have a `description:`

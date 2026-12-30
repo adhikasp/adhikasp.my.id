@@ -1,3 +1,4 @@
 {{- if and .IsPage .File (in .Site.Params.mainSections .Type) }}
-	<style>.post-head{view-transition-name:plate-{{ .File.ContentBaseName | urlize | replaceRE `[^a-z0-9-]` "" | safeCSS }}}</style>
+	{{- /* First paint waits for the title and its picture's box, so there is something to open the plate into. */}}
+	<link rel="expect" href="#post-head" blocking="render" />
 {{- end }}

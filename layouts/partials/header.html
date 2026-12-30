@@ -12,6 +12,7 @@
 	{{- $css := slice (resources.Get "css/faces.css") (resources.Get "css/base.css") (resources.Get "css/look.css") | resources.Concat "mine.src.css" | minify }}
 	{{- $css = resources.FromString "mine.css" $css.Content }}
 	<link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ substr (md5 $css.Content) 0 8 }}" />
+	{{- partial "page-motion.html" . }}
 	{{- partial "head-extra.html" . }}
 	<link rel="webmention" href="https://webmention.io/adhikasp.my.id/webmention" />
 	<link rel="pingback" href="https://webmention.io/adhikasp.my.id/xmlrpc" />

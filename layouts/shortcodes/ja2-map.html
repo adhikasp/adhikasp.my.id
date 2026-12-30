@@ -1,0 +1,6 @@
+{{- /* The Jagged Alliance 2 campaign played back on the game's own map. Needs data.json and ja2.js as page-bundle resources; the page loads the script once. */ -}}
+{{- $d := .Page.Resources.GetMatch "data.json" -}}{{- $j := .Page.Resources.GetMatch "ja2.js" -}}
+{{- if and $d $j -}}
+<div class="ja-map" data-src="{{ $d.RelPermalink }}" role="group" aria-label="Map of the campaign, day by day"><noscript>This chart needs JavaScript.</noscript></div>
+{{- if not (.Page.Store.Get "ja2js") }}{{ .Page.Store.Set "ja2js" true }}<script src="{{ $j.RelPermalink }}" defer></script>{{ end }}
+{{- else -}}{{ errorf "ja2-map shortcode: data.json or ja2.js missing in page bundle %s" .Page.File.Path }}{{- end -}}

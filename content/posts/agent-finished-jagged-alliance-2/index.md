@@ -17,7 +17,7 @@ On Sunday morning I told my agent, by voice, to play "Jaket Alliance 2" until it
 
 ![A robot playing a war game on a tabletop island](/images/ja2-hero.webp)
 
-If you never played it: Jagged Alliance 2 is a strategy game from 1999. A queen called Deidranna rules a small country, Arulco. You hire soldiers by the week, take her towns one at a time, live off the silver mines, and at the end you go to her palace and kill her.
+If you never played it: [Jagged Alliance 2](https://store.steampowered.com/app/1620/) is a strategy game from 1999. A queen called Deidranna rules a small country, Arulco. You hire soldiers by the week, take her towns one at a time, live off the silver mines, and at the end you go to her palace and kill her.
 
 The agent was Claude Code running Claude Opus 5.6. It had Drassen in 36 minutes, so I asked for the next town. That evening I asked it to just finish the game. It took 60 hours in total, spread over three days.
 
@@ -33,7 +33,9 @@ It looked easy at that point.
 
 ## How it plays without a screen
 
-The game ran on another PC at home with no window and no sound. It's [my fork](https://github.com/adhikasp/ja2-pecel-bakwan) of JA2-Stracciatella, the open source version of the engine, with a driver that lets a program play it. The screens, rules and save files are the normal ones.
+It played [JA2 Pecel Bakwan](https://github.com/adhikasp/ja2-pecel-bakwan), my fork of [JA2-Stracciatella](https://github.com/ja2-stracciatella/ja2-stracciatella), the open source version of the engine. Stracciatella keeps the 1999 game intact. My fork changes it: screens redrawn for modern monitors, deeper weapons and armour, and the plan is to have an LLM play the queen. AI agents write most of the code. The name is an Indonesian street food, vegetables in peanut sauce with a fritter on top.
+
+The game ran on another PC at home with no window and no sound. The fork has [a driver](https://github.com/adhikasp/ja2-pecel-bakwan/blob/master/docs/automation.md) that lets a program play it, with the same screens, rules and save files a person gets.
 
 Claude Code has a shell, so it played by sending the game small Lua scripts. A script can click a button, or call a helper like "aim at that enemy" or "walk there and stop if somebody gets hurt". Then it asks what the squad can see, and gets text back. This is from one of the last fights:
 
@@ -51,7 +53,7 @@ Time in the game only moves when the driver tells it to. The agent could think f
 
 It didn't start out this good at reading the game. For the first day it kept taking screenshots, one in three actions, and on the second day I asked why it couldn't just know what was on the screen. So it built a text version of every screen, and pictures dropped to under 3% of what it did.
 
-Many of the other helpers came the same way, after something went wrong. It changed the game's code, tested it, opened a pull request and went back to the war. There were 55 of those by the end.
+Many of the other helpers came the same way, after something went wrong. It changed the game's code, tested it, opened a pull request and went back to the war. There were [55 of those](https://github.com/adhikasp/ja2-pecel-bakwan/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-12-27..2026-12-29) by the end.
 
 The other problem was memory. It made 15,465 tool calls, far more than fits in one conversation, so Claude Code summarised the session and carried on 537 times. What kept the campaign together was a notes file, a log of every reload with the reason, and almost 600 saves.
 
@@ -172,8 +174,19 @@ After 97 days of looking for her, she had come to them. Six people fired. Five h
 - It wasn't a fair fight. After a reload the agent still knew where the enemies and mines were. It also read the game's source code, and a few times it saw enemy counts that a player wouldn't.
 - It would have cost about $980 at API list prices. Two thirds of that was the agent re-reading and saving its own context.
 - The route on the map and about half of the reload times are estimates between known saves. The reload reasons were sorted by hand from the agent's log.
-- You need your own copy of the original game to run the fork.
+- The fork doesn't include the original game's files, so you need your own copy. [Jagged Alliance 2 Gold](https://store.steampowered.com/app/1620/) is on Steam.
 
-If you want another one of these, [my agent played Pokémon Red](/posts/agent-played-pokemon-red/) two weeks earlier.
+## If you want more
+
+From this game:
+
+- [JA2 Pecel Bakwan](https://github.com/adhikasp/ja2-pecel-bakwan), the fork, and [its roadmap](https://adhikasp.github.io/ja2-pecel-bakwan/roadmap/)
+- [pecel-bakwan-gfx](https://github.com/adhikasp/pecel-bakwan-gfx), the new interface art, modelled in code and rendered in Blender
+
+From this blog:
+
+- [My agent played Pokémon Red for 65 hours](/posts/agent-played-pokemon-red/) and got all eight badges
+- [Does compacting an agent's context hurt it?](/posts/does-context-compaction-hurt-the-agent/), since this one was compacted 537 times
+- [Blast Radius](/posts/blast-radius/), a small browser game I made about servers that explode
 
 I prompted this post by voice. An AI agent went through the saves and wrote the text. The cover is generated, and the screenshots are from the real game.

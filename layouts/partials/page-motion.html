@@ -1,6 +1,11 @@
 {{- /* Opening a post from the wall, and going back. The names are given only to the plate that is opened, at the moment
        it is opened: paper, picture and words then move as separate parts (css/look.css, "Opening a post").
-       A browser without these events, or a plate that is off screen, gets a plain fade. */ -}}
+       A browser without these events, or a plate that is off screen, gets a plain fade.
+       The far page is fetched a moment ahead, so the move starts at the tap and not one network trip later: a phone gets
+       the text of the plate it stops on, a mouse resting on a plate gets the whole page made ready. Not on touch: every
+       scroll that starts on a plate would load that post's pictures. */ -}}
+{{- $far := cond .IsHome ".plate h2 a" "a.brand" }}
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"{{ $far | safeJS }}"},"eagerness":"moderate"}]}</script>
 <script>
 /* Work that can wait until the page stands still: calm.then(...) */
 var calm=Promise.resolve();
@@ -34,7 +39,15 @@ var calm=Promise.resolve();
 		var pic=mark(path(e.activation.entry.url));
 		try{pic&&pic.currentSrc?sessionStorage.setItem("pic",pic.currentSrc):sessionStorage.removeItem("pic")}catch(x){}
 	});
+	if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+		var rule=document.createElement("script");
+		rule.type="speculationrules";
+		rule.textContent='{"prerender":[{"where":{"selector_matches":"{{ $far | safeJS }}"},"eagerness":"moderate"}]}';
+		document.head.append(rule);
+	}
 	addEventListener("pagereveal",function(e){
+		/* A page made ready earlier, or kept for the back button, may have missed a change of theme. */
+		try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")de.setAttribute("data-theme",t)}catch(x){}
 		clear();
 		if(e.viewTransition)calm=e.viewTransition.finished.catch(function(){});
 		var act=window.navigation&&navigation.activation,vt=e.viewTransition;

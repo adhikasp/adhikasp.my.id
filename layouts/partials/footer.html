@@ -19,6 +19,7 @@
 	}
 	/* Both this and the contents list ask for the layout of the whole page, so they wait until the page has opened. */
 	calm.then(paint);
+	addEventListener("pagereveal", function () { calm.then(paint); });
 	matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
 	var btn = document.getElementById("theme-toggle");
 	if (!btn) return;

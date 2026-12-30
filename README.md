@@ -120,6 +120,9 @@ Opening a post, and going back (0.2 s in all): the plate's paper grows into the 
 
 - `layouts/partials/page-motion.html` names only the parts of the opened plate, at the moment it is opened, and turns the browser's width and height animation into a scale. Timings are in `assets/css/look.css`, "Opening a post".
 - A script that measures the page (`getComputedStyle`, `getBoundingClientRect`) must wait with `calm.then(...)`, or it holds up the motion.
+- The far page is fetched a moment ahead (speculation rules in `page-motion.html`). Touch: only the HTML of the plate the scroll stops on, 6 to 18 KB. Mouse: the whole page is made ready while the pointer rests on a plate. Not on touch, where every scroll that starts on a plate would load that post's pictures.
+- So a page's scripts can run before anyone sees it. Anything that counts a visit or plays a sound must wait for `pagereveal` or `document.prerendering` to be false.
+- Chrome does not make pages ready while DevTools is attached: measure without it.
 - Look at it frame by frame after a change: pause `document.getAnimations()` and set `currentTime`. Colours that turn too bright mean that old and new are being added together.
 
 ## Descriptions are linted

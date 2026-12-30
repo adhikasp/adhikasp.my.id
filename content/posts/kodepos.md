@@ -2,8 +2,8 @@
 title: "Kodepos, an interactive map of Indonesian postal codes"
 date: 2026-12-13
 description: "Explore Indonesian postal codes one digit at a time. Pick a region to see how many villages share the same prefix."
-images: ["/images/kodepos-level-5.webp"]
-imageAlt: "Indonesian villages grouped by five-digit postal code across the archipelago."
+images: ["/images/kodepos-hero-map.webp"]
+imageAlt: "Map of Indonesia with a colour for each first digit of the postal code, split into areas that share the first three digits."
 tags: ["data", "maps", "agent-generated"]
 ---
 

@@ -8,12 +8,10 @@
 # soft: the picture would show a hard edge on the colour, so its edges are faded out.
 # ground: the picture has its own flat ground; the page around it takes that colour (fg = text colour on it).
 photo = ["webp-explained-hero", "singapore-towers-hero", "home-server", "ten-million-stadium-hero"]
-cut = ["jakarta-stores"]
-true = ["blast-radius-hero", "nano-banana-pro-render"]
+cut = ["jakarta-stores", "kodepos-hero-map"]
+true = ["blast-radius-hero", "nano-banana-pro-render", "kodepos-hero-map"]
 flat = ["card"]
-soft = ["kodepos-level-5", "kodepos-1"]
-[ground.kodepos-level-5]
-bg = "#add3de"
+soft = ["kodepos-1"]
 [ground.kodepos-1]
 bg = "#abd3dd"
 [ground.bayang-hero-fold]

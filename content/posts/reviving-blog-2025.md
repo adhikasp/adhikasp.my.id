@@ -19,7 +19,7 @@ The first one is a WordPress blog that was part of high school IT subject.
 
 Then I think I create an static nginx based website, hosted on VPS.
 
-And this one, a Hugo site originally hosted on my [homelab](https://adhikasp.my.id/posts/self-hosting-my-website-with-cloudflare-tunnel/). But my homelab die a few month ago after a brownout in my apartement. And I haven't been bothered to revive all of the services.taken down along it.
+And this one, a Hugo site originally hosted on my [homelab](https://adhikasp.id/posts/self-hosting-my-website-with-cloudflare-tunnel/). But my homelab die a few month ago after a brownout in my apartement. And I haven't been bothered to revive all of the services.taken down along it.
 
 Fortunately it very easy to make this blog works again. I decided to move it to GitHub Pages.
 

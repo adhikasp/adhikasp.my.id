@@ -2,7 +2,7 @@
        - entries carry the front-matter description as <description> and the rendered post
          (capped at ~20 KB) as <content:encoded>, so readers get full text without a
          megabyte-per-poll feed (a notebook post used to dump 3.8 MB into index.xml);
-       - relative src/href are absolutised, which readers require;
+       - relative src/href/poster/srcset are absolutised, which readers require;
        - services.rss.limit in config.toml caps the item count. */ -}}
 {{- $authorName := "" }}
 {{- with site.Params.author }}
@@ -49,7 +49,21 @@
 			{{- if gt (len $desc) 500 }}{{ $desc = printf "%s…" (substr $desc 0 500) }}{{ end }}
 			{{- $body := .Content }}
 			{{- /* Absolute URLs: readers do not reliably resolve relative src/href against <link>. */}}
-			{{- $body = replaceRE `(src|href)="/` (printf `$1="%s` $base) $body }}
+			{{- $body = replaceRE `(\s)(src|href|poster)="/([^/])` (printf `$1$2="%s$3` $base) $body }}
+			{{- $body = replaceRE `(\s)(src|href|poster)="([\w.][^":]*)"` (printf `$1$2="%s$3"` .Permalink) $body }}
+			{{- $permalink := .Permalink }}
+			{{- range findRE `\ssrcset="[^"]*"` $body | uniq }}
+				{{- $urls := slice }}
+				{{- range split (replaceRE `^\ssrcset="([^"]*)"$` `$1` .) "," }}
+					{{- $u := strings.TrimSpace . }}
+					{{- if hasPrefix $u "/" }}{{ $u = printf "%s%s" $base (strings.TrimPrefix "/" $u) }}
+					{{- else if not (findRE `^[a-z]+:` $u) }}{{ $u = printf "%s%s" $permalink $u }}{{ end }}
+					{{- $urls = $urls | append $u }}
+				{{- end }}
+				{{- $body = replace $body . (printf ` srcset="%s"` (delimit $urls ", ")) }}
+			{{- end }}
+			{{- /* Readers run no scripts, so "This chart needs JavaScript." becomes a link to the post. A noscript with real text stays. */}}
+			{{- $body = replaceRE `<noscript>[^<]*JavaScript[^<]*</noscript>` (printf `<p><a href="%s">Open the interactive version on the site →</a></p>` .Permalink) $body }}
 			{{- if gt (len $body) 20000 }}
 				{{- /* Cut at the last block-level close tag inside 20 KB, never mid-tag or mid-rune. */}}
 				{{- $cut := substr $body 0 20000 }}

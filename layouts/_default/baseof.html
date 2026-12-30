@@ -4,7 +4,9 @@
 {{ partial "header.html" . }}
 {{- /* Fails the build on over-long titles/descriptions; must run for drafts too. */ -}}
 {{- partial "lint-page.html" . -}}
-<body class="{{ if .IsHome }}is-home{{ else if .IsPage }}is-page{{ else }}is-list{{ end }}"{{ with partial "body-style.html" . }} style="{{ . | safeCSS }}"{{ end }}>
+{{- /* Keep the variable: a partial that uses "return", called straight inside "with" here, prints ZgotmplZ when it returns "". */ -}}
+{{- $style := partial "body-style.html" . }}
+<body class="{{ if .IsHome }}is-home{{ else if .IsPage }}is-page{{ else }}is-list{{ end }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
 	<a class="skip-link" href="#content">Skip to content</a>
 	{{ partial "head.html" . }}
 	<main id="content">

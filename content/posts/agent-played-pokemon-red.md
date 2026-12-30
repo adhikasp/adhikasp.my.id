@@ -7,6 +7,7 @@ images:
 imageAlt: "The Pokémon Red trainer card after the run: eight badges, ₽12084 and 159 hours of play time."
 tags:
   - "agents"
+  - "games"
   - "pokemon"
   - "agent-generated"
 toc: true

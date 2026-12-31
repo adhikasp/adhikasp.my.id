@@ -1,9 +1,10 @@
 ---
 title: "AI is digging old bugs out of the Linux kernel"
 description: "Linux 7.4 is the biggest release ever, with 23,816 commits. About half show signs of AI help, and fixes for bugs older than 10 years are up 7.6 times."
-date: 2026-12-28T15:00:00+08:00
-draft: true
-queue: ready
+date: 2026-12-31T10:02:41+08:00
+publishDate: 2026-12-31T10:02:41+08:00
+draft: false
+queue: published
 queue_order: 1
 images:
   - "/images/ai-linux-kernel-hero.webp"

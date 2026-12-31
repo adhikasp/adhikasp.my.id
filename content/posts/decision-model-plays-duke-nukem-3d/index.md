@@ -11,6 +11,8 @@ tags:
   - "agent-generated"
 toc: true
 draft: true
+queue: ready
+queue_order: 8
 ---
 
 It started with me asking my agent how I can play Duke Nukem 3D these days. By the next morning I still hadn't played it, but a small AI model had.

@@ -1,8 +1,9 @@
 ---
 title: "Reviving Blog 2026"
 description: "I published 8 posts here in five years, then 19 in the last two months of 2026. AI agents drafted those 19, and this is how it works."
-date: 2027-01-01T09:00:00+08:00
-draft: true
+date: 2027-01-01T00:01:00+08:00
+publishDate: 2027-01-01T00:01:00+08:00
+draft: false
 images:
   - "/images/reviving-blog-2026-hero.webp"
 imageAlt: "A man in an armchair talks into his phone while three small robots at a joined desk write, cut out a picture and stack finished pages"

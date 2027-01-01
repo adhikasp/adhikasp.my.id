@@ -29,21 +29,7 @@ I chose the third option since it is free and sounds fun to explore. This soluti
 
 ## The Architecture
 
-```mermaid
-sequenceDiagram
-    participant User as TanyaGPT User
-    participant Cloud as Cloud Server<br/>(fly.io)
-    participant Home as Dev Machine<br/>(Home IP)
-    participant YT as YouTube API
-
-    User->>Cloud: Ask question about YouTube video
-    Note over Cloud: Need YouTube<br/>transcript
-    Cloud->>Home: YouTube API Call<br/>via Tailscale Proxy
-    Home->>YT: API Request<br/>(with residential IP)
-    YT-->>Home: API Response
-    Home-->>Cloud: Proxy Response
-    Cloud-->>User: Chatbot answer
-```
+{{< svg "images/tailscale-proxy-sequence.svg" >}}
 
 ## Configuring Tailscale
 

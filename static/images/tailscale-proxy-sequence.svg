@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 409" width="440" height="409" role="img" aria-labelledby="sq-title sq-desc" font-family="'Plus Jakarta Sans', system-ui, sans-serif" text-anchor="middle" style="max-width: 34rem; margin-inline: auto">
+  <title id="sq-title">How a TanyaGPT question reaches YouTube through the dev machine</title>
+  <desc id="sq-desc">A TanyaGPT user asks the cloud server on fly.io a question about a YouTube video. The cloud server needs the transcript, so it sends the YouTube API call through the Tailscale proxy to the dev machine at home. The dev machine calls the YouTube API with its residential IP. The response goes back through the dev machine to the cloud server, and the chatbot answers the user.</desc>
+  <!-- Inlined with the svg shortcode: the classes follow the page theme, the attributes are the light colours for use outside the page. -->
+  <style>
+    .sq-text { fill: var(--text, #1f2430); } .sq-text[stroke] { stroke: var(--bg, #fbfbfc); }
+    .sq-box { fill: var(--surface, #f0f1f4); stroke: var(--line-strong, #c8ccd6); } .sq-life { stroke: var(--line-strong, #c8ccd6); }
+    .sq-note { fill: var(--surface-2, #e6e8ed); }
+    .sq-line { stroke: var(--text-2, #4a5060); } .sq-line-head { fill: var(--text-2, #4a5060); }
+    .sq-ts { stroke: var(--accent, #1d5fb8); } .sq-ts-head { fill: var(--accent, #1d5fb8); }
+  </style>
+  <path d="M55 50V405" stroke="#c8ccd6" stroke-width="1.5" class="sq-life"/>
+  <path d="M165 50V405" stroke="#c8ccd6" stroke-width="1.5" class="sq-life"/>
+  <path d="M275 50V405" stroke="#c8ccd6" stroke-width="1.5" class="sq-life"/>
+  <path d="M385 50V405" stroke="#c8ccd6" stroke-width="1.5" class="sq-life"/>
+  <rect x="4" y="4" width="102" height="46" rx="6" fill="#f0f1f4" stroke="#c8ccd6" stroke-width="1.5" class="sq-box"/>
+  <text x="55" y="23" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">TanyaGPT</text>
+  <text x="55" y="39" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">User</text>
+  <rect x="114" y="4" width="102" height="46" rx="6" fill="#f0f1f4" stroke="#c8ccd6" stroke-width="1.5" class="sq-box"/>
+  <text x="165" y="23" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">Cloud Server</text>
+  <text x="165" y="39" font-size="13" fill="#1f2430" class="sq-text">(fly.io)</text>
+  <rect x="224" y="4" width="102" height="46" rx="6" fill="#f0f1f4" stroke="#c8ccd6" stroke-width="1.5" class="sq-box"/>
+  <text x="275" y="23" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">Dev Machine</text>
+  <text x="275" y="39" font-size="13" fill="#1f2430" class="sq-text">(home IP)</text>
+  <rect x="334" y="4" width="102" height="46" rx="6" fill="#f0f1f4" stroke="#c8ccd6" stroke-width="1.5" class="sq-box"/>
+  <text x="385" y="23" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">YouTube</text>
+  <text x="385" y="39" font-size="13" fill="#1f2430" class="sq-text" font-weight="700">API</text>
+  <text x="110.0" y="76" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">Ask question</text>
+  <text x="110.0" y="91" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">about YouTube</text>
+  <text x="110.0" y="106" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">video</text>
+  <path d="M57 116H156" fill="none" stroke="#4a5060" stroke-width="1.5" class="sq-line"/>
+  <path d="M163 116l-9 -5v10z" fill="#4a5060" class="sq-line-head"/>
+  <rect x="114" y="130" width="102" height="42" rx="4" fill="#e6e8ed" class="sq-note"/>
+  <text x="165" y="148" font-size="13" fill="#1f2430" class="sq-text">Need YouTube</text>
+  <text x="165" y="163" font-size="13" fill="#1f2430" class="sq-text">transcript</text>
+  <text x="220.0" y="196" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">YouTube API call</text>
+  <text x="220.0" y="211" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">via Tailscale</text>
+  <text x="220.0" y="226" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">proxy</text>
+  <path d="M167 236H266" fill="none" stroke="#1d5fb8" stroke-width="2" class="sq-ts"/>
+  <path d="M273 236l-9 -5v10z" fill="#1d5fb8" class="sq-ts-head"/>
+  <text x="330.0" y="260" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">API request with</text>
+  <text x="330.0" y="275" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">residential IP</text>
+  <path d="M277 285H376" fill="none" stroke="#4a5060" stroke-width="1.5" class="sq-line"/>
+  <path d="M383 285l-9 -5v10z" fill="#4a5060" class="sq-line-head"/>
+  <text x="330.0" y="309" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">API response</text>
+  <path d="M383 319H284" fill="none" stroke="#4a5060" stroke-width="1.5" stroke-dasharray="5 4" class="sq-line"/>
+  <path d="M277 319l9 -5v10z" fill="#4a5060" class="sq-line-head"/>
+  <text x="220.0" y="343" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">Proxy response</text>
+  <path d="M273 353H174" fill="none" stroke="#1d5fb8" stroke-width="2" stroke-dasharray="5 4" class="sq-ts"/>
+  <path d="M167 353l9 -5v10z" fill="#1d5fb8" class="sq-ts-head"/>
+  <text x="110.0" y="377" font-size="13" fill="#1f2430" class="sq-text" stroke="#fbfbfc" stroke-width="4" paint-order="stroke">Chatbot answer</text>
+  <path d="M163 387H64" fill="none" stroke="#4a5060" stroke-width="1.5" stroke-dasharray="5 4" class="sq-line"/>
+  <path d="M57 387l9 -5v10z" fill="#4a5060" class="sq-line-head"/>
+</svg>

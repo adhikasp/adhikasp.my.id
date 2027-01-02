@@ -98,11 +98,27 @@
   {{- else -}}
 <img src="{{ $fallback }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 704px) 100vw, 672px" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $alt }}"{{ if $first }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
   {{- end -}}
-{{- else if $caption -}}
+{{- else -}}
+  {{- /* A page's own file, or an AVIF (Hugo can read its size but not resize it): as it is, with its size. */ -}}
+  {{- $src := $dest }}{{ $w := 0 }}{{ $h := 0 -}}
+  {{- if not (findRE `[?#:]` $dest) -}}
+    {{- $own := .Page.Resources.Get $dest | default (resources.Get (strings.TrimPrefix "/" $dest)) -}}
+    {{- with $own -}}
+      {{- if eq .ResourceType "image" -}}
+        {{- $w = .Width }}{{ $h = .Height -}}
+        {{- $src = printf "%s?v=%s" $dest (substr (.Content | crypto.MD5) 0 8) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $attrs := printf `src="%s" alt="%s"` ($src | safeURL) $alt -}}
+  {{- if and $w $h }}{{ $attrs = printf `%s width="%d" height="%d"` $attrs $w $h }}{{ end -}}
+  {{- $attrs = printf `%s %s decoding="async"` $attrs (cond (eq .Ordinal 0) `fetchpriority="high"` `loading="lazy"`) -}}
+  {{- if $caption -}}
 <figure>
-	<img src="{{ $dest | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+	<img {{ $attrs | safeHTMLAttr }}>
 	<figcaption>{{ $caption }}</figcaption>
 </figure>
-{{- else -}}
-<img src="{{ $dest | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- else -}}
+<img {{ $attrs | safeHTMLAttr }}>
+  {{- end -}}
 {{- end -}}

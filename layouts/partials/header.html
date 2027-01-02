@@ -8,11 +8,15 @@
 	{{- /* Fonts are self-hosted (static/fonts): no third-party origin. Only the text face is preloaded; the
 	       code face loads on demand. */}}
 	<link rel="preload" href="/fonts/{{ .Site.Params.textFont }}" as="font" type="font/woff2" crossorigin />
-	<link rel="stylesheet" href="/syntax.css?v={{ substr (md5 (readFile "static/syntax.css")) 0 8 }}" />
 	{{- $css := slice (resources.Get "css/faces.css") (resources.Get "css/base.css") (resources.Get "css/look.css") | resources.Concat "mine.src.css" | minify }}
 	{{- $css = resources.FromString "mine.css" $css.Content }}
-	<link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ substr (md5 $css.Content) 0 8 }}" />
-	{{- partial "page-motion.html" . }}
+	{{- /* The styles are in the page: no second trip before the first paint (5 KB compressed). /mine.css is still
+	       written for pages that a browser or a reader kept from before. */}}
+	{{- $css.Publish }}
+	{{- if strings.Contains .Content "chroma" }}
+	<style>{{ (resources.FromString "syntax.min.css" (readFile "static/syntax.css") | minify).Content | safeCSS }}</style>
+	{{- end }}
+	<style>{{ $css.Content | safeCSS }}</style>	{{- partial "page-motion.html" . }}
 	{{- partial "head-extra.html" . }}
 	<link rel="webmention" href="https://webmention.io/adhikasp.id/webmention" />
 	<link rel="pingback" href="https://webmention.io/adhikasp.id/xmlrpc" />

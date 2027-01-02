@@ -37,7 +37,7 @@
 			{{- end }}
 		</div>
 		{{- with $hero }}
-		<figure class="hero">{{ partial "hero-img.html" (dict "hero" . "sizes" "(max-width: 48rem) 100vw, 60rem" "eager" true "alt" .alt) }}</figure>
+		<figure class="hero">{{ partial "hero-img.html" (dict "hero" . "sizes" "(max-width: 60rem) 100vw, (max-width: 77rem) 56vw, 43rem" "eager" true "alt" .alt) }}</figure>
 		{{- end }}
 	</header>
 

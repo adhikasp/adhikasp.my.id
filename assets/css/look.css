@@ -32,7 +32,7 @@
   --ink-2: light-dark(#3a4152, #1f2533);
   --as-is: none;
   --dim-sticker: brightness(1);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Jakarta Arial", "Jakarta Roboto", ui-sans-serif, system-ui, sans-serif;
   --page: 74rem;
   --bar: calc(1.8rem + 44px); /* height of the site header */
   --radius: 4px;

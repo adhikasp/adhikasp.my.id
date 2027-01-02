@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "static/images"
 OUT = IMAGES / "sticker"
 CUTOUTS = ROOT / "scripts/cutouts"
-WIDTHS = (320, 640, 1400)
+WIDTHS = (320, 640, 720, 1120, 1400)
 RIM = 9          # px of white around the drawing, on a picture 1000 px wide
 PALE = .055      # how much darker than the paper a pixel may be and still count as paper
 

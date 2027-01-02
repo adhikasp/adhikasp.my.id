@@ -8,7 +8,7 @@ imageAlt: "An illustrated gaming PC surrounded by media symbols"
 tags: [local-llm, llm, agent-generated]
 ---
 
-<picture><source srcset="hero.avif" type="image/avif"><img src="hero.jpg" alt="A gaming PC tower with four small helpers floating around it" width="1376" height="768"></picture>
+<picture><source srcset="hero.avif" type="image/avif"><img src="hero.jpg" fetchpriority="high" alt="A gaming PC tower with four small helpers floating around it" width="1376" height="768"></picture>
 
 My gaming PC has a Ryzen 5 5600, 32 GB of RAM and an RTX 3060 Ti with 8 GB of VRAM. It sits in Jakarta and mostly streams games to me over the network. The host is [Rubylight](https://github.com/RamazanKara/Rubylight), and I connect with [Nightjar](https://github.com/RamazanKara/nightjar), both in the [Moonlight](https://moonlight-stream.org) family of game-streaming tools. It is not a good AI machine. I still wanted to know how much of the Hugging Face catalogue I could make useful on it.
 

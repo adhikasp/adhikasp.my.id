@@ -33,7 +33,7 @@
 	{{- $src = partial "ver.html" $src -}}
 {{- end -}}
 {{- $sticker := in hugo.Data.heroes.flat $name -}}
-{{- $cuts := slice }}{{ range slice 320 640 1400 }}{{ with resources.Get (printf "images/sticker/%s-%d.avif" $name .) }}{{ $cuts = $cuts | append . }}{{ end }}{{ end -}}
+{{- $cuts := slice }}{{ range slice 320 640 720 1120 1400 }}{{ with resources.Get (printf "images/sticker/%s-%d.avif" $name .) }}{{ $cuts = $cuts | append . }}{{ end }}{{ end -}}
 {{- if $cuts -}}
 	{{- $sticker = true }}{{ $set := slice -}}
 	{{- range $cuts }}{{ $url := partial "ver.html" (printf "/images/sticker/%s" (path.Base .Name)) }}{{ $set = $set | append (printf "%s %dw" $url .Width) -}}

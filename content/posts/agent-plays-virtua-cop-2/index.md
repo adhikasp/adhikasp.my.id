@@ -1,6 +1,7 @@
 ---
 title: "We built a bot that plays Virtua Cop 2 with a decision model"
-date: 2026-12-30T12:10:00+08:00
+date: 2027-01-02T10:00:01+08:00
+publishDate: 2027-01-02T10:00:01+08:00
 description: "It finished the first episode with three hearts lost and no continues. Then we counted how many of the 469 shots the AI model had really picked."
 images:
   - "/images/vcop2-hero.webp"
@@ -10,8 +11,8 @@ tags:
   - "games"
   - "agent-generated"
 toc: true
-draft: true
-queue: ready
+draft: false
+queue: published
 queue_order: 2
 ---
 
